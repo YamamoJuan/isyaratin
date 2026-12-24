@@ -1,60 +1,25 @@
 import type { Config } from "tailwindcss";
 
+/** Roles and rules: docs/DESIGN_DIRECTION.md */
 const config: Config = {
-  content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        cobalt: {
-          DEFAULT: "#3155E7",
-          deep: "#2441BF",
-          electric: "#5277FF",
-          soft: "#EBF0FF",
-        },
-        ivory: {
-          DEFAULT: "#F8F7F2",
-          deep: "#EFECE2",
-          border: "#E2DFD3",
-        },
-        ink: {
-          DEFAULT: "#141726",
-          secondary: "#4A5068",
-          muted: "#757C94",
-        },
-        tangerine: {
-          DEFAULT: "#FF8759",
-          soft: "#FFF0E9",
-        },
-        lime: {
-          DEFAULT: "#C8E86B",
-          soft: "#F2F9DC",
-        },
-        lavender: {
-          DEFAULT: "#C7B8F5",
-          soft: "#F3F0FD",
-        },
-        sky: {
-          soft: "#BBD9FF",
-          tint: "#EEF5FF",
-        },
+        paper: "#FFFFFF",
+        mist: "#F3F4F8",
+        line: "#DEE1EA",
+        ink: { DEFAULT: "#15182B", soft: "#565C74" },
+        stage: "#FFC83D",
+        primary: { DEFAULT: "#2B4BE0", dark: "#1F38B0", soft: "#EBEFFE" },
+        good: { DEFAULT: "#17764A", soft: "#E3F5EB" },
+        bad: { DEFAULT: "#B9301A", soft: "#FDEBE7" },
       },
-      fontFamily: {
-        display: ["var(--font-jakarta)", "system-ui", "sans-serif"],
-        sans: ["var(--font-manrope)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"],
-      },
-      borderRadius: {
-        editorial: "1.25rem",
-        sharp: "0.5rem",
-      },
-      boxShadow: {
-        subtle: "0 1px 2px rgba(20, 23, 38, 0.04), 0 8px 24px -12px rgba(20, 23, 38, 0.08)",
-        tactile: "0 2px 0 0 #141726",
-        "tactile-cobalt": "0 3px 0 0 #2441BF",
+      fontFamily: { sans: ["var(--font-jakarta)", "system-ui", "sans-serif"] },
+      fontSize: {
+        display: ["2.5rem", { lineHeight: "2.75rem", letterSpacing: "-0.025em", fontWeight: "800" }],
+        title: ["1.75rem", { lineHeight: "2.125rem", letterSpacing: "-0.02em", fontWeight: "800" }],
+        heading: ["1.25rem", { lineHeight: "1.75rem", letterSpacing: "-0.01em", fontWeight: "700" }],
       },
     },
   },

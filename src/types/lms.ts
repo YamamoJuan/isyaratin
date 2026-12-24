@@ -47,7 +47,7 @@ export interface LmsLesson {
   sort_order: number;
   is_published: boolean;
   is_illustrative_placeholder: boolean;
-  contents?: LessonContentBlock[];
+  contents: LessonContentBlock[];
 }
 
 export interface LmsModule {
@@ -89,43 +89,28 @@ export interface LmsLearningPath {
   courses: LmsCourse[];
 }
 
-export interface CourseEnrollment {
-  id: string;
-  user_id: string;
-  course_id: string;
-  status: "active" | "completed";
-  last_accessed_lesson_id: string | null;
-  enrolled_at: string;
-  completed_at: string | null;
+/** Rewards are decided by the database only. */
+export interface Reward {
+  xp_awarded: number;
+  current_streak: number;
+  newly_unlocked_achievements: { code: string; title: string }[];
 }
 
-export interface ActivityRecord {
-  id: string;
-  activity_type:
-    | "lesson_completed"
-    | "quiz_completed"
-    | "course_enrolled"
-    | "daily_challenge"
-    | "achievement_unlocked";
+export interface LessonReward extends Reward {
+  already_completed: boolean;
+}
+
+export interface Achievement {
+  code: string;
   title: string;
-  xp_delta: number;
-  created_at: string;
+  description: string;
 }
 
 export interface LeaderboardEntry {
   user_id: string;
   full_name: string;
-  avatar_seed: string;
+  avatar_seed: UserProfile["avatar_seed"];
   total_xp: number;
   current_streak: number;
   rank_position: number;
-}
-
-export interface QuizAttemptSummary {
-  id: string;
-  score_percent: number;
-  correct_count: number;
-  total_questions: number;
-  xp_awarded: number;
-  completed_at: string;
 }

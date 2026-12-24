@@ -2,67 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg-ivory: #F8F7F2;
-  --bg-surface: #FFFFFF;
-  --ink-primary: #141726;
-  --ink-secondary: #4A5068;
-  --ink-muted: #757C94;
-  --border-warm: #E2DFD3;
-  --cobalt-deep: #3155E7;
-  --cobalt-electric: #5277FF;
-  --tangerine: #FF8759;
-  --lime: #C8E86B;
-  --lavender: #C7B8F5;
-  --sky-soft: #BBD9FF;
-}
-
 @layer base {
   html {
-    background-color: var(--bg-ivory);
-    color: var(--ink-primary);
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: var(--bg-ivory);
-    color: var(--ink-primary);
-    font-feature-settings: "ss01" on, "cv01" on;
-    overflow-x: hidden;
-  }
-
-  ::selection {
-    background-color: #3155E7;
-    color: #FFFFFF;
+    @apply bg-paper text-base text-ink;
   }
 
   :focus-visible {
-    outline: 2px solid #3155E7;
+    outline: 3px solid theme("colors.primary.DEFAULT");
     outline-offset: 2px;
   }
-}
 
-@layer utilities {
-  .editorial-grid-bg {
-    background-image:
-      linear-gradient(to right, rgba(20, 23, 38, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(20, 23, 38, 0.045) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
-
-  .editorial-dot-bg {
-    background-image: radial-gradient(rgba(20, 23, 38, 0.1) 1px, transparent 1px);
-    background-size: 20px 20px;
+  /* Headings receive focus by script when a step changes; they are not controls. */
+  [tabindex="-1"]:focus-visible {
+    outline: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {

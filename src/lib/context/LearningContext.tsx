@@ -1,68 +1,122 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
-import { MOCK_USER } from "@/lib/data/dashboard";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { useAuth } from "@/lib/context/AuthContext";
+import { EMPTY_PROGRESS, type Progress, type QuizScore } from "@/lib/learning";
+import * as repository from "@/lib/lms/repository";
+import type { LessonReward, LmsCourse } from "@/types/lms";
 
-interface LearningState {
-  xp: number;
-  streakDays: number;
-  completedLessonIds: string[];
-  dailyChallengeDone: boolean;
-  completeLesson: (lessonId: string, xpReward: number) => void;
-  addXp: (amount: number) => void;
-  completeDailyChallenge: (xpReward: number) => void;
+/**
+ * The courses and the learner's progress, for every page.
+ * Demo mode (no Supabase) uses the built-in courses and keeps progress in this browser, without XP.
+ */
+interface Learning {
+  status: "loading" | "error" | "ready";
+  courses: LmsCourse[];
+  progress: Progress;
+  isDemo: boolean;
+  /** Loads again, after an error or after something earned progress. */
+  reload: () => Promise<void>;
+  startLesson: (lessonId: string) => Promise<void>;
+  /** The reward, or null in demo mode. Throws when it could not be saved. */
+  completeLesson: (lessonId: string, seconds: number) => Promise<LessonReward | null>;
+  /** Call after a finished quiz. */
+  recordQuiz: (scope: string, score: QuizScore) => Promise<void>;
 }
 
-const LearningContext = createContext<LearningState | null>(null);
+const LearningContext = createContext<Learning | null>(null);
+
+const DEMO_KEY = "isyaratin-demo-progress";
+
+function readDemo(): Progress {
+  try {
+    return { ...EMPTY_PROGRESS, ...JSON.parse(localStorage.getItem(DEMO_KEY) ?? "{}") };
+  } catch {
+    return EMPTY_PROGRESS;
+  }
+}
 
 export function LearningProvider({ children }: { children: React.ReactNode }) {
-  const [xp, setXp] = useState<number>(MOCK_USER.initialXp);
-  const [streakDays] = useState<number>(MOCK_USER.streakDays);
-  const [completedLessonIds, setCompletedLessonIds] = useState<string[]>([
-    "sapaan-halo",
-  ]);
-  const [dailyChallengeDone, setDailyChallengeDone] = useState<boolean>(false);
+  const { user, profile, loading: authLoading, isConfigured } = useAuth();
+  const isDemo = !isConfigured;
+  const userId = user?.id;
+  const timeZone = profile?.timezone;
+  const [status, setStatus] = useState<Learning["status"]>("loading");
+  const [courses, setCourses] = useState<LmsCourse[]>([]);
+  const [progress, setProgress] = useState<Progress>(EMPTY_PROGRESS);
 
-  const completeLesson = (lessonId: string, xpReward: number) => {
-    setCompletedLessonIds((prev) => {
-      if (prev.includes(lessonId)) return prev;
-      setXp((current) => current + xpReward);
-      return [...prev, lessonId];
-    });
-  };
-
-  const addXp = (amount: number) => {
-    setXp((current) => current + amount);
-  };
-
-  const completeDailyChallenge = (xpReward: number) => {
-    if (!dailyChallengeDone) {
-      setDailyChallengeDone(true);
-      setXp((current) => current + xpReward);
+  const reload = useCallback(async () => {
+    try {
+      if (isDemo) {
+        const curriculum = (await import("@/lib/data/curriculum.json")).default as unknown as LmsCourse[];
+        setCourses(curriculum);
+        setProgress(readDemo());
+      } else {
+        const [loaded, saved] = await Promise.all([
+          repository.fetchCourses(),
+          userId ? repository.fetchProgress(userId, timeZone) : EMPTY_PROGRESS,
+        ]);
+        setCourses(loaded);
+        setProgress(saved);
+      }
+      setStatus("ready");
+    } catch (error) {
+      console.error("Courses could not be loaded:", error);
+      setStatus("error");
     }
-  };
+  }, [isDemo, userId, timeZone]);
 
-  return (
-    <LearningContext.Provider
-      value={{
-        xp,
-        streakDays,
-        completedLessonIds,
-        dailyChallengeDone,
-        completeLesson,
-        addXp,
-        completeDailyChallenge,
-      }}
-    >
-      {children}
-    </LearningContext.Provider>
+  useEffect(() => {
+    if (!authLoading) void reload();
+  }, [authLoading, reload]);
+
+  const changeDemo = useCallback((change: (before: Progress) => Partial<Progress>) => {
+    const before = readDemo();
+    const after = { ...before, ...change(before) };
+    try {
+      localStorage.setItem(DEMO_KEY, JSON.stringify(after));
+    } catch {
+      // Storage is blocked or full: progress still works until the page closes.
+    }
+    setProgress(after);
+  }, []);
+
+  const value = useMemo<Learning>(
+    () => ({
+      status,
+      courses,
+      progress,
+      isDemo,
+      reload,
+      startLesson: async (lessonId) => {
+        if (isDemo) changeDemo(() => ({ lastLessonId: lessonId }));
+        else await repository.startLesson(lessonId);
+      },
+      completeLesson: async (lessonId, seconds) => {
+        if (isDemo) {
+          changeDemo((before) => ({
+            lastLessonId: lessonId,
+            completedLessonIds: [...new Set([...before.completedLessonIds, lessonId])],
+          }));
+          return null;
+        }
+        const reward = await repository.completeLesson(lessonId, seconds);
+        await reload();
+        return reward;
+      },
+      recordQuiz: async (scope, score) => {
+        if (isDemo) changeDemo((before) => ({ quizScores: { ...before.quizScores, [scope]: score } }));
+        else await reload();
+      },
+    }),
+    [status, courses, progress, isDemo, reload, changeDemo]
   );
+
+  return <LearningContext.Provider value={value}>{children}</LearningContext.Provider>;
 }
 
 export function useLearning() {
-  const ctx = useContext(LearningContext);
-  if (!ctx) {
-    throw new Error("useLearning must be used inside LearningProvider");
-  }
-  return ctx;
+  const context = useContext(LearningContext);
+  if (!context) throw new Error("useLearning must be used inside LearningProvider");
+  return context;
 }
