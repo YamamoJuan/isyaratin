@@ -62,6 +62,7 @@ describe("Authentication Validation & Route Protection", () => {
     expect(isProtectedRoute("/dashboard")).toBe(true);
     expect(isProtectedRoute("/belajar/sapaan-halo")).toBe(true);
     expect(isProtectedRoute("/admin")).toBe(true);
+    expect(isProtectedRoute("/praktik")).toBe(true);
     expect(isProtectedRoute("/")).toBe(false);
     expect(isProtectedRoute("/alfabet")).toBe(false);
 

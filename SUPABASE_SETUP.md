@@ -26,6 +26,7 @@ Buka **Supabase Dashboard → SQL Editor** dan jalankan keempat file berikut sec
 2. `supabase/migrations/002_rls_policies.sql` — Mengaktifkan Row Level Security (RLS) di seluruh 17 tabel dan fungsi `get_leaderboard` yang privasi-aman.
 3. `supabase/migrations/003_gamification_rpc.sql` — Membuat fungsi transaksional `complete_lesson_secure`, `submit_quiz_attempt_secure`, dan `complete_daily_challenge_secure` (validasi XP & streak di sisi database).
 4. `supabase/migrations/004_seed_illustrative_lms.sql` — Mengisi 5 jalur pembelajaran, kursus, modul, pelajaran multi-konten, kuis, dan pencapaian (seluruhnya ditandai `is_illustrative_placeholder = true`).
+5. `supabase/migrations/005_close_xp_loopholes.sql` — Menutup celah XP dan eskalasi peran. Cara menguji: [docs/praktik-kamera.md](docs/praktik-kamera.md#migration-celah-xp).
 
 ## 3. Pengaturan Autentikasi di Supabase
 

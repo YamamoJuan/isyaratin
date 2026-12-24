@@ -20,6 +20,7 @@ const NAV_LINKS = [
   { href: "/", label: "Beranda" },
   { href: "/kursus", label: "Kursus", matchPrefix: "/kursus" },
   { href: "/alfabet", label: "Alfabet", matchPrefix: "/alfabet" },
+  { href: "/praktik", label: "Praktik", matchPrefix: "/praktik" },
   { href: "/kuis", label: "Kuis", matchPrefix: "/kuis" },
   { href: "/leaderboard", label: "Peringkat", matchPrefix: "/leaderboard" },
 ];

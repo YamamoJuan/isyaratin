@@ -7,6 +7,7 @@ const PROTECTED_PREFIXES = [
   "/belajar",
   "/kuis",
   "/kursus",
+  "/praktik",
   "/profil",
   "/leaderboard",
   "/admin",
