@@ -90,15 +90,15 @@ ML_REPO=/path/ke/isyaratin-ml CHROMIUM_PATH=/usr/bin/chromium-browser npm run te
 ```
 
 Tes ini membuat klip webcam palsu dari rekaman di repo ML ke `e2e/.fixtures/`. Folder itu berisi gambar orang, jadi tidak
-masuk Git. Tes juga menimpa `.next` dengan build mode demo: matikan `npm run dev` dulu, dan jalankan `npm run build` lagi
-sebelum `npm start`.
+masuk Git. Build tes ada di `.next-e2e/`, terpisah dari `npm run dev`. Tes dengan akun memakai pengganti Supabase di
+`e2e/supabase.ts`, dengan migration yang sebenarnya, dan tidak menyentuh proyek Supabase mana pun.
 
 ## Migration celah XP
 
 `supabase/migrations/005_close_xp_loopholes.sql` belum diterapkan ke database mana pun. Isinya:
 
 1. Pengguna tidak bisa lagi memanggil fungsi pemberi XP secara langsung.
-2. Satu soal kuis memberi XP sekali per hari. Soal yang diulang dalam satu kiriman ditolak.
+2. Satu soal kuis memberi XP sekali per hari. Migration 006 mengubahnya menjadi sekali selamanya.
 3. Pengguna tidak bisa lagi mengubah perannya sendiri menjadi admin.
 
 Cara menguji dan menerapkan:
@@ -106,8 +106,8 @@ Cara menguji dan menerapkan:
 1. `npm test` menjalankan semua migration di Postgres dalam memori, lalu mencoba setiap celah.
 2. Terapkan ke proyek Supabase **percobaan** lewat SQL Editor. Login sebagai pengguna biasa, lalu jalankan di konsol browser
    atau klien Supabase: `rpc('award_xp_internal', ...)` harus menjawab `permission denied`.
-3. Kerjakan satu lesson dan satu tantangan harian. Keduanya harus tetap memberi XP.
-4. Buat cadangan database produksi, lalu terapkan file yang sama. Data yang ada tidak diubah.
+3. Terapkan juga 006 dan 007 (lihat [SUPABASE_SETUP.md](../SUPABASE_SETUP.md)), lalu selesaikan satu pelajaran. XP harus bertambah.
+4. Buat cadangan database produksi, lalu terapkan file yang sama bersamaan dengan versi aplikasi ini. Data yang ada tidak diubah.
 
 Periksa juga apakah celahnya pernah dipakai:
 

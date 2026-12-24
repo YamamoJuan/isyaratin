@@ -62,7 +62,8 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
       setStatus("ready");
     } catch (error) {
       console.error("Courses could not be loaded:", error);
-      setStatus("error");
+      // After a failed refresh, what is on screen (such as a quiz result) is still right.
+      setStatus((before) => (before === "ready" ? before : "error"));
     }
   }, [isDemo, userId, timeZone]);
 

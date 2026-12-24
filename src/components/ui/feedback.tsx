@@ -48,6 +48,6 @@ export function Message({ title, text, children }: { title: string; text?: strin
   );
 }
 
-export function Unverified({ className }: { className?: string }) {
-  return <p className={cn("text-sm text-ink-soft", className)}>Ilustrasi, belum diverifikasi sebagai BISINDO</p>;
+export function Unverified({ what = "Ilustrasi", className }: { what?: string; className?: string }) {
+  return <p className={cn("text-sm text-ink-soft", className)}>{what}, belum diverifikasi sebagai BISINDO</p>;
 }

@@ -176,9 +176,7 @@ export default function HandCanvas({
         <OrbitControls
           ref={controlsRef}
           enablePan={false}
-          enableZoom={true}
-          minDistance={3.1}
-          maxDistance={7.2}
+          enableZoom={false}
           minPolarAngle={Math.PI / 6}
           maxPolarAngle={(Math.PI * 5) / 6}
           dampingFactor={0.07}

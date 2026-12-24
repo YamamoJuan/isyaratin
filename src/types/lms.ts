@@ -48,6 +48,7 @@ export interface LmsLesson {
   is_published: boolean;
   is_illustrative_placeholder: boolean;
   contents: LessonContentBlock[];
+  quiz_questions: { id: string }[];
 }
 
 export interface LmsModule {

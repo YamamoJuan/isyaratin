@@ -16,7 +16,7 @@ export function HandImage({ poseId, className, alt }: { poseId: string; classNam
       width={480}
       height={480}
       alt={alt ?? pose.shortNote}
-      className={cn("h-full w-full origin-bottom scale-125 object-contain", className)}
+      className={cn("h-full w-full origin-bottom scale-110 object-contain object-bottom", className)}
     />
   );
 }

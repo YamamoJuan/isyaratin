@@ -115,8 +115,17 @@ test("no hand in view gives insufficient_data", async () => {
 test("too short a recording gives insufficient_data", async () => {
   const page = await openPage("angka1");
   await turnOn(page);
-  await record(page, 50);
-  await expect(result(page)).toContainText("Rekaman terlalu pendek");
+  // Pressed from inside the page: Playwright needs most of a second for a click next to the hand detector.
+  await page.evaluate(() => {
+    const timer = setInterval(() => {
+      const stop = [...document.querySelectorAll("button")].find((b) => b.textContent === "Berhenti");
+      if (!stop) return;
+      clearInterval(timer);
+      stop.click();
+    }, 10);
+  });
+  await button(page, "Mulai").click();
+  await expect(result(page)).toContainText("Rekaman terlalu pendek", { timeout: 15_000 });
 });
 
 test("a gesture unlike every example gives unknown", async () => {

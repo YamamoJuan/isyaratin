@@ -27,7 +27,7 @@ export async function fetchLearningPaths(): Promise<LmsLearningPath[]> {
   const rows = unwrap(
     await db()
       .from("learning_paths")
-      .select("*, courses(*, modules(*, lessons(*, contents:lesson_contents(*))))")
+      .select("*, courses(*, modules(*, lessons(*, contents:lesson_contents(*), quiz_questions(id))))")
       .order("sort_order")
   ) as LmsLearningPath[];
   for (const course of rows.flatMap((path) => path.courses.sort(bySortOrder))) {

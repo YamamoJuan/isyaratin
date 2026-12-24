@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Camera, CircleStop, FlaskConical, Loader2, Play, RotateCcw, TriangleAlert, VideoOff, X } from "lucide-react";
-import { Container } from "@/components/layout/Container";
+import { Camera, CircleStop, Loader2, Play, RotateCcw, VideoOff, X } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { Notice } from "@/components/ui/feedback";
+import { HandImage, Stage } from "@/components/ui/Stage";
 import { MAX_FRAMES, MAX_GESTURE_MS, type GestureFrame, type Recognition } from "@/lib/gesture/contract";
 import { CameraError, openHandCamera, type CameraProblem } from "@/lib/gesture/handCamera";
 import { sendGesture, toFrame, trimEmptyEnds, type SendProblem } from "@/lib/gesture/recording";
@@ -11,8 +13,8 @@ import { cn } from "@/lib/utils";
 
 /** Shapes seen in the experimental recordings. Not verified as BISINDO. */
 const TARGETS = [
-  { label: "ANGKA_1", name: "Angka 1", shape: "Telunjuk tegak, jari lain ditekuk." },
-  { label: "ANGKA_2", name: "Angka 2", shape: "Telunjuk dan jari tengah tegak dan terbuka, jari lain ditekuk." },
+  { label: "ANGKA_1", name: "Angka 1", poseId: "angka_satu" },
+  { label: "ANGKA_2", name: "Angka 2", poseId: "angka_dua" },
 ];
 
 const COUNTDOWN_S = 3;
@@ -61,6 +63,7 @@ export function PracticeClient() {
   const [problem, setProblem] = useState<CameraProblem | SendProblem | null>(null);
   const [result, setResult] = useState<Recognition | null>(null);
 
+  const feedbackRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cameraRef = useRef<AbortController | null>(null);
@@ -77,6 +80,11 @@ export function PracticeClient() {
   };
 
   useEffect(() => () => cameraRef.current?.abort(), []);
+
+  // On a phone the answer appears below the picture, out of view.
+  useEffect(() => {
+    if (result || problem) feedbackRef.current?.scrollIntoView({ block: "nearest" });
+  }, [result, problem]);
 
   useEffect(() => {
     if (phase !== "countdown") return;
@@ -159,165 +167,139 @@ export function PracticeClient() {
     done: { text: "Ulangi praktik", icon: RotateCcw, action: startCountdown },
   }[phase];
 
+  const hint = {
+    off: "",
+    opening: "",
+    ready: "Tekan Mulai, lalu angkat satu tangan.",
+    countdown: "Angkat satu tangan dan bentuk targetnya.",
+    recording: "Tahan 1 sampai 2 detik. Tekan Berhenti dengan tangan lain.",
+    sending: "",
+    done: "",
+  }[phase];
+
   return (
-    <div className="bg-ivory py-10 sm:py-14">
-      <Container>
-        <div className="border-b border-ivory-border pb-6">
-          <h1 className="font-display text-2xl font-bold text-ink sm:text-3xl">Praktik kamera</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-secondary">
-            Tunjukkan bentuk tangan ke kamera dan lihat apakah model mengenalinya. Video tetap di perangkatmu; hanya
-            titik koordinat tangan yang dikirim.
-          </p>
-        </div>
+    <div className="mx-auto w-full max-w-5xl px-5 py-8 sm:py-12">
+      <h1 className="text-title">Praktik kamera</h1>
+      <Notice role="note" className="mt-4">
+        <strong>Model eksperimental.</strong> Belum diverifikasi sebagai BISINDO, bisa keliru, dan tidak memberi XP.
+      </Notice>
 
-        <div role="note" className="mt-6 flex gap-3 rounded-sharp border border-tangerine bg-tangerine-soft p-4 text-sm text-ink">
-          <FlaskConical className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <p className="leading-relaxed">
-            <strong>Model eksperimental.</strong> Contohnya berasal dari satu orang dan belum diverifikasi sebagai
-            BISINDO. Hasilnya bisa keliru, bukan penilaian benar atau salah, dan tidak memberi XP atau nilai kuis.
-          </p>
-        </div>
+      <div className="mt-6 grid gap-6 md:grid-cols-[14rem_1fr] md:gap-10">
+        <fieldset disabled={busy}>
+          <legend className="font-semibold">Target</legend>
+          <div className="mt-2 grid grid-cols-2 gap-3 md:grid-cols-1">
+            {TARGETS.map((option) => (
+              <label
+                key={option.label}
+                className={cn(
+                  "relative flex cursor-pointer items-center gap-3 rounded-xl border p-2 pr-3 font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary",
+                  option === target ? "border-primary bg-primary-soft" : "border-line hover:bg-mist has-[:disabled]:opacity-50"
+                )}
+              >
+                <Stage className="h-14 w-14 shrink-0 rounded-lg md:h-24 md:w-24">
+                  <HandImage poseId={option.poseId} className="scale-100" />
+                </Stage>
+                {option.name}
+                <input
+                  type="radio"
+                  name="target"
+                  aria-label={option.name}
+                  className="absolute inset-0 cursor-pointer opacity-0 disabled:cursor-not-allowed"
+                  checked={option === target}
+                  onChange={() => {
+                    setTarget(option);
+                    setResult(null);
+                    if (phase === "done") setPhase("ready");
+                  }}
+                />
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
-        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <div className="relative aspect-video overflow-hidden rounded-editorial border border-ivory-border bg-ink">
-              {/* Mirrored for the viewer only. MediaPipe reads the unmirrored picture. */}
-              <div className={cn("absolute inset-0 -scale-x-100", !cameraOn && "invisible")}>
-                <video ref={videoRef} muted playsInline className="h-full w-full object-contain" aria-label="Gambar kameramu" />
-                <canvas ref={canvasRef} className="absolute inset-0 h-full w-full object-contain" aria-hidden="true" />
+        <div className="flex min-w-0 flex-col gap-4">
+          <div className="relative aspect-video overflow-hidden rounded-3xl bg-ink text-sm text-white">
+            {/* Mirrored for the viewer only. MediaPipe reads the unmirrored picture. */}
+            <div className={cn("absolute inset-0 -scale-x-100", !cameraOn && "invisible")}>
+              <video ref={videoRef} muted playsInline className="h-full w-full object-contain" aria-label="Gambar kameramu" />
+              <canvas ref={canvasRef} className="absolute inset-0 h-full w-full object-contain" aria-hidden="true" />
+            </div>
+            {!cameraOn && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center">
+                {phase === "opening" ? (
+                  <Loader2 className="h-8 w-8 animate-spin" aria-hidden="true" />
+                ) : (
+                  <VideoOff className="h-8 w-8" aria-hidden="true" />
+                )}
+                <p className="font-semibold">{phase === "opening" ? "Menyiapkan pendeteksi tangan" : "Kamera mati"}</p>
+                <p>Video tetap di perangkatmu. Hanya titik koordinat tangan yang dikirim.</p>
               </div>
-              {!cameraOn && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white/80">
-                  {phase === "opening" ? (
-                    <Loader2 className="h-8 w-8 animate-spin" aria-hidden="true" />
-                  ) : (
-                    <VideoOff className="h-8 w-8" aria-hidden="true" />
+            )}
+            {phase === "countdown" && (
+              <p className="absolute inset-0 flex items-center justify-center bg-ink/50 text-[6rem] font-extrabold">
+                {countdown}
+              </p>
+            )}
+            {cameraOn && (
+              <p className="absolute left-3 top-3 rounded-lg bg-ink/80 px-3 py-1.5 font-semibold">
+                {handCount === 0 ? "Tangan belum terlihat" : `${handCount} tangan terlihat`}
+              </p>
+            )}
+            {phase === "recording" && (
+              <p className="absolute bottom-3 left-3 flex items-center gap-2 rounded-lg bg-paper px-3 py-1.5 font-semibold text-ink">
+                <span className="h-2.5 w-2.5 rounded-full bg-bad" aria-hidden="true" />
+                Merekam
+              </p>
+            )}
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            <Button onClick={main.action} disabled={!main.action} className="grow sm:grow-0">
+              <main.icon className={cn("h-5 w-5", !main.action && "animate-spin")} aria-hidden="true" />
+              {main.text}
+            </Button>
+            {cameraOn && (
+              <Button variant="secondary" onClick={() => closeCamera(null)} className="grow sm:grow-0">
+                Matikan kamera
+              </Button>
+            )}
+          </div>
+          {hint && (
+            <p aria-live="polite" className="text-ink-soft">
+              {hint}
+            </p>
+          )}
+          <div ref={feedbackRef} className="scroll-mb-24">
+            <div role="status">
+              {answer && result && (
+                <div data-status={result.status} className="rounded-xl bg-mist p-5">
+                  <h2 className="text-heading">{answer.title}</h2>
+                  <p className="mt-1">{answer.text}</p>
+                  {result.status !== "insufficient_data" && (
+                    <p className="mt-3 text-sm text-ink-soft">
+                      Skor kemiripan{" "}
+                      {result.similarity.toLocaleString("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} dari
+                      1. Ini bukan probabilitas atau persentase benar. Di bawah 0,5 dianggap tidak dikenali.
+                    </p>
                   )}
-                  <p className="text-sm">{phase === "opening" ? "Menyiapkan kamera dan pendeteksi tangan" : "Kamera mati"}</p>
                 </div>
               )}
-              {phase === "countdown" && (
-                <p className="absolute inset-0 flex items-center justify-center bg-ink/40 font-display text-8xl font-extrabold text-white">
-                  {countdown}
-                </p>
-              )}
-              {cameraOn && (
-                <p className="absolute left-4 top-4 rounded-sharp bg-ink/80 px-3 py-1.5 text-xs font-semibold text-white">
-                  {handCount === 0 ? "Tangan belum terlihat" : `${handCount} tangan terlihat`}
-                </p>
-              )}
-              {phase === "recording" && (
-                <p className="absolute right-4 top-4 flex items-center gap-2 rounded-sharp bg-white px-3 py-1.5 text-xs font-semibold text-ink">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#C24518]" aria-hidden="true" />
-                  Merekam
-                </p>
-              )}
             </div>
-
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={main.action}
-                disabled={!main.action}
-                className="inline-flex items-center gap-2 rounded-sharp bg-cobalt px-5 py-3 text-sm font-semibold text-white shadow-tactile-cobalt transition-colors hover:bg-cobalt-electric disabled:cursor-wait disabled:opacity-70"
-              >
-                <main.icon className={cn("h-4 w-4", !main.action && "animate-spin")} aria-hidden="true" />
-                {main.text}
-              </button>
-              {cameraOn && (
-                <button
-                  type="button"
-                  onClick={() => closeCamera(null)}
-                  className="inline-flex items-center gap-2 rounded-sharp border border-ivory-border bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink"
-                >
-                  <VideoOff className="h-4 w-4" aria-hidden="true" />
-                  Matikan kamera
-                </button>
+            <div role="alert">
+              {problem && (
+                <Notice tone="bad" data-problem={problem}>
+                  {PROBLEMS[problem]}{" "}
+                  {problem === "unauthorized" && (
+                    <Link href="/masuk?redirect=/praktik" className="font-semibold underline">
+                      Masuk
+                    </Link>
+                  )}
+                </Notice>
               )}
-            </div>
-
-            <div className="mt-6">
-              <div role="status">
-                {answer && result && (
-                  <div data-status={result.status} className="rounded-sharp border border-ivory-border bg-white p-5">
-                    <h2 className="font-display text-lg font-bold text-ink">{answer.title}</h2>
-                    <p className="mt-1 text-sm leading-relaxed text-ink-secondary">{answer.text}</p>
-                    {result.status !== "insufficient_data" && (
-                      <p className="mt-4 border-t border-ivory-border pt-4 text-xs leading-relaxed text-ink-secondary">
-                        <span className="block font-display text-2xl font-bold text-ink">
-                          {result.similarity.toLocaleString("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                        </span>
-                        Skor kemiripan dari 0 sampai 1 dengan contoh terdekat. Ini bukan probabilitas atau persentase
-                        benar; di bawah 0,5 gerakan dianggap tidak dikenali.
-                      </p>
-                    )}
-                  </div>
-                )}
-              </div>
-              <div role="alert">
-                {problem && (
-                  <div data-problem={problem} className="flex gap-3 rounded-sharp border border-tangerine bg-white p-4 text-sm text-ink">
-                    <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#C24518]" aria-hidden="true" />
-                    <p className="leading-relaxed">
-                      {PROBLEMS[problem]}{" "}
-                      {problem === "unauthorized" && (
-                        <Link href="/masuk?redirect=/praktik" className="font-semibold text-cobalt underline">
-                          Masuk
-                        </Link>
-                      )}
-                    </p>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-6 lg:col-span-4">
-            <fieldset disabled={busy} className="disabled:opacity-60">
-              <legend className="font-display text-base font-bold text-ink">Target</legend>
-              <div className="mt-3 space-y-3">
-                {TARGETS.map((option) => (
-                  <label
-                    key={option.label}
-                    className={cn(
-                      "flex cursor-pointer gap-3 rounded-sharp border bg-white p-4",
-                      option === target ? "border-cobalt" : "border-ivory-border hover:border-ink"
-                    )}
-                  >
-                    <input
-                      type="radio"
-                      name="target"
-                      className="mt-1 accent-cobalt"
-                      checked={option === target}
-                      onChange={() => {
-                        setTarget(option);
-                        setResult(null);
-                        if (phase === "done") setPhase("ready");
-                      }}
-                    />
-                    <span>
-                      <span className="block font-display text-sm font-bold text-ink">{option.name}</span>
-                      <span className="mt-1 block text-xs leading-relaxed text-ink-secondary">{option.shape}</span>
-                    </span>
-                  </label>
-                ))}
-              </div>
-              <p className="mt-3 text-xs leading-relaxed text-ink-secondary">
-                Bentuk ini diambil dari rekaman contoh, bukan materi BISINDO terverifikasi.
-              </p>
-            </fieldset>
-
-            <div>
-              <h2 className="font-display text-base font-bold text-ink">Cara mencoba</h2>
-              <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-ink-secondary">
-                <li>Tekan Mulai, lalu angkat satu tangan selama hitungan mundur.</li>
-                <li>Tahan bentuknya satu sampai dua detik.</li>
-                <li>Tekan Berhenti dengan tangan lain, di luar gambar kamera.</li>
-              </ol>
             </div>
           </div>
         </div>
-      </Container>
+      </div>
     </div>
   );
 }

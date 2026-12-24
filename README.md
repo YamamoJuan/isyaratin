@@ -1,27 +1,47 @@
 # IsyaratIN
 
-Platform pembelajaran Bahasa Isyarat Indonesia (**BISINDO**) berbasis visual 3D interaktif yang dirancang dengan pendekatan editorial modern, aksesibel, dan inklusif.
+Tempat belajar bentuk tangan bahasa isyarat lewat tangan 3D, langkah singkat, dan latihan.
 
-## Pengalaman yang Tersedia
+**Materi belum diverifikasi sebagai BISINDO.** Semua pose, langkah, dan soal adalah ilustrasi dan ditandai begitu di aplikasi. Modelnya satu tangan, sedangkan banyak isyarat BISINDO memakai dua tangan dan ekspresi wajah.
 
-- **Beranda (`/`)** — Hero editorial dengan model tangan 3D interaktif, narasi pentingnya BISINDO, alur belajar 3 langkah, pratinjau materi 3D langsung, prototipe antarmuka latihan kamera, dan ajakan memulai.
-- **Dasbor Belajar (`/dashboard`)** — Ruang belajar pribadi dengan progres, level, XP, runtun belajar harian, jalur pembelajaran terstruktur, tantangan hari ini dengan 3D interaktif, dan pencapaian.
-- **Sesi Pelajaran (`/belajar/[lessonId]`)** — Antarmuka belajar fokus dengan visualisasi tangan 3D sebagai pusat perhatian, kontrol sudut kamera (3/4, Depan, Samping, Atas), toggle anotasi & titik sendi, langkah gerakan, dan catatan budaya BISINDO.
-- **Kuis Interaktif (`/kuis`)** — Latihan pilihan ganda visual dengan pratinjau 3D real-time, umpan balik langsung, penjelasan, dan perolehan XP.
-- **Praktik Kamera (`/praktik`)** — Pengenalan Angka 1 dan Angka 2 lewat webcam dengan model **eksperimental**, tanpa XP atau nilai. Cara menjalankan: [docs/praktik-kamera.md](docs/praktik-kamera.md).
-- **Alfabet A–Z (`/alfabet`)** — Eksplorasi alfabet A–Z dengan grid interaktif, navigasi papan ketik (`←` / `→`), dan transisi pose tangan 3D secara langsung.
+## Halaman
 
-## Menjalankan Proyek Secara Lokal
+| Alamat | Isi |
+|---|---|
+| `/` | Halaman depan |
+| `/dashboard` | Pelajaran berikutnya dan progres kursus |
+| `/kursus`, `/kursus/[slug]` | Daftar kursus dan pelajarannya |
+| `/belajar/[lessonId]` | Pelajaran, selangkah demi selangkah, ditutup latihan |
+| `/kuis`, `/kuis/[pelajaran]`, `/kuis/semua` | Kuis per pelajaran atau campuran |
+| `/praktik` | Kamera, **eksperimental**, tidak memengaruhi nilai atau XP: [docs/praktik-kamera.md](docs/praktik-kamera.md) |
+| `/alfabet` | Bentuk huruf yang punya pose sendiri |
+| `/profil`, `/leaderboard` | Akun, pencapaian, papan peringkat |
+| `/admin` | Kelola kursus, khusus admin |
+
+## Menjalankan
 
 ```bash
 npm install
-npm run dev
+NEXT_PUBLIC_SUPABASE_URL= NEXT_PUBLIC_SUPABASE_ANON_KEY= npm run dev
 ```
 
-Lalu buka `http://localhost:3000`.
+Itu mode demo: tanpa akun, tanpa XP, progres tersimpan di browser. Untuk akun sungguhan, ikuti [SUPABASE_SETUP.md](SUPABASE_SETUP.md).
 
-## Catatan Kurasi & Transparansi
+## Pengujian
 
-- Prototipe ini berfokus penuh pada pengalaman frontend (UI/UX, interaksi, dan 3D) menggunakan data tiruan di sisi klien.
-- Pose tangan tunggal 3D pada rilis ini bersifat **placeholder ilustratif** dan tidak diklaim sebagai referensi BISINDO terverifikasi. Dalam BISINDO autentik, banyak huruf dan kosakata melibatkan dua tangan serta ekspresi wajah.
-- Tampilan latihan kamera di halaman beranda adalah gambar simulasi. Pengenalan yang sungguhan ada di `/praktik`.
+```bash
+npm run typecheck
+npm run lint
+npm test            # aturan XP, kuis, dan materi di Postgres dalam memori
+npm run test:e2e    # browser sungguhan; kebutuhannya ada di docs/praktik-kamera.md
+```
+
+## Mengubah materi
+
+Materi berasal dari migration SQL. `src/lib/data/curriculum.json` dan `src/lib/server/quiz-bank.json` (mode demo) dibuat dari SQL itu. Setelah mengubah SQL, jalankan `npx vitest run -u`. Foto di `public/poses/` dibuat dari model 3D dengan `scripts/render-poses.mjs`.
+
+## Dokumen
+
+- [Arah desain](docs/DESIGN_DIRECTION.md)
+- [Alur pengguna](docs/USER_FLOWS.md)
+- [Audit produk](docs/PRODUCT_AUDIT.md), keadaan sebelum desain ulang

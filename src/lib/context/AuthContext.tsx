@@ -12,8 +12,7 @@ import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import type { UserProfile } from "@/types/lms";
-import { CheckCircle2, AlertTriangle, Info, WifiOff, X } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { CircleAlert, CircleCheck, Info, WifiOff, X } from "lucide-react";
 
 export interface ToastMessage {
   id: string;
@@ -29,9 +28,12 @@ interface AuthContextValue {
   isConfigured: boolean;
   isOnline: boolean;
   refreshProfile: () => Promise<void>;
-  signOut: () => Promise<void>;
+  /** False when the session is still open, for example without a connection. */
+  signOut: () => Promise<boolean>;
   notify: (toast: Omit<ToastMessage, "id">) => void;
 }
+
+const TOAST_ICONS = { success: CircleCheck, error: CircleAlert, info: Info };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
@@ -61,7 +63,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const { data, error } = await supabase
       .from("profiles")
       .select(
-        "id, full_name, avatar_seed, bio, daily_goal_minutes, timezone, role, show_on_leaderboard, created_at"
+        "id, full_name, avatar_seed, timezone, role, show_on_leaderboard, created_at"
       )
       .eq("id", userId)
       .single();
@@ -139,15 +141,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signOut = useCallback(async () => {
     const supabase = createClient();
     if (supabase) {
-      await supabase.auth.signOut();
+      const { error } = await supabase.auth.signOut();
+      if (error) {
+        console.error("Could not sign out:", error);
+        notify({ title: "Kamu belum keluar. Periksa koneksimu, lalu coba lagi.", tone: "error" });
+        return false;
+      }
     }
     setUser(null);
     setProfile(null);
     notify({
-      title: "Berhasil keluar",
-      description: "Sesi belajarmu telah ditutup dengan aman.",
+      title: "Kamu sudah keluar",
       tone: "info",
     });
+    return true;
   }, [notify]);
 
   const value = useMemo(
@@ -166,66 +173,44 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AuthContext.Provider value={value}>
-      {/* Offline banner */}
       {!isOnline && (
-        <div
-          role="alert"
-          className="flex items-center justify-center gap-2 bg-ink px-4 py-2 text-xs font-medium text-white"
-        >
-          <WifiOff className="h-3.5 w-3.5 text-tangerine" aria-hidden="true" />
-          <span>
-            Koneksi internet terputus. Progres belajar akan tersinkronisasi
-            kembali setelah Anda terhubung.
-          </span>
-        </div>
+        <p role="alert" className="flex items-center justify-center gap-2 bg-ink px-5 py-2 text-sm text-white">
+          <WifiOff className="h-5 w-5 shrink-0" aria-hidden="true" />
+          Kamu sedang offline. Progres baru belum tentu tersimpan.
+        </p>
       )}
 
       {children}
 
-      {/* Editorial Toast Viewport */}
+      {/* On phones it stays above the bottom navigation. */}
       <div
-        aria-live="polite"
-        className="pointer-events-none fixed bottom-5 right-5 z-[60] flex w-full max-w-sm flex-col gap-2.5 px-4 sm:px-0"
+        role="status"
+        className="pointer-events-none fixed inset-x-5 bottom-20 z-[60] flex flex-col gap-2 sm:bottom-5 sm:left-auto sm:w-96"
       >
-        {toasts.map((toast) => (
-          <div
-            key={toast.id}
-            className={cn(
-              "pointer-events-auto flex items-start gap-3 rounded-sharp border bg-white p-4 shadow-subtle",
-              toast.tone === "success" && "border-[#8AB525]",
-              toast.tone === "error" && "border-tangerine",
-              (!toast.tone || toast.tone === "info") && "border-ivory-border"
-            )}
-          >
-            <span className="mt-0.5 shrink-0">
-              {toast.tone === "success" ? (
-                <CheckCircle2 className="h-4 w-4 text-[#4E6B0E]" />
-              ) : toast.tone === "error" ? (
-                <AlertTriangle className="h-4 w-4 text-[#C24518]" />
-              ) : (
-                <Info className="h-4 w-4 text-cobalt" />
-              )}
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="font-display text-sm font-bold text-ink">
-                {toast.title}
-              </p>
-              {toast.description && (
-                <p className="mt-0.5 text-xs leading-relaxed text-ink-secondary">
-                  {toast.description}
-                </p>
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={() => dismissToast(toast.id)}
-              className="text-ink-muted hover:text-ink"
-              aria-label="Tutup notifikasi"
+        {toasts.map((toast) => {
+          const Icon = TOAST_ICONS[toast.tone ?? "info"];
+          return (
+            <div
+              key={toast.id}
+              role={toast.tone === "error" ? "alert" : undefined}
+              className="pointer-events-auto flex items-start gap-3 rounded-xl bg-ink py-1 pl-4 pr-1 text-sm text-white"
             >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-        ))}
+              <Icon className="mt-3 h-5 w-5 shrink-0" aria-hidden="true" />
+              <div className="min-w-0 flex-1 py-3">
+                <p className="font-semibold">{toast.title}</p>
+                {toast.description && <p>{toast.description}</p>}
+              </div>
+              <button
+                type="button"
+                onClick={() => dismissToast(toast.id)}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg hover:bg-white/10 focus-visible:outline-white"
+                aria-label="Tutup pemberitahuan"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+          );
+        })}
       </div>
     </AuthContext.Provider>
   );

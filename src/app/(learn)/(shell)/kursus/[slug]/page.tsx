@@ -1,11 +1,8 @@
-import React from "react";
-import { CourseDetailClient } from "@/components/lms/CourseDetailClient";
+import type { Metadata } from "next";
+import { CourseDetail } from "@/components/course/CourseDetail";
 
-export default async function CourseDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  return <CourseDetailClient slug={slug} />;
+export const metadata: Metadata = { title: "Kursus" };
+
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  return <CourseDetail slug={(await params).slug} />;
 }

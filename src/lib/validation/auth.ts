@@ -34,13 +34,13 @@ export const registerSchema = z
       .min(8, "Kata sandi minimal 8 karakter.")
       .regex(/[A-Za-z]/, "Kata sandi harus mengandung huruf.")
       .regex(/[0-9]/, "Kata sandi harus mengandung angka."),
-    confirmPassword: z.string().min(1, "Konfirmasi kata sandi wajib diisi."),
+    confirmPassword: z.string().min(1, "Ulangi kata sandimu."),
     acceptedTerms: z.boolean().refine((val) => val === true, {
-      message: "Anda perlu menyetujui ketentuan layanan & privasi.",
+      message: "Setujui ketentuan dan kebijakan privasi untuk membuat akun.",
     }),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "Konfirmasi kata sandi tidak cocok.",
+    message: "Kedua kata sandi belum sama.",
     path: ["confirmPassword"],
   });
 
@@ -51,10 +51,10 @@ export const resetPasswordSchema = z
       .min(8, "Kata sandi baru minimal 8 karakter.")
       .regex(/[A-Za-z]/, "Kata sandi harus mengandung huruf.")
       .regex(/[0-9]/, "Kata sandi harus mengandung angka."),
-    confirmPassword: z.string().min(1, "Konfirmasi kata sandi wajib diisi."),
+    confirmPassword: z.string().min(1, "Ulangi kata sandimu."),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "Konfirmasi kata sandi tidak cocok.",
+    message: "Kedua kata sandi belum sama.",
     path: ["confirmPassword"],
   });
 
@@ -64,58 +64,53 @@ export const profileUpdateSchema = z.object({
     .trim()
     .min(2, "Nama minimal 2 karakter.")
     .max(80, "Nama maksimal 80 karakter."),
-  bio: z.string().max(240, "Bio maksimal 240 karakter."),
-  daily_goal_minutes: z.coerce
-    .number()
-    .int()
-    .min(5, "Target minimal 5 menit.")
-    .max(120, "Target maksimal 120 menit."),
   timezone: z.string().min(3, "Zona waktu tidak valid."),
   avatar_seed: z.enum(["cobalt", "tangerine", "lime", "lavender", "ink"]),
   show_on_leaderboard: z.boolean(),
 });
 
+/** Browsers read a backslash as "/" and drop tabs and newlines, so each of these can turn a path into another host. */
 export function getSafeRedirectPath(input: string | null | undefined): string {
-  if (!input || !input.startsWith("/") || input.startsWith("//")) {
-    return "/dashboard";
-  }
-  return input;
+  return input?.startsWith("/") && !/\/\/|\\|\p{Cc}/u.test(input) ? input : "/dashboard";
 }
 
 export function translateSupabaseAuthError(message: string): string {
   const lower = message.toLowerCase();
 
   if (lower.includes("email not confirmed")) {
-    return "Email belum diverifikasi. Silakan cek kotak masuk emailmu dan klik tautan verifikasi terlebih dahulu.";
+    return "Email belum diverifikasi. Buka tautan verifikasi di emailmu.";
   }
   if (lower.includes("invalid login credentials")) {
-    return "Email atau kata sandi belum sesuai. Periksa kembali atau gunakan Magic Link.";
+    return "Email atau kata sandi salah.";
   }
   if (lower.includes("user already registered")) {
-    return "Email ini sudah terdaftar. Silakan masuk atau gunakan fitur lupa kata sandi.";
+    return "Email ini sudah terdaftar. Masuk dengan email itu.";
   }
   if (
     lower.includes("rate limit") ||
     lower.includes("only request this after") ||
     lower.includes("too many requests")
   ) {
-    return "Terlalu banyak permintaan dalam waktu singkat. Tunggu beberapa saat lalu coba lagi.";
+    return "Terlalu banyak permintaan. Tunggu satu menit, lalu coba lagi.";
   }
   if (lower.includes("signups not allowed")) {
-    return "Pendaftaran akun baru sedang dinonaktifkan sementara.";
+    return "Pendaftaran akun baru sedang ditutup.";
   }
   if (lower.includes("auth session missing")) {
-    return "Sesi pemulihan tidak ditemukan atau sudah kedaluwarsa. Ulangi dari tautan email terbaru.";
+    return "Tautan sudah kedaluwarsa. Minta tautan baru.";
   }
   if (lower.includes("new password should be different")) {
-    return "Kata sandi baru harus berbeda dari kata sandi sebelumnya.";
+    return "Kata sandi baru harus berbeda dari yang lama.";
   }
   if (lower.includes("password should be at least")) {
-    return "Kata sandi minimal 8 karakter dengan kombinasi huruf dan angka.";
+    return "Kata sandi minimal 8 karakter, ada huruf dan angka.";
   }
   if (lower.includes("unable to validate email address") || lower.includes("invalid email")) {
-    return "Format alamat email tidak valid. Periksa kembali emailmu.";
+    return "Format email tidak valid.";
+  }
+  if (lower.includes("fetch") || lower.includes("network")) {
+    return "Tidak bisa terhubung. Periksa internetmu, lalu coba lagi.";
   }
 
-  return message;
+  return "Terjadi kendala. Coba lagi sebentar lagi.";
 }

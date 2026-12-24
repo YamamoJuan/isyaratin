@@ -17,9 +17,5 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  return NextResponse.redirect(
-    `${origin}/masuk?error=${encodeURIComponent(
-      "Tautan verifikasi atau masuk tidak valid atau telah kedaluwarsa."
-    )}`
-  );
+  return NextResponse.redirect(`${origin}/masuk?error=link`);
 }
