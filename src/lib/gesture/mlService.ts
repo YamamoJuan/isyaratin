@@ -1,0 +1,35 @@
+import { recognitionSchema, type GestureErrorCode, type GestureRequest, type Recognition } from "./contract";
+
+const TIMEOUT_MS = 5000;
+
+type Result = { ok: true; recognition: Recognition } | { ok: false; code: GestureErrorCode };
+
+/** Server only: the browser never learns the address of the Python service. */
+export async function askMlService(gesture: GestureRequest): Promise<Result> {
+  const base = process.env.ML_SERVICE_URL || "http://127.0.0.1:8765";
+  try {
+    const response = await fetch(new URL("/v1/recognize", base), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(gesture),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+      cache: "no-store",
+    });
+    if (response.status === 422) return { ok: false, code: "invalid_request" };
+    if (!response.ok) {
+      console.error(`ML service answered ${response.status}`);
+      return { ok: false, code: "ml_error" };
+    }
+    const parsed = recognitionSchema.safeParse(await response.json());
+    if (!parsed.success) {
+      console.error("ML service sent an unexpected answer", parsed.error.issues);
+      return { ok: false, code: "ml_error" };
+    }
+    return { ok: true, recognition: parsed.data };
+  } catch (error) {
+    if (error instanceof SyntaxError) return { ok: false, code: "ml_error" };
+    const timedOut = error instanceof Error && error.name === "TimeoutError";
+    console.error("ML service not reachable:", error instanceof Error ? error.message : error);
+    return { ok: false, code: timedOut ? "ml_timeout" : "ml_unavailable" };
+  }
+}
