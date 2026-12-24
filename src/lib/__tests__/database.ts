@@ -26,10 +26,14 @@ export async function openDatabase(before = "999") {
   const db = await PGlite.create({ extensions: { pgcrypto } });
   await db.exec(SUPABASE);
   const files = fs.readdirSync(MIGRATIONS).filter((f) => f.endsWith(".sql") && f < before);
-  for (const file of files.sort()) {
-    await db.exec(fs.readFileSync(path.join(MIGRATIONS, file), "utf8"));
-  }
+  for (const file of files.sort()) await applyMigration(db, file);
   return db;
+}
+
+/** Applies the migration whose file name starts with `name`, again if it was applied before. */
+export async function applyMigration(db: PGlite, name: string) {
+  const file = fs.readdirSync(MIGRATIONS).find((f) => f.startsWith(name));
+  await db.exec(fs.readFileSync(path.join(MIGRATIONS, file!), "utf8"));
 }
 
 export async function addUser(db: PGlite, id: string) {
@@ -43,6 +47,12 @@ export async function asUser<T>(db: PGlite, id: string, sql: string, params: unk
     await tx.exec(`set local role ${role}`);
     return (await tx.query<T>(sql, params)).rows;
   });
+}
+
+/** Call a database function that returns one value, as a signed-in user. */
+export async function callAs<T>(db: PGlite, id: string, name: string, params: unknown[] = []) {
+  const sql = `select public.${name}(${params.map((_, i) => `$${i + 1}`).join(", ")}) as r`;
+  return (await asUser<{ r: T }>(db, id, sql, params))[0].r;
 }
 
 export async function totalXp(db: PGlite, id: string) {

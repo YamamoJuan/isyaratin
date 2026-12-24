@@ -1,13 +1,19 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import fs from "fs";
 import path from "path";
+import { NextRequest } from "next/server";
+import { GET } from "@/app/auth/callback/route";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 import {
   getSafeRedirectPath,
   loginSchema,
   magicLinkSchema,
   registerSchema,
+  translateSupabaseAuthError,
 } from "@/lib/validation/auth";
 import { isAuthRoute, isProtectedRoute } from "@/lib/supabase/middleware";
+
+vi.mock("@/lib/supabase/server", () => ({ createServerSupabaseClient: vi.fn() }));
 
 describe("Authentication Validation & Route Protection", () => {
   it("validates registration inputs and password rules", () => {
@@ -53,9 +59,39 @@ describe("Authentication Validation & Route Protection", () => {
     expect(getSafeRedirectPath("/kursus/dasar-dasar-bisindo")).toBe(
       "/kursus/dasar-dasar-bisindo"
     );
-    expect(getSafeRedirectPath("https://evil.example")).toBe("/dashboard");
-    expect(getSafeRedirectPath("//evil.example")).toBe("/dashboard");
-    expect(getSafeRedirectPath(null)).toBe("/dashboard");
+    expect(getSafeRedirectPath("/kuis?pelajaran=1")).toBe("/kuis?pelajaran=1");
+    for (const unsafe of [
+      null,
+      "",
+      "https://evil.example",
+      "javascript:alert(1)",
+      "//evil.example",
+      "/\\evil.example",
+      "\\\\evil.example",
+      "/\t/evil.example",
+      "/\n/evil.example",
+      "/\u0000/evil.example",
+      "/.//evil.example",
+    ]) {
+      expect(getSafeRedirectPath(unsafe)).toBe("/dashboard");
+    }
+  });
+
+  it("never sends the auth callback to another host", async () => {
+    vi.mocked(createServerSupabaseClient).mockResolvedValue({
+      auth: { exchangeCodeForSession: async () => ({ error: null }) },
+    } as never);
+    const location = async (next: string) => {
+      const url = `https://isyaratin.example/auth/callback?code=x&next=${encodeURIComponent(next)}`;
+      return (await GET(new NextRequest(url))).headers.get("location");
+    };
+    expect(await location("/kuis")).toBe("https://isyaratin.example/kuis");
+    expect(await location("/\\evil.example")).toBe("https://isyaratin.example/dashboard");
+  });
+
+  it("shows no raw English error to the learner", () => {
+    expect(translateSupabaseAuthError("Failed to fetch")).toContain("internet");
+    expect(translateSupabaseAuthError("Database error saving new user")).toContain("Terjadi kendala");
   });
 
   it("identifies protected and auth routes accurately", () => {

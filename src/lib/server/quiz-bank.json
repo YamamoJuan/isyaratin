@@ -1,0 +1,332 @@
+[
+  {
+    "id": "66666666-6666-4666-8666-000000000001",
+    "lesson_id": "44444444-4444-4444-8444-000000000001",
+    "prompt": "Mana bentuk tangan untuk “Halo”?",
+    "target_word": "Halo",
+    "explanation": "Pada ilustrasi ini, kelima jari terbuka dan renggang.",
+    "options": [
+      {
+        "id": "77777777-7777-4777-8777-000000000001",
+        "pose_id": "halo",
+        "description": "Kelima jari terbuka dan renggang.",
+        "is_correct": true
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000002",
+        "pose_id": "baik",
+        "description": "Ibu jari tegak, empat jari lainnya mengepal.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000003",
+        "pose_id": "angka_satu",
+        "description": "Telunjuk tegak, jari lainnya menutup.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000004",
+        "pose_id": "oke",
+        "description": "Ujung ibu jari dan telunjuk bertemu, tiga jari lainnya terbuka.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "66666666-6666-4666-8666-000000000002",
+    "lesson_id": "44444444-4444-4444-8444-000000000005",
+    "prompt": "Mana bentuk tangan untuk “Angka 3”?",
+    "target_word": "Angka 3",
+    "explanation": "Pada ilustrasi ini, ibu jari, telunjuk, dan jari tengah terbuka.",
+    "options": [
+      {
+        "id": "77777777-7777-4777-8777-000000000005",
+        "pose_id": "angka_dua",
+        "description": "Telunjuk dan jari tengah tegak, jari lainnya menutup.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000006",
+        "pose_id": "angka_tiga",
+        "description": "Ibu jari, telunjuk, dan jari tengah terbuka, dua jari lainnya menutup.",
+        "is_correct": true
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000007",
+        "pose_id": "angka_empat",
+        "description": "Empat jari tegak, ibu jari melipat ke telapak.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000008",
+        "pose_id": "angka_lima",
+        "description": "Kelima jari terbuka dan renggang.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "66666666-6666-4666-8666-000000000003",
+    "lesson_id": "44444444-4444-4444-8444-000000000004",
+    "prompt": "Mana bentuk tangan untuk “Baik”?",
+    "target_word": "Baik",
+    "explanation": "Pada ilustrasi ini, ibu jari tegak dan empat jari lainnya mengepal.",
+    "options": [
+      {
+        "id": "77777777-7777-4777-8777-000000000009",
+        "pose_id": "terima_kasih",
+        "description": "Empat jari lurus dan rapat.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000010",
+        "pose_id": "teman",
+        "description": "Telunjuk melengkung, jari lainnya menutup.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000011",
+        "pose_id": "baik",
+        "description": "Ibu jari tegak, empat jari lainnya mengepal.",
+        "is_correct": true
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000012",
+        "pose_id": "alfabet_I",
+        "description": "Kelingking tegak, jari lainnya menutup.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "66666666-6666-4666-8666-000000000004",
+    "lesson_id": null,
+    "prompt": "Mana bentuk tangan untuk “Huruf L”?",
+    "target_word": "Huruf L",
+    "explanation": "Pada ilustrasi ini, ibu jari dan telunjuk membentuk sudut siku-siku.",
+    "options": [
+      {
+        "id": "77777777-7777-4777-8777-000000000013",
+        "pose_id": "alfabet_C",
+        "description": "Kelima jari melengkung.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000014",
+        "pose_id": "alfabet_L",
+        "description": "Ibu jari ke samping, telunjuk tegak, jari lainnya menutup.",
+        "is_correct": true
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000015",
+        "pose_id": "alfabet_W",
+        "description": "Telunjuk, jari tengah, dan jari manis terbuka.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000016",
+        "pose_id": "alfabet_Y",
+        "description": "Ibu jari dan kelingking terbuka, tiga jari lainnya menutup.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "66666666-6666-4666-8666-000000000005",
+    "lesson_id": "44444444-4444-4444-8444-000000000002",
+    "prompt": "Mana bentuk tangan untuk “Terima kasih”?",
+    "target_word": "Terima kasih",
+    "explanation": "Pada ilustrasi ini, empat jari lurus dan rapat.",
+    "options": [
+      {
+        "id": "77777777-7777-4777-8777-000000000017",
+        "pose_id": "angka_satu",
+        "description": "Telunjuk tegak, jari lainnya menutup.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000018",
+        "pose_id": "terima_kasih",
+        "description": "Empat jari lurus dan rapat.",
+        "is_correct": true
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000019",
+        "pose_id": "alfabet_Y",
+        "description": "Ibu jari dan kelingking terbuka, tiga jari lainnya menutup.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000020",
+        "pose_id": "oke",
+        "description": "Ujung ibu jari dan telunjuk bertemu, tiga jari lainnya terbuka.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "66666666-6666-4666-8666-000000000006",
+    "lesson_id": "44444444-4444-4444-8444-000000000003",
+    "prompt": "Mana bentuk tangan untuk “Belajar”?",
+    "target_word": "Belajar",
+    "explanation": "Pada ilustrasi ini, kelima jari menguncup.",
+    "options": [
+      {
+        "id": "77777777-7777-4777-8777-000000000021",
+        "pose_id": "halo",
+        "description": "Kelima jari terbuka dan renggang.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000022",
+        "pose_id": "baik",
+        "description": "Ibu jari tegak, empat jari lainnya mengepal.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000023",
+        "pose_id": "belajar",
+        "description": "Kelima jari menguncup.",
+        "is_correct": true
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000024",
+        "pose_id": "angka_dua",
+        "description": "Telunjuk dan jari tengah tegak, jari lainnya menutup.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "66666666-6666-4666-8666-000000000007",
+    "lesson_id": "44444444-4444-4444-8444-000000000005",
+    "prompt": "Mana bentuk tangan untuk “Angka 1”?",
+    "target_word": "Angka 1",
+    "explanation": "Pada ilustrasi ini, telunjuk tegak dan jari lainnya menutup.",
+    "options": [
+      {
+        "id": "77777777-7777-4777-8777-000000000025",
+        "pose_id": "angka_satu",
+        "description": "Telunjuk tegak, jari lainnya menutup.",
+        "is_correct": true
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000026",
+        "pose_id": "angka_dua",
+        "description": "Telunjuk dan jari tengah tegak, jari lainnya menutup.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000027",
+        "pose_id": "angka_tiga",
+        "description": "Ibu jari, telunjuk, dan jari tengah terbuka, dua jari lainnya menutup.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000028",
+        "pose_id": "angka_empat",
+        "description": "Empat jari tegak, ibu jari melipat ke telapak.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "66666666-6666-4666-8666-000000000008",
+    "lesson_id": "44444444-4444-4444-8444-000000000005",
+    "prompt": "Mana bentuk tangan untuk “Angka 2”?",
+    "target_word": "Angka 2",
+    "explanation": "Pada ilustrasi ini, telunjuk dan jari tengah tegak.",
+    "options": [
+      {
+        "id": "77777777-7777-4777-8777-000000000029",
+        "pose_id": "angka_satu",
+        "description": "Telunjuk tegak, jari lainnya menutup.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000030",
+        "pose_id": "angka_dua",
+        "description": "Telunjuk dan jari tengah tegak, jari lainnya menutup.",
+        "is_correct": true
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000031",
+        "pose_id": "angka_empat",
+        "description": "Empat jari tegak, ibu jari melipat ke telapak.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000032",
+        "pose_id": "angka_lima",
+        "description": "Kelima jari terbuka dan renggang.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "66666666-6666-4666-8666-000000000009",
+    "lesson_id": "44444444-4444-4444-8444-000000000005",
+    "prompt": "Mana bentuk tangan untuk “Angka 4”?",
+    "target_word": "Angka 4",
+    "explanation": "Pada ilustrasi ini, empat jari tegak dan ibu jari melipat.",
+    "options": [
+      {
+        "id": "77777777-7777-4777-8777-000000000033",
+        "pose_id": "angka_dua",
+        "description": "Telunjuk dan jari tengah tegak, jari lainnya menutup.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000034",
+        "pose_id": "angka_tiga",
+        "description": "Ibu jari, telunjuk, dan jari tengah terbuka, dua jari lainnya menutup.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000035",
+        "pose_id": "angka_empat",
+        "description": "Empat jari tegak, ibu jari melipat ke telapak.",
+        "is_correct": true
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000036",
+        "pose_id": "angka_lima",
+        "description": "Kelima jari terbuka dan renggang.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "66666666-6666-4666-8666-000000000010",
+    "lesson_id": "44444444-4444-4444-8444-000000000005",
+    "prompt": "Mana bentuk tangan untuk “Angka 5”?",
+    "target_word": "Angka 5",
+    "explanation": "Pada ilustrasi ini, kelima jari terbuka dan renggang.",
+    "options": [
+      {
+        "id": "77777777-7777-4777-8777-000000000037",
+        "pose_id": "angka_satu",
+        "description": "Telunjuk tegak, jari lainnya menutup.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000038",
+        "pose_id": "angka_tiga",
+        "description": "Ibu jari, telunjuk, dan jari tengah terbuka, dua jari lainnya menutup.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000039",
+        "pose_id": "angka_empat",
+        "description": "Empat jari tegak, ibu jari melipat ke telapak.",
+        "is_correct": false
+      },
+      {
+        "id": "77777777-7777-4777-8777-000000000040",
+        "pose_id": "angka_lima",
+        "description": "Kelima jari terbuka dan renggang.",
+        "is_correct": true
+      }
+    ]
+  }
+]
