@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+
+# build output
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# copied from node_modules by scripts/copy-mediapipe.mjs
+public/mediapipe/
+
+# browser tests: may contain recordings of a person
+test-results/
+playwright-report/
+e2e/.fixtures/
+
+# local tools
+.vercel/
+supabase/.temp/
+supabase/.branches/
+npm-debug.log*
+.DS_Store
