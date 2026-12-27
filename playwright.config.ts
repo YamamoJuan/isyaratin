@@ -1,8 +1,11 @@
+import fs from "fs";
 import path from "path";
 import { defineConfig } from "@playwright/test";
 
 /** The isyaratin-ml repository. Its service and recordings are only read. */
 export const ML_REPO = path.resolve(process.env.ML_REPO || "../isyaratin-ml");
+/** Without that repository the tests that need the real model are skipped, and everything else still runs. */
+export const HAS_ML = fs.existsSync(path.join(ML_REPO, ".venv/bin/python"));
 /** Demo mode: no Supabase, no account. */
 export const APP = "http://localhost:3110";
 export const APP_WITHOUT_ML = "http://localhost:3111";
@@ -34,11 +37,15 @@ export default defineConfig({
     },
   },
   webServer: [
-    {
-      command: ".venv/bin/python main.py serve --experimental --port 8766",
-      cwd: ML_REPO,
-      url: "http://127.0.0.1:8766/health",
-    },
+    ...(HAS_ML
+      ? [
+          {
+            command: ".venv/bin/python main.py serve --experimental --port 8766",
+            cwd: ML_REPO,
+            url: "http://127.0.0.1:8766/health",
+          },
+        ]
+      : []),
     {
       command: "npm run build && npx next start -p 3110",
       url: APP,

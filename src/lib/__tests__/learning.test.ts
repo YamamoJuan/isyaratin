@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { courseProgress, currentStreak, EMPTY_PROGRESS, findLesson, lockedBy, nextUp } from "@/lib/learning";
+import { cardsToReview, courseProgress, courseStatus, currentStreak, EMPTY_PROGRESS, findLesson, lockedBy, nextUp } from "@/lib/learning";
 import type { LmsCourse } from "@/types/lms";
 
 /** Course a: module 1 with a1, a2, then module 2 with a3, locked by module 1. Course b: b1. Course c: empty. */
@@ -9,7 +9,7 @@ const course = (id: string, modules: string[][]) =>
     modules: modules.map((lessons, i) => ({
       id: `${id}-m${i}`,
       unlock_after_module_id: i ? `${id}-m${i - 1}` : null,
-      lessons: lessons.map((lesson) => ({ id: lesson })),
+      lessons: lessons.map((lesson) => ({ id: lesson, is_coming_soon: lesson.endsWith("soon"), quiz_questions: [{}], cards: [{ id: `card-${lesson}` }] })),
     })),
   }) as unknown as LmsCourse;
 const courses = [course("a", [["a1", "a2"], ["a3"]]), course("b", [["b1"]]), course("c", [])];
@@ -23,17 +23,40 @@ describe("what to learn next", () => {
     ["the next lesson follows in the same course", ["a1"], "a1", "a2"],
     ["a finished module opens the next one", ["a1", "a2"], "a2", "a3"],
     ["a skipped lesson comes before a locked module", ["a2"], "a2", "a1"],
+    ["a lesson that got locked is not resumed", [], "a3", "a1"],
     ["a finished course leads to another", ["b1"], "b1", "a1"],
     ["a lesson that was removed is ignored", [], "gone", "a1"],
     ["nothing is left", ["a1", "a2", "a3", "b1"], "b1", null],
   ])("%s", (_name, completed, last, expected) => expect(next(completed, last)).toBe(expected));
 });
 
-it("locks a module until the one before is complete", () => {
+it("locks a lesson until those before it are done, but never a finished one", () => {
   const [a] = courses;
-  expect(lockedBy(a, a.modules[1], ["a1"])?.id).toBe("a-m0");
-  expect(lockedBy(a, a.modules[1], ["a1", "a2"])).toBeNull();
-  expect(lockedBy(a, a.modules[0], [])).toBeNull();
+  const lock = (id: string, completed: string[]) =>
+    lockedBy(a, a.modules.flatMap((m) => m.lessons).find((l) => l.id === id)!, completed)?.id ?? null;
+  expect(lock("a1", [])).toBeNull();
+  expect(lock("a2", [])).toBe("a1");
+  expect(lock("a3", ["a1"])).toBe("a2");
+  expect(lock("a3", ["a1", "a2"])).toBeNull();
+  expect(lock("a3", ["a3"])).toBeNull();
+  const soon = course("d", [["d1soon", "d2"]]);
+  expect(lockedBy(soon, soon.modules[0].lessons[1], [])).toBeNull();
+  expect(courseProgress(soon, []).total).toBe(1);
+});
+
+it("completes a course only with a certificate", () => {
+  const [a] = courses;
+  const done = { ...EMPTY_PROGRESS, completedLessonIds: ["a1", "a2", "a3"], passedQuizIds: ["a1", "a2"] };
+  expect(courseStatus(a, done)).toMatchObject({ lessonsDone: true, assessmentOpen: false, unpassed: [{ id: "a3" }] });
+  const passed = { ...done, passedQuizIds: ["a1", "a2", "a3", "a"] };
+  expect(courseStatus(a, passed)).toMatchObject({ assessmentOpen: true, completed: false });
+  expect(courseStatus(a, { ...passed, certificateCourseIds: ["a"] }).completed).toBe(true);
+  expect(courseStatus(courses[2], { ...EMPTY_PROGRESS, passedQuizIds: ["c"] }).assessmentOpen).toBe(false);
+});
+
+it("reviews cards of finished lessons, unknown ones first", () => {
+  const progress = { ...EMPTY_PROGRESS, completedLessonIds: ["a1", "a2"], understoodCardIds: ["card-a1"] };
+  expect(cardsToReview(courses, progress).map((c) => c.id)).toEqual(["card-a2", "card-a1"]);
 });
 
 it("counts progress, also in an empty course", () => {

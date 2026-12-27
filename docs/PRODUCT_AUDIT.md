@@ -1,57 +1,52 @@
 # Audit produk
 
-Kondisi pada commit `deee0a1`, sebelum desain ulang.
+27 Desember 2026, branch `desain-produk` pada `e7ee2c6`, sebelum milestone "platform belajar". Audit lama ada di riwayat git. Selisih terhadap proposal: [PROPOSAL_ALIGNMENT_AUDIT.md](PROPOSAL_ALIGNMENT_AUDIT.md).
 
-## Yang sudah ada
+Dasar: seluruh migration, data layer, komponen, dan tes dibaca; typecheck, lint, dan 100 tes unit dijalankan dan lulus. Proyek Supabase yang asli **tidak dibuka**, jadi migration mana yang sudah diterapkan di sana tidak diketahui.
 
-- Skema Supabase lengkap: jalur, kursus, modul, pelajaran, blok isi, kuis, progres, XP, runtun, pencapaian, RLS.
-- Login email, magic link, reset kata sandi. Panel admin untuk membuat dan menerbitkan kursus.
-- Model tangan 3D dengan 24 pose, dan `/praktik` dengan model eksperimental.
+## Tumpukan
 
-## Yang palsu atau putus
+Next.js 15 (App Router), React 19, TypeScript, Tailwind 3, Supabase (auth, Postgres, RLS, RPC), Three.js, MediaPipe. Tes: Vitest dengan Postgres dalam memori (PGlite), Playwright. Cocok untuk produk ini, tidak ada alasan migrasi.
 
-| Temuan | Tingkat |
+## 1. Sudah berfungsi
+
+- Daftar, masuk, magic link, lupa kata sandi, keluar, sesi, rute terlindungi, pembuatan profil otomatis.
+- RLS di 17 tabel. Progres, XP, runtun, dan pencapaian hanya ditulis fungsi database.
+- Kuis dinilai server, kunci baru dikirim setelah menjawab, XP tidak bisa ganda.
+- Pelajaran selangkah demi selangkah, modul terkunci ditolak di database.
+- Mode demo tanpa Supabase, progres di browser, tanpa XP.
+- `/praktik`: MediaPipe dan layanan ML eksperimental.
+
+## 2. Baru sebagian
+
+| Bagian | Kekurangan |
 |---|---|
-| Kuis: jawaban dinilai di browser, kunci ikut terkirim, hasil tidak pernah disimpan | Tinggi |
-| Mode pratinjau menampilkan orang rekaan: "Nadia", 640 XP, 7 hari beruntun, satu pelajaran sudah selesai | Tinggi |
-| Pelajaran "Halo" selalu tampil selesai, juga untuk pengguna yang login | Tinggi |
-| Jika database gagal, aplikasi diam-diam menampilkan data bawaan | Tinggi |
-| "Tantangan harian" memberi 35 XP untuk satu klik, tanpa tantangan | Tinggi |
-| Bagian kamera di halaman muka adalah gambar dengan skor karangan 94% dan 91% | Sedang |
-| Daftar pelajaran di layar belajar tidak mengikuti kursus. Alamat pelajaran yang salah membuka pelajaran pertama | Sedang |
-| Langkah gerakan ada di kode, tidak di database, jadi admin tidak bisa mengubahnya | Sedang |
-| Target menit harian dan bio disimpan tetapi tidak dipakai di mana pun | Rendah |
+| Kuis | Satu jenis soal: kata ke empat gambar |
+| Dasbor | Pelajaran berikutnya saja. Tanpa XP, level, target, aktivitas |
+| Katalog | Tanpa pencarian, saringan, kategori, tingkat |
+| Kunci pelajaran | Antar modul saja. Dalam satu modul urutan bisa dilompati |
+| Target harian | Kolom `daily_goal_minutes` ada, tidak dipakai |
+| Total XP | Dijumlahkan di browser. Supabase membatasi 1000 baris, jadi totalnya salah untuk pengguna lama |
 
-## Keamanan data
+## 3. Prototipe
 
-Selain yang ditutup migration 005:
+- Model pengenal gerakan: 8 label tak terverifikasi, 17 klip, satu orang. Bukan alat penilai.
+- Semua pose 3D: satu tangan, diam, belum diverifikasi sebagai BISINDO.
 
-- Pengguna bisa menulis `lesson_progress` dan `course_enrollments` sendiri, lalu mendapat XP pencapaian dari progres palsu.
-- `quiz_options.is_correct` bisa dibaca semua pengguna.
-- `complete_daily_challenge_secure` memberi XP tanpa syarat.
-- Modul terkunci hanya dikunci di tampilan.
+## 4. Belum ada
 
-## Masalah pengalaman
+Kartu belajar, tantangan harian (yang lama memberi XP untuk satu klik dan sudah dicabut), peta perjalanan, kuis akhir, ujian praktik, sertifikat, materi teori bersumber, video isyarat.
 
-- Enam menu, dan "Kuis" tidak terhubung ke pelajaran.
-- Dasbor setinggi 2.490 px dan 432 kata. Tindakan utama ada di bawah empat statistik.
-- Pelajaran setinggi 2.583 px dengan 398 kata, semuanya tampil sekaligus.
-- Pilihan jawaban kuis berupa teks yang menjelaskan bentuk tangan. Gambarnya hanya satu dan ada di samping.
-- Hampir semua halaman memakai resep yang sama: kartu di dalam kartu, label kapital kecil, judul besar, subjudul.
+**Temuan terpenting:** kursus dinyatakan selesai begitu semua pelajaran dibuka dan latihannya dikerjakan, *benar atau salah*. Itu bertentangan dengan syarat kelulusan.
 
-## Kendala
+## 5. Dipakai ulang
 
-- **Tidak ada satu pun materi yang terverifikasi sebagai BISINDO.** Kursus, pose, dan soal ditandai `is_illustrative_placeholder`.
-- Model 3D hanya satu tangan dan diam. Alfabet BISINDO memakai dua tangan.
-- Isi baru sedikit: 5 pelajaran di 2 kursus. Dua kursus dan satu jalur masih kosong.
-- Pose "Angka 3" di aplikasi berbeda dari rekaman di dataset ML. Mana yang benar belum diketahui.
+Skema dan RPC (diperluas), `LearningContext`, `FocusShell`, `Stage`, `HandScene`, semua form auth, tes PGlite, tiruan Supabase untuk Playwright.
 
-## Urutan kerja
+## 6. Dirapikan
 
-1. Token warna, huruf, dan komponen dasar.
-2. Migration: tutup penulisan progres, sembunyikan kunci, kuis bertahap yang dinilai server.
-3. Satu sumber data belajar untuk semua halaman.
-4. Navigasi, dasbor, kursus.
-5. Pelajaran dan kuis dalam mode fokus.
-6. Profil, halaman muka, masuk, admin, alfabet, praktik.
-7. Uji alur penuh, aksesibilitas, dan ponsel.
+Penilaian kuis (jawaban umum, bukan hanya satu pilihan), aturan kunci pelajaran, token warna, dasbor, katalog, kursus, halaman muka, profil.
+
+## 7. Jangan disentuh dulu
+
+`src/lib/gesture/*`, `/praktik`, `/api/gesture/recognize`, `public/models`, `public/mediapipe`, dan repo `isyaratin-ml`.

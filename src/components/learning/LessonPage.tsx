@@ -1,17 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ArrowRight, CircleCheck } from "lucide-react";
 import { FocusShell } from "@/components/layout/FocusShell";
 import { WhenReady } from "@/components/learning/WhenReady";
 import { QuizRunner } from "@/components/quiz/QuizRunner";
+import { ScoreSummary } from "@/components/quiz/ScoreSummary";
 import { Button, ButtonLink } from "@/components/ui/Button";
-import { Message, Notice } from "@/components/ui/feedback";
-import { HandImage, Stage } from "@/components/ui/Stage";
+import { Message, Notice, ProgressBar } from "@/components/ui/feedback";
+import { Confetti, Rewards } from "@/components/ui/Celebration";
 import { StepHeading } from "@/components/ui/StepHeading";
 import { useLearning } from "@/lib/context/LearningContext";
-import { findLesson, lockedBy, nextUp } from "@/lib/learning";
-import type { QuizResult } from "@/lib/quiz/client";
+import { courseStatus, findLesson, lessonsOf, lockedBy, nextUp, PASS_SCORE } from "@/lib/learning";
+import type { QuizResult, QuizScope } from "@/lib/quiz/client";
 import type { LmsCourse, LmsLesson, Reward } from "@/types/lms";
+import { CardDeck } from "./CardDeck";
+import { LessonStages } from "./LessonStages";
 import { LessonStep, needsAnswer, stepsOf } from "./LessonStep";
 
 export function LessonPage({ slug }: { slug: string }) {
@@ -26,7 +30,14 @@ export function LessonPage({ slug }: { slug: string }) {
             </Message>
           );
         }
-        const lock = lockedBy(found.course, found.module, progress.completedLessonIds);
+        const lock = lockedBy(found.course, found.lesson, progress.completedLessonIds);
+        if (found.lesson.is_coming_soon) {
+          return (
+            <Message title={found.lesson.title} text="Materinya masih menunggu verifikasi, jadi belum bisa dipelajari.">
+              <ButtonLink href={`/kursus/${found.course.slug}`}>Buka kursus</ButtonLink>
+            </Message>
+          );
+        }
         if (lock) {
           return (
             <Message title="Pelajaran ini masih terkunci" text={`Selesaikan “${lock.title}” dulu.`}>
@@ -34,7 +45,7 @@ export function LessonPage({ slug }: { slug: string }) {
             </Message>
           );
         }
-        return <LessonFlow course={found.course} lesson={found.lesson} />;
+        return <LessonFlow key={found.lesson.id} course={found.course} lesson={found.lesson} />;
       }}
     </WhenReady>
   );
@@ -44,11 +55,15 @@ function LessonFlow({ course, lesson }: { course: LmsCourse; lesson: LmsLesson }
   const { startLesson, completeLesson, recordQuiz, isDemo } = useLearning();
   const steps = stepsOf(lesson.contents);
   const hasQuiz = lesson.quiz_questions.length > 0;
-  const total = steps.length + (hasQuiz ? 1 : 0);
+  const cards = lesson.cards;
+  const total = steps.length + (cards.length > 0 ? 1 : 0) + (hasQuiz ? 1 : 0);
 
   const [index, setIndex] = useState(0);
   const [answered, setAnswered] = useState<string[]>([]);
+  const [cardsDone, setCardsDone] = useState(cards.length === 0);
+  const [quizScope] = useState<QuizScope>({ kind: "lesson", id: lesson.id });
   const [quiz, setQuiz] = useState<QuizResult | null>(null);
+  const [quizResults, setQuizResults] = useState<boolean[]>([]);
   const [saving, setSaving] = useState<"idle" | "busy" | "failed" | "saved">("idle");
   const [rewards, setRewards] = useState<Reward[]>([]);
   const openedAt = useRef(0);
@@ -60,6 +75,8 @@ function LessonFlow({ course, lesson }: { course: LmsCourse; lesson: LmsLesson }
     startLesson(lesson.id).catch((error) => console.error("Lesson start was not saved:", error));
   }, [lesson.id, startLesson]);
 
+  const stages = [steps.length > 0 && "Materi", cards.length > 0 && "Kartu", hasQuiz && "Latihan"].filter((s) => s !== false);
+  const above = (current: string) => <LessonStages title={lesson.title} stages={stages} current={current} />;
   const close = { href: `/kursus/${course.slug}`, label: "Tutup pelajaran" };
 
   const save = async (result: QuizResult | null) => {
@@ -78,18 +95,35 @@ function LessonFlow({ course, lesson }: { course: LmsCourse; lesson: LmsLesson }
   };
 
   if (saving !== "idle") {
-    return <Finish lesson={lesson} course={course} state={saving} quiz={quiz} rewards={rewards} onRetry={() => save(quiz)} />;
+    return <Finish lesson={lesson} course={course} state={saving} quiz={quiz} quizResults={quizResults} rewards={rewards} onRetry={() => save(quiz)} />;
   }
 
   const step = steps[index];
+  if (!step && !cardsDone) {
+    return (
+      <CardDeck
+        cards={cards}
+        close={close}
+        above={above("Kartu")}
+        from={(steps.length / total) * 100}
+        to={((steps.length + 1) / total) * 100}
+        onDone={() => {
+          setCardsDone(true);
+          if (!hasQuiz) void save(null);
+        }}
+      />
+    );
+  }
   if (!step && hasQuiz) {
     return (
       <QuizRunner
-        lessonId={lesson.id}
+        scope={quizScope}
         close={close}
-        progressFrom={(steps.length / total) * 100}
-        onFinish={(result) => {
+        above={above("Latihan")}
+        progressFrom={((total - 1) / total) * 100}
+        onFinish={(result, _mistakes, results) => {
           setQuiz(result);
+          setQuizResults(results);
           void save(result);
         }}
       />
@@ -108,6 +142,7 @@ function LessonFlow({ course, lesson }: { course: LmsCourse; lesson: LmsLesson }
     <FocusShell
       close={close}
       progress={(index / total) * 100}
+      above={above("Materi")}
       action={
         <div className="flex gap-3 sm:justify-end">
           {index > 0 && (
@@ -121,10 +156,15 @@ function LessonFlow({ course, lesson }: { course: LmsCourse; lesson: LmsLesson }
             onClick={() => (last ? save(null) : setIndex(index + 1))}
           >
             {last ? "Selesai" : "Lanjut"}
+            {!last && <ArrowRight className="h-5 w-5" aria-hidden="true" />}
           </Button>
         </div>
       }
     >
+      <p className="mb-3 text-sm font-semibold text-ink-soft">
+        Langkah {index + 1} dari {steps.length}
+        {index === 0 && lesson.subtitle && <span className="font-normal"> · Tujuan: {lesson.subtitle}</span>}
+      </p>
       <LessonStep step={step} onAnswered={() => setAnswered([...answered, step.id])} />
     </FocusShell>
   );
@@ -135,11 +175,12 @@ interface FinishProps {
   course: LmsCourse;
   state: "busy" | "failed" | "saved";
   quiz: QuizResult | null;
+  quizResults: boolean[];
   rewards: Reward[];
   onRetry: () => void;
 }
 
-function Finish({ lesson, course, state, quiz, rewards, onRetry }: FinishProps) {
+function Finish({ lesson, course, state, quiz, quizResults, rewards, onRetry }: FinishProps) {
   const { courses, progress } = useLearning();
   if (state === "busy") {
     return (
@@ -160,33 +201,47 @@ function Finish({ lesson, course, state, quiz, rewards, onRetry }: FinishProps) 
       </div>
     );
   }
-  const xp = rewards.reduce((sum, reward) => sum + reward.xp_awarded, 0);
-  const unlocked = rewards.flatMap((reward) => reward.newly_unlocked_achievements);
   const next = nextUp(courses, progress);
+  const { lessonsDone } = courseStatus(course, progress);
+  const lessons = lessonsOf(course);
+  const done = lessons.filter((l) => progress.completedLessonIds.includes(l.id)).length;
+  const passed = !quiz || quiz.correct_count * 100 >= PASS_SCORE * quiz.total_questions;
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-5 py-10">
-      <Stage className="h-56">
-        <HandImage poseId={lesson.pose_id} />
-      </Stage>
-      <StepHeading className="mt-6 text-title">
-        {next?.course === course ? `“${lesson.title}” selesai` : `Kursus “${course.title}” selesai`}
-      </StepHeading>
+      <Confetti />
+      <CircleCheck className="mb-4 h-16 w-16 animate-pop fill-lime" aria-hidden="true" />
+      <StepHeading className="animate-rise text-display">“{lesson.title}” selesai</StepHeading>
       {quiz && (
-        <p className="mt-2 text-ink-soft">
+        <p className="mt-3 text-lg">
           Latihan: {quiz.correct_count} dari {quiz.total_questions} benar
         </p>
       )}
-      {xp > 0 && <p className="mt-2 font-semibold text-good">+{xp} XP</p>}
-      {unlocked.map((achievement) => (
-        <p key={achievement.code} className="mt-1 text-sm">
-          Pencapaian baru: <strong>{achievement.title}</strong>
+      {quiz && <ScoreSummary result={quiz} results={quizResults} />}
+      {!passed && (
+        <Notice className="mt-4">
+          Nilai {PASS_SCORE}% dibutuhkan untuk ujian praktik. Kamu bisa mengulang latihannya kapan saja.
+        </Notice>
+      )}
+      <Rewards rewards={rewards} />
+      <div className="mt-6">
+        <p className="flex justify-between gap-3 text-sm font-semibold">
+          <span>{course.title}</span>
+          <span className="shrink-0 tabular-nums">
+            {done} / {lessons.length} pelajaran
+          </span>
         </p>
-      ))}
+        <ProgressBar value={Math.round((done / lessons.length) * 100)} label={`Progres ${course.title}`} className="mt-2" />
+      </div>
       <div className="mt-8 flex flex-col gap-3">
-        {next ? (
-          <ButtonLink href={`/belajar/${next.lesson.slug}`}>Lanjut: {next.lesson.title}</ButtonLink>
+        {lessonsDone && next?.course !== course ? (
+          <ButtonLink href={`/kursus/${course.slug}`}>Lanjut ke kuis akhir</ButtonLink>
         ) : (
-          <ButtonLink href="/kuis">Buka kuis</ButtonLink>
+          next && <ButtonLink href={`/belajar/${next.lesson.slug}`}>Lanjut: {next.lesson.title}</ButtonLink>
+        )}
+        {!passed && (
+          <ButtonLink href={`/kuis/${lesson.slug}`} variant="secondary">
+            Ulangi latihan
+          </ButtonLink>
         )}
         <ButtonLink href="/dashboard" variant="quiet">
           Cukup untuk sekarang

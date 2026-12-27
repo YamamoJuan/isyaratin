@@ -29,12 +29,13 @@
     }
   },
   "include": [
-    "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
-    ".next/types/**/*.ts",
+    ".next-e2e/demo-dev/types/**/*.ts",
     ".next-e2e/demo/types/**/*.ts",
-    ".next-e2e/saved/types/**/*.ts"
+    ".next-e2e/saved/types/**/*.ts",
+    ".next/types/**/*.ts",
+    "next-env.d.ts"
   ],
   "exclude": [
     "node_modules"

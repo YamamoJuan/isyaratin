@@ -3,10 +3,10 @@ import type { UserProfile } from "@/types/lms";
 
 /** The names come from the database; the looks follow the current palette. */
 export const AVATARS: Record<UserProfile["avatar_seed"], { label: string; look: string }> = {
-  cobalt: { label: "Biru", look: "bg-primary text-white" },
-  lavender: { label: "Biru muda", look: "bg-primary-soft text-primary-dark" },
-  lime: { label: "Hijau", look: "bg-good text-white" },
-  tangerine: { label: "Merah", look: "bg-bad text-white" },
+  cobalt: { label: "Biru", look: "bg-accent text-white" },
+  lavender: { label: "Lavender", look: "bg-lavender text-ink" },
+  lime: { label: "Hijau muda", look: "bg-lime text-ink" },
+  tangerine: { label: "Oranye", look: "bg-tangerine text-ink" },
   ink: { label: "Hitam", look: "bg-ink text-white" },
 };
 

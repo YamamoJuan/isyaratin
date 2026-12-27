@@ -32,13 +32,15 @@ interface Options {
   canvas: HTMLCanvasElement;
   /** Closes the camera, also while it is still opening. */
   signal: AbortSignal;
+  /** Permission was given; from here on the hand detector loads. */
+  onStream?: () => void;
   onHands: (result: HandLandmarkerResult, timestamp: number) => void;
   /** The camera or detector stopped after a successful start. */
   onLost: (problem: CameraProblem) => void;
 }
 
 /** Opens the webcam and reports the hands in every new picture. Pictures never leave the browser. */
-export async function openHandCamera({ video, canvas, signal, onHands, onLost }: Options) {
+export async function openHandCamera({ video, canvas, signal, onStream, onHands, onLost }: Options) {
   if (!navigator.mediaDevices?.getUserMedia) throw new CameraError("camera_unsupported");
 
   let stream: MediaStream;
@@ -63,6 +65,7 @@ export async function openHandCamera({ video, canvas, signal, onHands, onLost }:
   };
   if (signal.aborted) return close();
   signal.addEventListener("abort", close, { once: true });
+  onStream?.();
 
   try {
     video.srcObject = stream;

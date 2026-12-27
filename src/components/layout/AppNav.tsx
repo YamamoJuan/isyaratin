@@ -2,28 +2,28 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Camera, CircleHelp, Hand, User } from "lucide-react";
+import { BookOpen, Dumbbell, House, Trophy, User } from "lucide-react";
 import { Logo } from "./Logo";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
-  { href: "/dashboard", label: "Belajar", icon: Hand, also: [] },
-  { href: "/kursus", label: "Kursus", icon: BookOpen, also: ["/alfabet"] },
-  { href: "/kuis", label: "Kuis", icon: CircleHelp, also: [] },
-  { href: "/praktik", label: "Kamera", icon: Camera, also: [] },
-  { href: "/profil", label: "Profil", icon: User, also: ["/leaderboard", "/admin"] },
+  { href: "/dashboard", label: "Beranda", icon: House, also: [] },
+  { href: "/kursus", label: "Kursus", icon: BookOpen, also: ["/alfabet", "/ujian"] },
+  { href: "/kuis", label: "Latihan", icon: Dumbbell, also: ["/praktik"] },
+  { href: "/leaderboard", label: "Peringkat", icon: Trophy, also: [] },
+  { href: "/profil", label: "Profil", icon: User, also: ["/admin"] },
 ];
 
 /** A bar on top, and on phones the same five links at the bottom, within reach of the thumb. */
 export function AppNav() {
   const pathname = usePathname();
   return (
-    <header className="border-line sm:border-b">
+    <header className="border-line sm:border-b sm:bg-card">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-5 pt-2 sm:py-2">
         <Logo />
         <nav
           aria-label="Menu utama"
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] sm:static sm:border-0 sm:pb-0"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] sm:static sm:border-0 sm:bg-transparent sm:pb-0"
         >
           <ul className="flex justify-around sm:gap-1">
             {LINKS.map(({ href, label, icon: Icon, also }) => {

@@ -1,12 +1,13 @@
 export type UserRole = "learner" | "admin";
 
+export type DailyGoalKind = "xp" | "lessons" | "questions";
+
 export interface UserProfile {
   id: string;
   full_name: string;
   avatar_seed: "cobalt" | "tangerine" | "lime" | "lavender" | "ink";
-  bio: string;
-  daily_goal_minutes: number;
-  timezone: string;
+  daily_goal_kind: DailyGoalKind;
+  daily_goal_target: number;
   role: UserRole;
   show_on_leaderboard: boolean;
   created_at?: string;
@@ -31,6 +32,25 @@ export interface LessonContentBlock {
   sort_order: number;
 }
 
+export interface LearningCard {
+  id: string;
+  lesson_id: string;
+  term: string;
+  meaning: string;
+  note: string;
+  pose_id: string | null;
+  video_url: string | null;
+  sort_order: number;
+}
+
+export interface PracticalAssessment {
+  title: string;
+  instructions: string[];
+  tasks: { label: string; title: string }[];
+  pass_score: number;
+  integration_status: "pending" | "ready";
+}
+
 export interface LmsLesson {
   id: string;
   module_id: string;
@@ -47,7 +67,10 @@ export interface LmsLesson {
   sort_order: number;
   is_published: boolean;
   is_illustrative_placeholder: boolean;
+  /** Announced without verified material: cannot be opened and is not required. */
+  is_coming_soon: boolean;
   contents: LessonContentBlock[];
+  cards: LearningCard[];
   quiz_questions: { id: string }[];
 }
 
@@ -75,6 +98,9 @@ export interface LmsCourse {
   sort_order: number;
   is_published: boolean;
   is_illustrative_placeholder: boolean;
+  /** The title of its learning path. */
+  category: string;
+  assessment: PracticalAssessment | null;
   modules: LmsModule[];
 }
 

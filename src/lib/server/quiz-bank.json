@@ -2,31 +2,41 @@
   {
     "id": "66666666-6666-4666-8666-000000000001",
     "lesson_id": "44444444-4444-4444-8444-000000000001",
+    "kind": "sign_choice",
     "prompt": "Mana bentuk tangan untuk “Halo”?",
-    "target_word": "Halo",
     "explanation": "Pada ilustrasi ini, kelima jari terbuka dan renggang.",
+    "pose_id": null,
+    "video_url": null,
     "options": [
       {
         "id": "77777777-7777-4777-8777-000000000001",
+        "label": "Telapak Terbuka",
         "pose_id": "halo",
+        "video_url": null,
         "description": "Kelima jari terbuka dan renggang.",
         "is_correct": true
       },
       {
         "id": "77777777-7777-4777-8777-000000000002",
+        "label": "Ibu Jari Tegak",
         "pose_id": "baik",
+        "video_url": null,
         "description": "Ibu jari tegak, empat jari lainnya mengepal.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000003",
+        "label": "Telunjuk Tegak",
         "pose_id": "angka_satu",
+        "video_url": null,
         "description": "Telunjuk tegak, jari lainnya menutup.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000004",
+        "label": "Lingkaran Jari",
         "pose_id": "oke",
+        "video_url": null,
         "description": "Ujung ibu jari dan telunjuk bertemu, tiga jari lainnya terbuka.",
         "is_correct": false
       }
@@ -35,31 +45,41 @@
   {
     "id": "66666666-6666-4666-8666-000000000002",
     "lesson_id": "44444444-4444-4444-8444-000000000005",
+    "kind": "sign_choice",
     "prompt": "Mana bentuk tangan untuk “Angka 3”?",
-    "target_word": "Angka 3",
     "explanation": "Pada ilustrasi ini, ibu jari, telunjuk, dan jari tengah terbuka.",
+    "pose_id": null,
+    "video_url": null,
     "options": [
       {
         "id": "77777777-7777-4777-8777-000000000005",
+        "label": "Dua Jari (V)",
         "pose_id": "angka_dua",
+        "video_url": null,
         "description": "Telunjuk dan jari tengah tegak, jari lainnya menutup.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000006",
+        "label": "Tiga Jari Aktif",
         "pose_id": "angka_tiga",
+        "video_url": null,
         "description": "Ibu jari, telunjuk, dan jari tengah terbuka, dua jari lainnya menutup.",
         "is_correct": true
       },
       {
         "id": "77777777-7777-4777-8777-000000000007",
+        "label": "Empat Jari Lurus",
         "pose_id": "angka_empat",
+        "video_url": null,
         "description": "Empat jari tegak, ibu jari melipat ke telapak.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000008",
+        "label": "Lima Jari Terbuka",
         "pose_id": "angka_lima",
+        "video_url": null,
         "description": "Kelima jari terbuka dan renggang.",
         "is_correct": false
       }
@@ -68,31 +88,41 @@
   {
     "id": "66666666-6666-4666-8666-000000000003",
     "lesson_id": "44444444-4444-4444-8444-000000000004",
+    "kind": "sign_choice",
     "prompt": "Mana bentuk tangan untuk “Baik”?",
-    "target_word": "Baik",
     "explanation": "Pada ilustrasi ini, ibu jari tegak dan empat jari lainnya mengepal.",
+    "pose_id": null,
+    "video_url": null,
     "options": [
       {
         "id": "77777777-7777-4777-8777-000000000009",
+        "label": "Jari Rapat Miring",
         "pose_id": "terima_kasih",
+        "video_url": null,
         "description": "Empat jari lurus dan rapat.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000010",
+        "label": "Telunjuk Melengkung",
         "pose_id": "teman",
+        "video_url": null,
         "description": "Telunjuk melengkung, jari lainnya menutup.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000011",
+        "label": "Ibu Jari Tegak",
         "pose_id": "baik",
+        "video_url": null,
         "description": "Ibu jari tegak, empat jari lainnya mengepal.",
         "is_correct": true
       },
       {
         "id": "77777777-7777-4777-8777-000000000012",
+        "label": "Kelingking Tegak",
         "pose_id": "alfabet_I",
+        "video_url": null,
         "description": "Kelingking tegak, jari lainnya menutup.",
         "is_correct": false
       }
@@ -101,31 +131,41 @@
   {
     "id": "66666666-6666-4666-8666-000000000004",
     "lesson_id": null,
+    "kind": "sign_choice",
     "prompt": "Mana bentuk tangan untuk “Huruf L”?",
-    "target_word": "Huruf L",
     "explanation": "Pada ilustrasi ini, ibu jari dan telunjuk membentuk sudut siku-siku.",
+    "pose_id": null,
+    "video_url": null,
     "options": [
       {
         "id": "77777777-7777-4777-8777-000000000013",
+        "label": "Lengkungan Terbuka",
         "pose_id": "alfabet_C",
+        "video_url": null,
         "description": "Kelima jari melengkung.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000014",
+        "label": "Sudut Siku-Siku",
         "pose_id": "alfabet_L",
+        "video_url": null,
         "description": "Ibu jari ke samping, telunjuk tegak, jari lainnya menutup.",
         "is_correct": true
       },
       {
         "id": "77777777-7777-4777-8777-000000000015",
+        "label": "Tiga Cabang Jari",
         "pose_id": "alfabet_W",
+        "video_url": null,
         "description": "Telunjuk, jari tengah, dan jari manis terbuka.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000016",
+        "label": "Ibu Jari & Kelingking",
         "pose_id": "alfabet_Y",
+        "video_url": null,
         "description": "Ibu jari dan kelingking terbuka, tiga jari lainnya menutup.",
         "is_correct": false
       }
@@ -134,31 +174,41 @@
   {
     "id": "66666666-6666-4666-8666-000000000005",
     "lesson_id": "44444444-4444-4444-8444-000000000002",
+    "kind": "sign_choice",
     "prompt": "Mana bentuk tangan untuk “Terima kasih”?",
-    "target_word": "Terima kasih",
     "explanation": "Pada ilustrasi ini, empat jari lurus dan rapat.",
+    "pose_id": null,
+    "video_url": null,
     "options": [
       {
         "id": "77777777-7777-4777-8777-000000000017",
+        "label": "Telunjuk Tegak",
         "pose_id": "angka_satu",
+        "video_url": null,
         "description": "Telunjuk tegak, jari lainnya menutup.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000018",
+        "label": "Jari Rapat",
         "pose_id": "terima_kasih",
+        "video_url": null,
         "description": "Empat jari lurus dan rapat.",
         "is_correct": true
       },
       {
         "id": "77777777-7777-4777-8777-000000000019",
+        "label": "Ibu Jari & Kelingking",
         "pose_id": "alfabet_Y",
+        "video_url": null,
         "description": "Ibu jari dan kelingking terbuka, tiga jari lainnya menutup.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000020",
+        "label": "Lingkaran Jari",
         "pose_id": "oke",
+        "video_url": null,
         "description": "Ujung ibu jari dan telunjuk bertemu, tiga jari lainnya terbuka.",
         "is_correct": false
       }
@@ -167,31 +217,41 @@
   {
     "id": "66666666-6666-4666-8666-000000000006",
     "lesson_id": "44444444-4444-4444-8444-000000000003",
+    "kind": "sign_choice",
     "prompt": "Mana bentuk tangan untuk “Belajar”?",
-    "target_word": "Belajar",
     "explanation": "Pada ilustrasi ini, kelima jari menguncup.",
+    "pose_id": null,
+    "video_url": null,
     "options": [
       {
         "id": "77777777-7777-4777-8777-000000000021",
+        "label": "Telapak Terbuka",
         "pose_id": "halo",
+        "video_url": null,
         "description": "Kelima jari terbuka dan renggang.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000022",
+        "label": "Ibu Jari Tegak",
         "pose_id": "baik",
+        "video_url": null,
         "description": "Ibu jari tegak, empat jari lainnya mengepal.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000023",
+        "label": "Jari Menguncup",
         "pose_id": "belajar",
+        "video_url": null,
         "description": "Kelima jari menguncup.",
         "is_correct": true
       },
       {
         "id": "77777777-7777-4777-8777-000000000024",
+        "label": "Dua Jari (V)",
         "pose_id": "angka_dua",
+        "video_url": null,
         "description": "Telunjuk dan jari tengah tegak, jari lainnya menutup.",
         "is_correct": false
       }
@@ -200,31 +260,41 @@
   {
     "id": "66666666-6666-4666-8666-000000000007",
     "lesson_id": "44444444-4444-4444-8444-000000000005",
+    "kind": "sign_choice",
     "prompt": "Mana bentuk tangan untuk “Angka 1”?",
-    "target_word": "Angka 1",
     "explanation": "Pada ilustrasi ini, telunjuk tegak dan jari lainnya menutup.",
+    "pose_id": null,
+    "video_url": null,
     "options": [
       {
         "id": "77777777-7777-4777-8777-000000000025",
+        "label": "Telunjuk Tegak",
         "pose_id": "angka_satu",
+        "video_url": null,
         "description": "Telunjuk tegak, jari lainnya menutup.",
         "is_correct": true
       },
       {
         "id": "77777777-7777-4777-8777-000000000026",
+        "label": "Dua Jari (V)",
         "pose_id": "angka_dua",
+        "video_url": null,
         "description": "Telunjuk dan jari tengah tegak, jari lainnya menutup.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000027",
+        "label": "Tiga Jari Aktif",
         "pose_id": "angka_tiga",
+        "video_url": null,
         "description": "Ibu jari, telunjuk, dan jari tengah terbuka, dua jari lainnya menutup.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000028",
+        "label": "Empat Jari Lurus",
         "pose_id": "angka_empat",
+        "video_url": null,
         "description": "Empat jari tegak, ibu jari melipat ke telapak.",
         "is_correct": false
       }
@@ -233,31 +303,41 @@
   {
     "id": "66666666-6666-4666-8666-000000000008",
     "lesson_id": "44444444-4444-4444-8444-000000000005",
+    "kind": "sign_choice",
     "prompt": "Mana bentuk tangan untuk “Angka 2”?",
-    "target_word": "Angka 2",
     "explanation": "Pada ilustrasi ini, telunjuk dan jari tengah tegak.",
+    "pose_id": null,
+    "video_url": null,
     "options": [
       {
         "id": "77777777-7777-4777-8777-000000000029",
+        "label": "Telunjuk Tegak",
         "pose_id": "angka_satu",
+        "video_url": null,
         "description": "Telunjuk tegak, jari lainnya menutup.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000030",
+        "label": "Dua Jari (V)",
         "pose_id": "angka_dua",
+        "video_url": null,
         "description": "Telunjuk dan jari tengah tegak, jari lainnya menutup.",
         "is_correct": true
       },
       {
         "id": "77777777-7777-4777-8777-000000000031",
+        "label": "Empat Jari Lurus",
         "pose_id": "angka_empat",
+        "video_url": null,
         "description": "Empat jari tegak, ibu jari melipat ke telapak.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000032",
+        "label": "Lima Jari Terbuka",
         "pose_id": "angka_lima",
+        "video_url": null,
         "description": "Kelima jari terbuka dan renggang.",
         "is_correct": false
       }
@@ -266,31 +346,41 @@
   {
     "id": "66666666-6666-4666-8666-000000000009",
     "lesson_id": "44444444-4444-4444-8444-000000000005",
+    "kind": "sign_choice",
     "prompt": "Mana bentuk tangan untuk “Angka 4”?",
-    "target_word": "Angka 4",
     "explanation": "Pada ilustrasi ini, empat jari tegak dan ibu jari melipat.",
+    "pose_id": null,
+    "video_url": null,
     "options": [
       {
         "id": "77777777-7777-4777-8777-000000000033",
+        "label": "Dua Jari (V)",
         "pose_id": "angka_dua",
+        "video_url": null,
         "description": "Telunjuk dan jari tengah tegak, jari lainnya menutup.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000034",
+        "label": "Tiga Jari Aktif",
         "pose_id": "angka_tiga",
+        "video_url": null,
         "description": "Ibu jari, telunjuk, dan jari tengah terbuka, dua jari lainnya menutup.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000035",
+        "label": "Empat Jari Lurus",
         "pose_id": "angka_empat",
+        "video_url": null,
         "description": "Empat jari tegak, ibu jari melipat ke telapak.",
         "is_correct": true
       },
       {
         "id": "77777777-7777-4777-8777-000000000036",
+        "label": "Lima Jari Terbuka",
         "pose_id": "angka_lima",
+        "video_url": null,
         "description": "Kelima jari terbuka dan renggang.",
         "is_correct": false
       }
@@ -299,33 +389,1041 @@
   {
     "id": "66666666-6666-4666-8666-000000000010",
     "lesson_id": "44444444-4444-4444-8444-000000000005",
+    "kind": "sign_choice",
     "prompt": "Mana bentuk tangan untuk “Angka 5”?",
-    "target_word": "Angka 5",
     "explanation": "Pada ilustrasi ini, kelima jari terbuka dan renggang.",
+    "pose_id": null,
+    "video_url": null,
     "options": [
       {
         "id": "77777777-7777-4777-8777-000000000037",
+        "label": "Telunjuk Tegak",
         "pose_id": "angka_satu",
+        "video_url": null,
         "description": "Telunjuk tegak, jari lainnya menutup.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000038",
+        "label": "Tiga Jari Aktif",
         "pose_id": "angka_tiga",
+        "video_url": null,
         "description": "Ibu jari, telunjuk, dan jari tengah terbuka, dua jari lainnya menutup.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000039",
+        "label": "Empat Jari Lurus",
         "pose_id": "angka_empat",
+        "video_url": null,
         "description": "Empat jari tegak, ibu jari melipat ke telapak.",
         "is_correct": false
       },
       {
         "id": "77777777-7777-4777-8777-000000000040",
+        "label": "Lima Jari Terbuka",
         "pose_id": "angka_lima",
+        "video_url": null,
         "description": "Kelima jari terbuka dan renggang.",
         "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "1fabac81-ef3d-622b-1246-8c8594154807",
+    "lesson_id": "44444444-4444-4444-8444-000000000005",
+    "kind": "fill_blank",
+    "prompt": "Angka berapa pada ilustrasi ini?",
+    "explanation": "Telunjuk dan jari tengah tegak: angka 2.",
+    "pose_id": "angka_dua",
+    "video_url": null,
+    "options": [
+      {
+        "id": "434be627-f057-7b1c-3ea0-155a9e7d296c",
+        "label": "2",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "4c77bf9d-8030-5536-b54e-56f62b405ae6",
+        "label": "dua",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "ef1e0115-71d0-1027-74bf-11ca282f53a6",
+        "label": "angka 2",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "8e978a6b-5ddb-72b2-55ff-59acd3395166",
+        "label": "angka dua",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "241e5335-caa7-bf9f-2a7c-e61ff53148e0",
+    "lesson_id": "7527e899-76e2-a2e2-b06e-212f988a722b",
+    "kind": "meaning_choice",
+    "prompt": "Unsur apa yang tidak terlihat pada foto tangan?",
+    "explanation": "Foto hanya menunjukkan satu saat.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "3b32bd7c-4b82-2ed5-d48c-e0868a141466",
+        "label": "Gerak",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "6174c13a-2ccb-34f3-a1c4-789d1c7d72a0",
+        "label": "Bentuk tangan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "dd731dc6-ff2f-afb2-613c-e2c7583e2805",
+        "label": "Jari yang tegak",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "e13992cb-9adb-e4ac-37c1-2189683ddf5c",
+        "label": "Posisi ibu jari",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "2abb59fe-b144-8b06-6383-cb534b02b4f8",
+    "lesson_id": "44444444-4444-4444-8444-000000000003",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa yang memakai ilustrasi ini?",
+    "explanation": "Pada kursus ini, bentuk ini dipakai untuk “Belajar”.",
+    "pose_id": "belajar",
+    "video_url": null,
+    "options": [
+      {
+        "id": "df2ae885-2e98-5d58-2a13-105101b443ed",
+        "label": "Belajar",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "0fe9b62e-b694-377d-a333-b542b1b6963c",
+        "label": "Halo",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "faacca54-2652-74a4-2229-25ecd74e6ab5",
+        "label": "Terima kasih",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "d055b73e-477f-9732-dfbc-a708cdc4d95c",
+        "label": "Baik",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "506b0abb-81a0-bafc-ed50-a0de3eb40cde",
+    "lesson_id": "ea8d8a53-9c71-d5dc-08a9-db76efd6ce98",
+    "kind": "meaning_choice",
+    "prompt": "Bagaimana cara sopan meminta perhatian teman Tuli?",
+    "explanation": "Lambaian atau sentuhan pelan terlihat atau terasa, dan tidak mengagetkan.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "34ebdffa-15bf-cb70-a131-6cb2b51177de",
+        "label": "Melambaikan tangan atau menyentuh bahunya pelan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "c35354f4-be2e-5fef-4dd8-c38574c8003b",
+        "label": "Berteriak dari belakang",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "fc566ec9-9ae2-63a3-779c-2ca55c8c8608",
+        "label": "Menarik bajunya",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "8ea35bd4-24e8-f1ca-1e50-dd576ed4f735",
+        "label": "Bertepuk tangan di dekat telinganya",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "5e225b08-ad31-5eea-e920-577e54c469d9",
+    "lesson_id": "44444444-4444-4444-8444-000000000001",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa yang memakai ilustrasi ini?",
+    "explanation": "Pada kursus ini, bentuk ini dipakai untuk “Halo”.",
+    "pose_id": "halo",
+    "video_url": null,
+    "options": [
+      {
+        "id": "7d816130-d274-d0e7-dcb9-8dea2bca8dcb",
+        "label": "Halo",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "f3bcfe08-eaf4-d979-ff42-3443e101c641",
+        "label": "Terima kasih",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "c0cfa68c-82ed-8f47-7063-0a2ace52c01f",
+        "label": "Belajar",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "304470c9-b1a6-1c50-2eaf-7e41c44b55b7",
+        "label": "Baik",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "609b8b43-1774-97f2-926f-6cdc08014557",
+    "lesson_id": "425f3bf1-1679-b225-24b9-e2b70c952f3e",
+    "kind": "meaning_choice",
+    "prompt": "Jari mana yang terbuka?",
+    "explanation": "Tiga jari di tengah menutup.",
+    "pose_id": "alfabet_Y",
+    "video_url": null,
+    "options": [
+      {
+        "id": "4f888e14-73e1-be7e-2c8e-c3b666941167",
+        "label": "Ibu jari dan kelingking",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "6a5f063f-c9a9-07d0-7948-88f248f25c12",
+        "label": "Ibu jari dan telunjuk",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "8b8ba197-05ad-7eb7-8b6d-9b9cd15ecbef",
+        "label": "Telunjuk dan jari tengah",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "a62902a0-f546-c470-68ac-bd6d8ffa32d9",
+        "label": "Semua jari",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "60cb9782-ac30-690c-d263-95589453d39b",
+    "lesson_id": "11768e76-5cef-0a7e-c5a4-571c29bc8246",
+    "kind": "meaning_choice",
+    "prompt": "Mana yang termasuk unsur nonmanual?",
+    "explanation": "Unsur nonmanual ada di luar tangan: kepala, pandangan, wajah, dan mulut.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "78a7ade6-fd00-d593-cbf7-9e11506d5bd6",
+        "label": "Ekspresi wajah",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "b7c94450-6b81-87f8-5d76-559db7a900ab",
+        "label": "Bentuk tangan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "6ecfd581-c365-c182-dbd4-7eed9154abb6",
+        "label": "Arah telapak",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "47c84943-76d7-2772-eb82-39b4e8806c76",
+        "label": "Gerak tangan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "67a41125-d217-dcb0-cbd8-e38ab7dbeaa6",
+    "lesson_id": "44444444-4444-4444-8444-000000000002",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa yang memakai ilustrasi ini?",
+    "explanation": "Pada kursus ini, bentuk ini dipakai untuk “Terima kasih”.",
+    "pose_id": "terima_kasih",
+    "video_url": null,
+    "options": [
+      {
+        "id": "ceffce44-1d1a-5f7b-4a85-88dcb23d88ea",
+        "label": "Terima kasih",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "1cee8993-50ff-fd1a-3d88-ca267ffb46da",
+        "label": "Halo",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "f3096efc-84c6-27cb-e5a8-b027d2dda612",
+        "label": "Belajar",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "ebc37472-f8e2-4746-9b8d-9eccec1bbf6d",
+        "label": "Baik",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "6c0d63a7-e87c-78f9-c934-a63f7ae64b98",
+    "lesson_id": "cfe53f3e-798d-de0b-f33d-831d365289bf",
+    "kind": "meaning_choice",
+    "prompt": "Dari mana BISINDO berasal?",
+    "explanation": "BISINDO berkembang lewat percakapan sehari-hari komunitas Tuli.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "693b0aca-1281-95ff-254b-8aef9b63d045",
+        "label": "Tumbuh alami di komunitas Tuli",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "8797ffed-5730-4c5b-519a-ea38e7809a67",
+        "label": "Disusun khusus untuk sekolah",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "eb67601d-f057-5ca1-0aab-887187c19228",
+        "label": "Diterjemahkan dari bahasa Inggris",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "643c9949-ac57-01ac-f41d-22220c2ac9fe",
+        "label": "Dibuat oleh stasiun televisi",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "b2db942d-8cad-765a-84fe-ce8985467a63",
+    "lesson_id": "44444444-4444-4444-8444-000000000004",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa yang memakai ilustrasi ini?",
+    "explanation": "Pada kursus ini, bentuk ini dipakai untuk “Baik”.",
+    "pose_id": "baik",
+    "video_url": null,
+    "options": [
+      {
+        "id": "33ef2b25-80a5-24a9-b139-20524819e8b8",
+        "label": "Baik",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "80387796-0bd2-ccfb-83b7-4cc62fb07f01",
+        "label": "Halo",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "4c3509a2-96b8-5161-0033-3012f77588d2",
+        "label": "Terima kasih",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "c2fe826b-f726-f37b-d0ac-9077673e04d3",
+        "label": "Belajar",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "eb6d16e7-047e-261d-6b1a-8cc8fc5c0a00",
+    "lesson_id": "c11ceaec-4df6-dba9-0735-0c64eeb9a64d",
+    "kind": "meaning_choice",
+    "prompt": "Bagaimana posisi jari pada tangan ini?",
+    "explanation": "Empat jari lurus tanpa celah.",
+    "pose_id": "terima_kasih",
+    "video_url": null,
+    "options": [
+      {
+        "id": "d23d18ce-b3ca-50ff-9a91-4b55eb2882dd",
+        "label": "Rapat dan lurus",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "81c85c1a-df37-fac2-6be5-dd9f2c00e9e4",
+        "label": "Renggang",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "ecb94111-43ea-d6a7-b5e4-f5a20c527f4a",
+        "label": "Mengepal",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "b1369924-02ca-fda3-67bf-367d4af21736",
+        "label": "Menguncup",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "0f6a2341-c9cb-746e-a235-89df907a1a14",
+    "lesson_id": "44444444-4444-4444-8444-000000000005",
+    "kind": "matching",
+    "prompt": "Pasangkan tangan dengan angkanya",
+    "explanation": "Hitung jari yang terbuka.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "8ad3dfe8-f0fd-9dd8-a201-f252e012e391",
+        "label": "Angka 3",
+        "pose_id": "angka_tiga",
+        "video_url": null,
+        "description": "Ibu jari, telunjuk, dan jari tengah terbuka.",
+        "is_correct": false
+      },
+      {
+        "id": "6b627cd9-e327-f1c2-1531-ecd25b5508fe",
+        "label": "Angka 4",
+        "pose_id": "angka_empat",
+        "video_url": null,
+        "description": "Empat jari tegak, ibu jari melipat.",
+        "is_correct": false
+      },
+      {
+        "id": "225ab02d-d520-43e1-0494-6dfe2e3cb10b",
+        "label": "Angka 5",
+        "pose_id": "angka_lima",
+        "video_url": null,
+        "description": "Kelima jari terbuka dan renggang.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "87cffd2c-a4c0-c162-05e9-690a1919566e",
+    "lesson_id": "425f3bf1-1679-b225-24b9-e2b70c952f3e",
+    "kind": "meaning_choice",
+    "prompt": "Apa yang khas dari tangan ini?",
+    "explanation": "Ibu jari dan telunjuk membentuk lingkaran.",
+    "pose_id": "oke",
+    "video_url": null,
+    "options": [
+      {
+        "id": "7837cfb5-9e33-4c6f-d829-5587f386ac32",
+        "label": "Ujung ibu jari dan telunjuk bertemu",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "3aba2b62-8520-abd9-92f8-fcc987db2c19",
+        "label": "Semua jari mengepal",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "f3109cd2-0243-2f7c-baf2-e1eade7bfaa5",
+        "label": "Hanya telunjuk yang tegak",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "afe7f562-dfa2-874d-94b6-f70a44cbedbc",
+        "label": "Semua jari rapat",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "8ae298b2-4bf1-fab2-fc44-2f71f4ca2bf3",
+    "lesson_id": "7527e899-76e2-a2e2-b06e-212f988a722b",
+    "kind": "fill_blank",
+    "prompt": "Lengkapi unsur manual: bentuk tangan, arah telapak, dan …",
+    "explanation": "Unsur manual: bentuk tangan, arah telapak, dan gerak.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "5544e5f6-da1b-8c10-329f-d02cd40c26a6",
+        "label": "gerak",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "0f1ecd07-da44-e8d2-0c8d-7946a3ff7b06",
+        "label": "gerakan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "c903a0b1-bff3-68b0-46e0-978a4e1942d2",
+        "label": "gerak tangan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "c7fd648d-d5bb-5433-ed6e-809cfb3169c1",
+        "label": "gerakan tangan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "a69dfde5-25c0-79aa-995b-d44762849f85",
+    "lesson_id": "c11ceaec-4df6-dba9-0735-0c64eeb9a64d",
+    "kind": "meaning_choice",
+    "prompt": "Jari mana yang tegak?",
+    "explanation": "Ibu jari tegak, jari lainnya mengepal.",
+    "pose_id": "baik",
+    "video_url": null,
+    "options": [
+      {
+        "id": "775d8e40-34ff-d6ed-56d5-e5034f722191",
+        "label": "Ibu jari",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "0b3600db-093e-040c-007c-68c53bf88cf8",
+        "label": "Telunjuk",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "b60b6aba-462f-8771-c01a-994c6395b285",
+        "label": "Kelingking",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "6e160daa-a93e-8fb2-cc15-6e4a84148221",
+        "label": "Jari tengah",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "af6e3896-1353-70e8-859c-602f94034b0f",
+    "lesson_id": "ea8d8a53-9c71-d5dc-08a9-db76efd6ce98",
+    "kind": "true_false",
+    "prompt": "Saat ada juru bahasa isyarat, pandang juru bahasanya selama kamu bicara.",
+    "explanation": "Pandang orang yang kamu ajak bicara.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "79aa1a5a-05c9-9aab-8fff-24dbd3857a82",
+        "label": "Benar",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "ddf8a96b-7959-cf8f-4063-dc415ee843a2",
+        "label": "Salah",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "c814bd56-71bd-fcb6-d097-57b0d1d6eaae",
+    "lesson_id": "cfe53f3e-798d-de0b-f33d-831d365289bf",
+    "kind": "true_false",
+    "prompt": "Isyarat BISINDO sama persis di seluruh Indonesia.",
+    "explanation": "Isyarat bisa berbeda antar daerah, mirip dialek.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "ddca525c-b0fd-623f-4960-7ded3f5c396f",
+        "label": "Benar",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "428c09c8-a0ef-fa8c-7dd2-d3dbf1e7ae19",
+        "label": "Salah",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "d5779c35-3a72-7ff5-38ba-26cc3cab9713",
+    "lesson_id": "11768e76-5cef-0a7e-c5a4-571c29bc8246",
+    "kind": "true_false",
+    "prompt": "Berdiri membelakangi jendela yang terang membuat wajahmu lebih mudah dilihat.",
+    "explanation": "Cahaya dari belakang membuatmu terlihat seperti siluet.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "7cd2b5a7-80e8-1b04-e71c-2682f4d4d206",
+        "label": "Benar",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "771ad615-62eb-5c94-ca74-a2510fcbd6fe",
+        "label": "Salah",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "0a8e6c77-8c5f-03e4-27c0-161f2476118c",
+    "lesson_id": "11768e76-5cef-0a7e-c5a4-571c29bc8246",
+    "kind": "fill_blank",
+    "prompt": "Pandangan mata termasuk unsur manual atau nonmanual?",
+    "explanation": "Pandangan ada di luar tangan, jadi nonmanual.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "5de7fa40-a052-904e-000e-8ce79cb9154d",
+        "label": "nonmanual",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "046005ed-b970-2735-bc66-f7021ab0ae47",
+        "label": "non-manual",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "7e1ad464-df01-4370-859d-e136d6138c73",
+        "label": "non manual",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "70930c48-0ec9-7b1c-407e-070953309cad",
+        "label": "unsur nonmanual",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "0f5b548a-a288-d37b-c190-42318bb15974",
+    "lesson_id": "44444444-4444-4444-8444-000000000005",
+    "kind": "ordering",
+    "prompt": "Urutkan dari angka 1 sampai angka 4",
+    "explanation": "Satu, dua, tiga, empat.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "c507a5b6-f55c-0595-4cc8-aa2ad366e0cd",
+        "label": "Angka 1",
+        "pose_id": "angka_satu",
+        "video_url": null,
+        "description": "Telunjuk tegak, jari lainnya menutup.",
+        "is_correct": false
+      },
+      {
+        "id": "6b0a8a2e-2a44-f0ab-0037-ebfcd1cf64c3",
+        "label": "Angka 2",
+        "pose_id": "angka_dua",
+        "video_url": null,
+        "description": "Telunjuk dan jari tengah tegak, jari lainnya menutup.",
+        "is_correct": false
+      },
+      {
+        "id": "066d4737-68c8-e9ca-2d5c-7f8562e19d68",
+        "label": "Angka 3",
+        "pose_id": "angka_tiga",
+        "video_url": null,
+        "description": "Ibu jari, telunjuk, dan jari tengah terbuka.",
+        "is_correct": false
+      },
+      {
+        "id": "51b8cd0f-57ec-513c-a4cf-b2b86956a335",
+        "label": "Angka 4",
+        "pose_id": "angka_empat",
+        "video_url": null,
+        "description": "Empat jari tegak, ibu jari melipat.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "1144a0ba-062a-51c6-72fb-af19115ce948",
+    "lesson_id": "ea8d8a53-9c71-d5dc-08a9-db76efd6ce98",
+    "kind": "ordering",
+    "prompt": "Urutkan cara membuka percakapan",
+    "explanation": "Dapatkan perhatian dulu, pastikan ia melihatmu, sebut topiknya, baru bercerita.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "053d84a9-4c28-6fb2-f98b-bb57f6a4109d",
+        "label": "Lambaikan tangan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "0cf8ed73-4cb8-7b9f-a168-0339451c739e",
+        "label": "Tunggu sampai ia melihatmu",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "9857a7e1-896e-9a00-f0ca-02362c6daa77",
+        "label": "Beri tahu topiknya",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "49babb60-052e-782a-96a4-4839340733d9",
+        "label": "Mulai bercerita",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "801f5a59-6938-e814-8d47-4389aff2d75c",
+    "lesson_id": "c11ceaec-4df6-dba9-0735-0c64eeb9a64d",
+    "kind": "matching",
+    "prompt": "Pasangkan tangan dengan posisi jarinya",
+    "explanation": "Hitung dulu jari yang tegak, lalu lihat jaraknya.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "7ca429de-c8de-153c-8103-3eca9f860988",
+        "label": "Satu jari tegak",
+        "pose_id": "angka_satu",
+        "video_url": null,
+        "description": "Telunjuk tegak, jari lainnya menutup.",
+        "is_correct": false
+      },
+      {
+        "id": "07437217-d172-7a63-28a5-1f7e514ad529",
+        "label": "Semua jari renggang",
+        "pose_id": "halo",
+        "video_url": null,
+        "description": "Kelima jari terbuka dan renggang.",
+        "is_correct": false
+      },
+      {
+        "id": "df9637f5-76ae-3ba6-bb9e-4f342c743049",
+        "label": "Jari menguncup",
+        "pose_id": "belajar",
+        "video_url": null,
+        "description": "Kelima jari menguncup.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "b857cc24-9f22-dae5-b0dc-55e2d2d43a66",
+    "lesson_id": "425f3bf1-1679-b225-24b9-e2b70c952f3e",
+    "kind": "matching",
+    "prompt": "Pasangkan tangan dengan posisi jarinya",
+    "explanation": "Perhatikan apakah ibu jari ikut terbuka.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "f8d1aa27-00b7-faf1-6204-a8301f4dda56",
+        "label": "Sudut siku-siku",
+        "pose_id": "alfabet_L",
+        "video_url": null,
+        "description": "Ibu jari dan telunjuk membentuk sudut siku-siku.",
+        "is_correct": false
+      },
+      {
+        "id": "57c72b6f-258f-eebd-28a9-8014478c72f7",
+        "label": "Dua jari tegak",
+        "pose_id": "angka_dua",
+        "video_url": null,
+        "description": "Telunjuk dan jari tengah tegak, jari lainnya menutup.",
+        "is_correct": false
+      },
+      {
+        "id": "6320b06e-3255-5da2-0471-d13cc7b4de23",
+        "label": "Dua jari terluar",
+        "pose_id": "alfabet_Y",
+        "video_url": null,
+        "description": "Ibu jari dan kelingking terbuka, tiga jari lainnya menutup.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "d8464d7f-7d84-fddd-a155-2a5b388b1bc7",
+    "lesson_id": "cfe53f3e-798d-de0b-f33d-831d365289bf",
+    "kind": "fill_blank",
+    "prompt": "Sistem isyarat yang mengikuti susunan kata bahasa Indonesia dan banyak dipakai di SLB disingkat …",
+    "explanation": "SIBI, Sistem Isyarat Bahasa Indonesia.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "a86d7eec-e71a-1ab1-d3d7-64c2b3ed12bb",
+        "label": "SIBI",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "f234a0c6-73ce-563e-bfcc-3860bc9f09d2",
+    "lesson_id": "7527e899-76e2-a2e2-b06e-212f988a722b",
+    "kind": "true_false",
+    "prompt": "Gerakan mulut tidak punya peran dalam bahasa isyarat.",
+    "explanation": "Gerakan mulut termasuk ekspresi nonmanual yang penting.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "dde46cbf-fbd7-2c3a-afbe-4ccf9d5251d2",
+        "label": "Benar",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "8c01f999-ceda-6850-2c38-d3d7460ee877",
+        "label": "Salah",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "a2c6ac59-fbcb-7e8d-ded0-befd995f6592",
+    "lesson_id": "cfe53f3e-798d-de0b-f33d-831d365289bf",
+    "kind": "matching",
+    "prompt": "Pasangkan penjelasan dengan istilahnya",
+    "explanation": "BISINDO tumbuh alami, SIBI mengikuti bahasa Indonesia, dan isyarat bisa berbeda antar daerah.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "a8b1179d-e3fd-1fc1-92fd-dab22dcfc6ce",
+        "label": "BISINDO",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Tumbuh alami di komunitas Tuli",
+        "is_correct": false
+      },
+      {
+        "id": "67768965-8508-9c5d-318c-a2b283e1eeed",
+        "label": "SIBI",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Mengikuti susunan kata bahasa Indonesia",
+        "is_correct": false
+      },
+      {
+        "id": "bd1acb9f-a446-6b93-c8ed-7e2827e77516",
+        "label": "Variasi daerah",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Isyarat yang berbeda antar komunitas",
+        "is_correct": false
       }
     ]
   }

@@ -1,18 +1,20 @@
 # IsyaratIN
 
-Tempat belajar bentuk tangan bahasa isyarat lewat tangan 3D, langkah singkat, dan latihan.
+Tempat belajar BISINDO selangkah demi selangkah: pelajaran singkat, kartu, kuis, dan progres.
 
-**Materi belum diverifikasi sebagai BISINDO.** Semua pose, langkah, dan soal adalah ilustrasi dan ditandai begitu di aplikasi. Modelnya satu tangan, sedangkan banyak isyarat BISINDO memakai dua tangan dan ekspresi wajah.
+**Materi belum diverifikasi sebagai BISINDO.** Semua pose dan kosakata adalah ilustrasi dan ditandai begitu di aplikasi. Modelnya satu tangan, sedangkan banyak isyarat BISINDO memakai dua tangan dan ekspresi wajah.
 
 ## Halaman
 
 | Alamat | Isi |
 |---|---|
 | `/` | Halaman depan |
-| `/dashboard` | Pelajaran berikutnya dan progres kursus |
-| `/kursus`, `/kursus/[slug]` | Daftar kursus dan pelajarannya |
-| `/belajar/[lessonId]` | Pelajaran, selangkah demi selangkah, ditutup latihan |
-| `/kuis`, `/kuis/[pelajaran]`, `/kuis/semua` | Kuis per pelajaran atau campuran |
+| `/dashboard` | Pelajaran berikutnya, level, runtun, target dan tantangan harian |
+| `/kursus`, `/kursus/[slug]` | Katalog dan peta belajar, bisa dilihat tanpa akun |
+| `/belajar/[lessonId]` | Pelajaran, selangkah demi selangkah, lalu kartu dan latihan |
+| `/kartu` | Ulas kartu dari pelajaran yang selesai |
+| `/kuis`, `/kuis/[pelajaran]`, `/kuis/semua`, `/kuis/harian`, `/kuis/akhir-[kursus]` | Kuis per pelajaran, campuran, tantangan harian, kuis akhir |
+| `/ujian/[slug]` | Syarat dan status ujian praktik. **Belum bisa diambil**: penilaian kamera belum ada |
 | `/praktik` | Kamera, **eksperimental**, tidak memengaruhi nilai atau XP: [docs/praktik-kamera.md](docs/praktik-kamera.md) |
 | `/alfabet` | Bentuk huruf yang punya pose sendiri |
 | `/profil`, `/leaderboard` | Akun, pencapaian, papan peringkat |
@@ -22,10 +24,12 @@ Tempat belajar bentuk tangan bahasa isyarat lewat tangan 3D, langkah singkat, da
 
 ```bash
 npm install
-NEXT_PUBLIC_SUPABASE_URL= NEXT_PUBLIC_SUPABASE_ANON_KEY= npm run dev
+npm run demo
 ```
 
-Itu mode demo: tanpa akun, tanpa XP, progres tersimpan di browser. Untuk akun sungguhan, ikuti [SUPABASE_SETUP.md](SUPABASE_SETUP.md).
+Buka <http://localhost:3000>. Itu mode demo: tanpa akun, tanpa XP, progres tersimpan di browser, dan `.env.local` diabaikan. Port lain: `npm run demo -- -p 3005`.
+
+`npm run dev` memakai proyek Supabase di `.env.local`. Kalau muncul **"Database belum diperbarui"**, migration di proyek itu belum lengkap: ikuti [bagian 3 di SUPABASE_SETUP.md](SUPABASE_SETUP.md#3-memperbarui-database-yang-sudah-dipakai).
 
 ## Pengujian
 
@@ -44,4 +48,6 @@ Materi berasal dari migration SQL. `src/lib/data/curriculum.json` dan `src/lib/s
 
 - [Arah desain](docs/DESIGN_DIRECTION.md)
 - [Alur pengguna](docs/USER_FLOWS.md)
-- [Audit produk](docs/PRODUCT_AUDIT.md), keadaan sebelum desain ulang
+- [Audit produk](docs/PRODUCT_AUDIT.md)
+- [Rencana implementasi](docs/IMPLEMENTATION_ROADMAP.md)
+- [Keputusan teknis](docs/TECHNICAL_DECISIONS.md)

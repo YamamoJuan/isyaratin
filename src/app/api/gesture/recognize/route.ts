@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { gestureRequestSchema, MAX_BODY_BYTES, type GestureErrorCode } from "@/lib/gesture/contract";
-import { askMlService } from "@/lib/gesture/mlService";
+import { askMlService, isMlServiceOnline } from "@/lib/gesture/mlService";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+
+export const dynamic = "force-dynamic";
 
 const HTTP_STATUS: Record<GestureErrorCode, number> = {
   unauthorized: 401,
@@ -31,6 +33,9 @@ async function readLimited(request: Request): Promise<string | null> {
     chunks.push(value);
   }
 }
+
+/** Whether recordings can be judged right now, so the page can say so before anyone records. */
+export const GET = async () => NextResponse.json({ online: await isMlServiceOnline() });
 
 /**
  * Passes one recorded gesture to the ML service. The model is experimental, so this must stay free of XP, progress and

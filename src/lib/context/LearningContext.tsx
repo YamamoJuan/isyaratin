@@ -2,7 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/lib/context/AuthContext";
-import { EMPTY_PROGRESS, type Progress, type QuizScore } from "@/lib/learning";
+import { EMPTY_PROGRESS, PASS_SCORE, type Progress, type QuizScore } from "@/lib/learning";
 import * as repository from "@/lib/lms/repository";
 import type { LessonReward, LmsCourse } from "@/types/lms";
 
@@ -10,8 +10,10 @@ import type { LessonReward, LmsCourse } from "@/types/lms";
  * The courses and the learner's progress, for every page.
  * Demo mode (no Supabase) uses the built-in courses and keeps progress in this browser, without XP.
  */
-interface Learning {
+export interface Learning {
   status: "loading" | "error" | "ready";
+  /** Why the last load failed: the database misses migrations, or anything else, mostly the connection. */
+  problem: "schema" | "network" | null;
   courses: LmsCourse[];
   progress: Progress;
   isDemo: boolean;
@@ -20,7 +22,8 @@ interface Learning {
   startLesson: (lessonId: string) => Promise<void>;
   /** The reward, or null in demo mode. Throws when it could not be saved. */
   completeLesson: (lessonId: string, seconds: number) => Promise<LessonReward | null>;
-  /** Call after a finished quiz. */
+  reviewCard: (cardId: string, understood: boolean) => Promise<void>;
+  /** Call after a finished quiz. The scope is a lesson id, a course id, "mixed" or "daily". */
   recordQuiz: (scope: string, score: QuizScore) => Promise<void>;
 }
 
@@ -37,11 +40,11 @@ function readDemo(): Progress {
 }
 
 export function LearningProvider({ children }: { children: React.ReactNode }) {
-  const { user, profile, loading: authLoading, isConfigured } = useAuth();
+  const { user, loading: authLoading, isConfigured } = useAuth();
   const isDemo = !isConfigured;
   const userId = user?.id;
-  const timeZone = profile?.timezone;
   const [status, setStatus] = useState<Learning["status"]>("loading");
+  const [problem, setProblem] = useState<Learning["problem"]>(null);
   const [courses, setCourses] = useState<LmsCourse[]>([]);
   const [progress, setProgress] = useState<Progress>(EMPTY_PROGRESS);
 
@@ -54,18 +57,20 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
       } else {
         const [loaded, saved] = await Promise.all([
           repository.fetchCourses(),
-          userId ? repository.fetchProgress(userId, timeZone) : EMPTY_PROGRESS,
+          userId ? repository.fetchProgress(userId) : EMPTY_PROGRESS,
         ]);
         setCourses(loaded);
         setProgress(saved);
       }
+      setProblem(null);
       setStatus("ready");
     } catch (error) {
       console.error("Courses could not be loaded:", error);
+      setProblem(repository.isSchemaError(error) ? "schema" : "network");
       // After a failed refresh, what is on screen (such as a quiz result) is still right.
       setStatus((before) => (before === "ready" ? before : "error"));
     }
-  }, [isDemo, userId, timeZone]);
+  }, [isDemo, userId]);
 
   useEffect(() => {
     if (!authLoading) void reload();
@@ -85,6 +90,7 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<Learning>(
     () => ({
       status,
+      problem,
       courses,
       progress,
       isDemo,
@@ -105,12 +111,25 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
         await reload();
         return reward;
       },
+      reviewCard: async (cardId, understood) => {
+        const change = (before: Progress) => {
+          const others = before.understoodCardIds.filter((id) => id !== cardId);
+          return { understoodCardIds: understood ? [...others, cardId] : others };
+        };
+        if (isDemo) return changeDemo(change);
+        await repository.reviewCard(cardId, understood);
+        setProgress((before) => ({ ...before, ...change(before) }));
+      },
       recordQuiz: async (scope, score) => {
-        if (isDemo) changeDemo((before) => ({ quizScores: { ...before.quizScores, [scope]: score } }));
-        else await reload();
+        if (!isDemo) return reload();
+        const passed = score.correct * 100 >= PASS_SCORE * score.total;
+        changeDemo((before) => ({
+          quizScores: { ...before.quizScores, [scope]: score },
+          passedQuizIds: passed ? [...new Set([...before.passedQuizIds, scope])] : before.passedQuizIds,
+        }));
       },
     }),
-    [status, courses, progress, isDemo, reload, changeDemo]
+    [status, problem, courses, progress, isDemo, reload, changeDemo]
   );
 
   return <LearningContext.Provider value={value}>{children}</LearningContext.Provider>;

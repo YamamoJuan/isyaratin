@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const supabase = vi.hoisted(() => ({ client: null as unknown }));
 vi.mock("@/lib/supabase/server", () => ({ createServerSupabaseClient: async () => supabase.client }));
 
-import { POST } from "@/app/api/gesture/recognize/route";
+import { GET, POST } from "@/app/api/gesture/recognize/route";
 import { MAX_BODY_BYTES } from "@/lib/gesture/contract";
 
 const point = { x: 0.5, y: 0.5 };
@@ -55,6 +55,20 @@ afterEach(async () => {
   vi.restoreAllMocks();
   server.closeAllConnections();
   await new Promise((done) => server.close(done));
+});
+
+describe("GET /api/gesture/recognize", () => {
+  const online = async () => (await (await GET()).json()).online;
+
+  it("tells whether the service runs", async () => {
+    answer({ status: "ok" });
+    expect(await online()).toBe(true);
+    expect(received[0].path).toBe("/health");
+    answer({}, 500);
+    expect(await online()).toBe(false);
+    vi.stubEnv("ML_SERVICE_URL", "http://127.0.0.1:1");
+    expect(await online()).toBe(false);
+  });
 });
 
 describe("POST /api/gesture/recognize", () => {

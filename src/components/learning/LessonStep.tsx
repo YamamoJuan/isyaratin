@@ -2,14 +2,16 @@
 
 import { useState } from "react";
 import { HandScene } from "@/components/3d/HandScene";
+import { AnswerTrack } from "@/components/quiz/ScoreSummary";
 import { Notice, Unverified } from "@/components/ui/feedback";
+import { SignMedia } from "@/components/ui/SignMedia";
 import { Stage } from "@/components/ui/Stage";
 import { StepHeading } from "@/components/ui/StepHeading";
 import { getHandPose } from "@/lib/data/handPoses";
 import type { LessonContentBlock } from "@/types/lms";
 import { cn } from "@/lib/utils";
 
-const TYPES = ["gesture_3d", "text", "true_false", "matching", "practice"];
+const TYPES = ["gesture_3d", "video_embed", "text", "true_false", "matching", "practice"];
 
 /** The parts of a lesson this app can show. */
 export const stepsOf = (contents: LessonContentBlock[]) => contents.filter((c) => TYPES.includes(c.content_type));
@@ -35,6 +37,7 @@ export function LessonStep(props: Props) {
 
 function Step({ step, onAnswered }: Props) {
   const { payload } = step;
+  const source = payload.source as { label: string; url: string } | undefined;
   switch (step.content_type) {
     case "gesture_3d":
       return (
@@ -43,8 +46,9 @@ function Step({ step, onAnswered }: Props) {
             {/* The accent only colours the fingers; the pose itself is unchanged. */}
             <HandScene pose={{ ...getHandPose(String(payload.poseId)), accentColor: "cobalt" }} cameraPreset="front" />
           </Stage>
-          <div>
-            <StepHeading key={step.id} className="text-title">
+          {/* Only the words are new per step: a new 3D scene each time would load slowly. */}
+          <div key={step.id} className="animate-rise">
+            <StepHeading className="text-title">
               {step.title}
             </StepHeading>
             <p className="mt-2 text-lg">{String(payload.body)}</p>
@@ -52,18 +56,36 @@ function Step({ step, onAnswered }: Props) {
           </div>
         </div>
       );
+    case "video_embed":
+      return (
+        <div key={step.id} className="mx-auto max-w-2xl animate-rise">
+          <SignMedia poseId={null} videoUrl={String(payload.url)} alt={step.title} controls className="aspect-video" />
+          <StepHeading key={step.id} className="mt-5 text-title">
+            {step.title}
+          </StepHeading>
+          {payload.body != null && <p className="mt-2 text-lg">{String(payload.body)}</p>}
+        </div>
+      );
     case "text":
       return (
-        <div className="mx-auto max-w-xl pt-6 sm:pt-16">
+        <div key={step.id} className="mx-auto max-w-xl pt-6 sm:pt-12 animate-rise">
           <StepHeading key={step.id} className="text-title">
             {step.title}
           </StepHeading>
           <p className="mt-4 text-lg leading-8">{String(payload.body)}</p>
+          {source && (
+            <p className="mt-6 text-sm">
+              Sumber:{" "}
+              <a href={source.url} target="_blank" rel="noreferrer" className="font-semibold text-primary underline">
+                {source.label}
+              </a>
+            </p>
+          )}
         </div>
       );
     case "practice":
       return (
-        <div className="mx-auto max-w-xl pt-6 sm:pt-16">
+        <div key={step.id} className="mx-auto max-w-xl pt-6 sm:pt-12 animate-rise">
           <StepHeading key={step.id} className="text-title">
             {step.title}
           </StepHeading>
@@ -86,7 +108,7 @@ function Step({ step, onAnswered }: Props) {
 }
 
 const choice =
-  "min-h-14 w-full rounded-xl border-2 border-line px-5 py-3 text-left font-semibold transition-colors enabled:hover:border-primary";
+  "min-h-14 w-full rounded-xl border-2 border-line bg-card px-5 py-3 text-left font-semibold transition enabled:active:scale-[0.98] enabled:hover:border-accent";
 
 function TrueFalse({ step, onAnswered }: Props) {
   const { statement, correctAnswer, explanation } = step.payload as {
@@ -96,7 +118,7 @@ function TrueFalse({ step, onAnswered }: Props) {
   };
   const [chosen, setChosen] = useState<boolean | null>(null);
   return (
-    <div className="mx-auto max-w-xl pt-6 sm:pt-16">
+    <div className="mx-auto max-w-xl animate-rise pt-6 sm:pt-12">
       <p className="text-ink-soft">Benar atau salah?</p>
       <StepHeading className="mt-1 text-title">{statement}</StepHeading>
       <div className="mt-6 grid grid-cols-2 gap-3">
@@ -123,7 +145,7 @@ function TrueFalse({ step, onAnswered }: Props) {
       </div>
       <div role="status" className="mt-5">
         {chosen !== null && (
-          <Notice tone={chosen === correctAnswer ? "good" : "bad"}>
+          <Notice tone={chosen === correctAnswer ? "good" : "bad"} className="animate-rise text-base">
             <strong>{chosen === correctAnswer ? "Tepat." : "Belum tepat."}</strong> {explanation}
           </Notice>
         )}
@@ -142,7 +164,7 @@ function Matching({ step, onAnswered }: Props) {
 
   if (!pair) {
     return (
-      <div className="mx-auto max-w-xl pt-6 sm:pt-16">
+      <div className="mx-auto max-w-xl pt-6 sm:pt-12">
         <StepHeading key="done" className="text-title">
           Semua cocok
         </StepHeading>
@@ -158,9 +180,15 @@ function Matching({ step, onAnswered }: Props) {
     );
   }
   return (
-    <div className="mx-auto max-w-xl pt-6 sm:pt-16">
-      <p className="text-ink-soft">{step.title}</p>
-      <StepHeading key={solved} className="mt-1 text-title">
+    <div className="mx-auto max-w-xl pt-6 sm:pt-12">
+      <p className="flex justify-between gap-3 text-ink-soft">
+        <span>{step.title}</span>
+        <span className="shrink-0 tabular-nums">
+          {solved} / {pairs.length}
+        </span>
+      </p>
+      <AnswerTrack results={pairs.slice(0, solved).map(() => true)} total={pairs.length} className="mt-2" />
+      <StepHeading key={solved} className="mt-4 animate-rise text-title">
         {pair.left}
       </StepHeading>
       <div className="mt-6 space-y-3">

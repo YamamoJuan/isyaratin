@@ -5,6 +5,8 @@
   "scripts": {
     "predev": "node scripts/copy-mediapipe.mjs",
     "dev": "next dev",
+    "predemo": "node scripts/copy-mediapipe.mjs",
+    "demo": "node scripts/demo.mjs",
     "prebuild": "node scripts/copy-mediapipe.mjs",
     "build": "next build",
     "start": "next start",

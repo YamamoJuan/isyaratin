@@ -5,11 +5,13 @@ interface LevelTier {
   nextXp: number | null;
 }
 
+/** Change the levels here only. */
 const LEVEL_TIERS: LevelTier[] = [
-  { level: 1, name: "Pemula", minXp: 0, nextXp: 150 },
-  { level: 2, name: "Penjelajah", minXp: 150, nextXp: 400 },
-  { level: 3, name: "Komunikator", minXp: 400, nextXp: 800 },
-  { level: 4, name: "Mahir", minXp: 800, nextXp: null },
+  { level: 1, name: "Pemula", minXp: 0, nextXp: 100 },
+  { level: 2, name: "Penjelajah", minXp: 100, nextXp: 300 },
+  { level: 3, name: "Pembelajar", minXp: 300, nextXp: 600 },
+  { level: 4, name: "Mahir", minXp: 600, nextXp: 1000 },
+  { level: 5, name: "Penguasa Isyarat", minXp: 1000, nextXp: null },
 ];
 
 export function getLevelInfo(totalXp: number): {

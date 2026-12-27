@@ -1,7 +1,7 @@
 import { execFileSync } from "child_process";
 import fs from "fs";
 import path from "path";
-import { ML_REPO } from "../playwright.config";
+import { HAS_ML, ML_REPO } from "../playwright.config";
 
 export const FIXTURES = path.resolve("e2e/.fixtures");
 
@@ -17,7 +17,7 @@ export default function makeFixtures() {
   fs.mkdirSync(FIXTURES, { recursive: true });
   for (const [name, [video, start, seconds]] of Object.entries(CLIPS)) {
     const target = path.join(FIXTURES, `${name}.mjpeg`);
-    if (fs.existsSync(target)) continue;
+    if (fs.existsSync(target) || !HAS_ML) continue;
     execFileSync("ffmpeg", [
       "-v", "error", "-y", "-ss", String(start), "-t", String(seconds),
       "-i", path.join(ML_REPO, "dataset/processed", `${video}.mp4`),

@@ -63,14 +63,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const { data, error } = await supabase
       .from("profiles")
       .select(
-        "id, full_name, avatar_seed, timezone, role, show_on_leaderboard, created_at"
+        "id, full_name, avatar_seed, daily_goal_kind, daily_goal_target, role, show_on_leaderboard, created_at"
       )
       .eq("id", userId)
       .single();
 
-    if (!error && data) {
-      setProfile(data as UserProfile);
-    }
+    if (error) console.error("Profile could not be loaded:", error);
+    else setProfile(data as UserProfile);
   }, []);
 
   const refreshProfile = useCallback(async () => {

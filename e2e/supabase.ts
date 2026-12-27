@@ -33,10 +33,13 @@ function session(email: string) {
 /** learning_paths with everything below it, as fetchLearningPaths asks for. */
 const CURRICULUM = `
   select coalesce(jsonb_agg(to_jsonb(p) || jsonb_build_object('courses', (
-    select coalesce(jsonb_agg(to_jsonb(c) || jsonb_build_object('modules', (
+    select coalesce(jsonb_agg(to_jsonb(c) || jsonb_build_object('assessment', (
+      select to_jsonb(a) from practical_assessments a where a.course_id = c.id
+    ), 'modules', (
       select coalesce(jsonb_agg(to_jsonb(m) || jsonb_build_object('lessons', (
         select coalesce(jsonb_agg(to_jsonb(l) || jsonb_build_object(
           'contents', (select coalesce(jsonb_agg(to_jsonb(x)), '[]') from lesson_contents x where x.lesson_id = l.id),
+          'cards', (select coalesce(jsonb_agg(to_jsonb(k)), '[]') from learning_cards k where k.lesson_id = l.id),
           'quiz_questions', (select coalesce(jsonb_agg(jsonb_build_object('id', q.id)), '[]') from quiz_questions q where q.lesson_id = l.id)
         )), '[]') from lessons l where l.module_id = m.id)
       )), '[]') from modules m where m.course_id = c.id)
@@ -57,7 +60,8 @@ async function rest(db: PGlite, uid: string, request: http.IncomingMessage, url:
     const keys = Object.keys(body);
     const args = keys.map((key, i) => `${name(key)} => $${i + 1}`).join(", ");
     const call = `public.${name(fn)}(${args})`;
-    const values = keys.map((key) => body[key]);
+    // PostgREST passes jsonb arguments as JSON, also when they are a bare string.
+    const values = keys.map((key) => (key === "p_answer" ? JSON.stringify(body[key]) : body[key]));
     if (fn === "get_leaderboard") return run(`select * from ${call}`, values);
     return (await run<{ r: unknown }>(`select ${call} as r`, values))[0].r;
   }
@@ -110,6 +114,16 @@ export async function startSupabase() {
         const known = await db.query("select 1 from auth.users where id = $1", [idFor(email)]);
         if (known.rows.length === 0) await addUser(db, idFor(email));
         return send(200, session(email));
+      }
+      if (url.pathname === "/auth/v1/signup") {
+        const known = await db.query("select 1 from auth.users where id = $1", [idFor(body.email)]);
+        if (known.rows.length > 0) return send(422, { code: 422, error_code: "user_already_exists", msg: "User already registered" });
+        await db.query("insert into auth.users (id, email, raw_user_meta_data) values ($1, $2, $3)", [
+          idFor(body.email),
+          body.email,
+          JSON.stringify(body.data ?? {}),
+        ]);
+        return send(200, session(body.email));
       }
       if (url.pathname === "/auth/v1/user") {
         return claims.sub ? send(200, user(claims.sub, claims.email)) : send(401, { message: "no session" });

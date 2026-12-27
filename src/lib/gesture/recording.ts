@@ -27,6 +27,21 @@ export function trimEmptyEnds(frames: GestureFrame[]): GestureFrame[] {
   return frames.slice(first, end);
 }
 
+export type Framing = "none" | "cut" | "far" | "good";
+
+/** Whether the hands can be read well from where they are. Says nothing about the sign itself. */
+export function framing(hands: { x: number; y: number }[][]): Framing {
+  if (hands.length === 0) return "none";
+  // MediaPipe guesses points outside the picture; a wrist just past the edge is still fine.
+  if (hands.flat().some(({ x, y }) => Math.min(x, y) < -0.02 || Math.max(x, y) > 1.02)) return "cut";
+  const height = (points: { x: number; y: number }[]) => {
+    const ys = points.map((p) => p.y);
+    return Math.max(...ys) - Math.min(...ys);
+  };
+  // shortcut: a fifth of the picture is a rule of thumb, tune it when there is data from other people's cameras.
+  return Math.max(...hands.map(height)) < 0.2 ? "far" : "good";
+}
+
 const ERROR_CODES: readonly string[] = [
   "unauthorized",
   "too_large",

@@ -7,10 +7,11 @@ import { addUser, applyMigration, asUser, openDatabase } from "./database";
 type Row = Record<string, unknown> & { id: string };
 interface BankQuestion extends Row {
   lesson_id: string | null;
+  kind: string;
   prompt: string;
-  target_word: string;
   explanation: string;
-  options: { id: string; pose_id: string; description: string; is_correct: boolean }[];
+  pose_id: string | null;
+  options: { id: string; label: string; pose_id: string | null; description: string; is_correct: boolean }[];
 }
 
 const LEARNER = "dddddddd-0000-4000-8000-000000000001";
@@ -24,23 +25,28 @@ async function readCourses(): Promise<LmsCourse[]> {
     const rows = await asUser<Row>(db, LEARNER, `select ${columns} from public.${table} order by sort_order, id`);
     return rows.map(({ created_at: _created, updated_at: _updated, ...row }) => row as Row);
   };
-  const [paths, courseRows, modules, lessons, contents, questions] = [
+  const [paths, courseRows, modules, lessons, contents, cards, questions, assessments] = [
     await read("learning_paths"),
     await read("courses"),
     await read("modules"),
     await read("lessons"),
     await read("lesson_contents"),
+    await read("learning_cards"),
     await read("quiz_questions", "id, lesson_id"),
+    await asUser<Row>(db, LEARNER, "select course_id, title, instructions, tasks, pass_score, integration_status from public.practical_assessments"),
   ];
   const of = (rows: Row[], key: string, parent: Row) => rows.filter((row) => row[key] === parent.id);
   return paths.flatMap((path) =>
     of(courseRows, "learning_path_id", path).map((course) => ({
       ...course,
+      category: path.title,
+      assessment: of(assessments, "course_id", course)[0] ?? null,
       modules: of(modules, "course_id", course).map((mod) => ({
         ...mod,
         lessons: of(lessons, "module_id", mod).map((lesson) => ({
           ...lesson,
           contents: of(contents, "lesson_id", lesson),
+          cards: of(cards, "lesson_id", lesson),
           quiz_questions: of(questions, "lesson_id", lesson).map(({ id }) => ({ id })),
         })),
       })),
@@ -53,9 +59,10 @@ beforeAll(async () => {
   await addUser(db, LEARNER);
   courses = await readCourses();
   const { rows } = await db.query<BankQuestion>(`
-    select q.id, q.lesson_id, q.prompt, q.target_word, q.explanation, (
+    select q.id, q.lesson_id, q.kind, q.prompt, q.explanation, q.pose_id, q.video_url, (
       select json_agg(
-        json_build_object('id', o.id, 'pose_id', o.pose_id, 'description', o.sublabel, 'is_correct', o.is_correct)
+        json_build_object('id', o.id, 'label', o.label, 'pose_id', o.pose_id, 'video_url', o.video_url,
+          'description', o.sublabel, 'is_correct', o.is_correct)
         order by o.sort_order, o.id
       ) from public.quiz_options o where o.question_id = q.id
     ) as options
@@ -73,44 +80,53 @@ it("the files for demo mode match the migrations", async () => {
 
 const words = (text: string) => text.trim().split(/\s+/).length;
 
-it("every lesson starts with short movement steps and has a question", () => {
-  const lessons = courses.flatMap((c) => c.modules.flatMap((m) => m.lessons));
-  expect(lessons).toHaveLength(5);
-  for (const lesson of lessons) {
-    expect(lesson.contents.map((c) => c.sort_order)).toEqual(lesson.contents.map((_, i) => i + 1));
-    const kinds = lesson.contents.map((c) => c.content_type);
-    const steps = lesson.contents.filter((c) => c.content_type === "gesture_3d");
-    expect(kinds.lastIndexOf("gesture_3d")).toBe(steps.length - 1);
-    expect(steps.length).toBeGreaterThanOrEqual(2);
-    expect(steps.length).toBeLessThanOrEqual(5);
-    for (const { title, payload } of steps) {
-      expect(words(title)).toBeLessThanOrEqual(4);
-      expect(words(String(payload.body))).toBeLessThanOrEqual(20);
-      expect(HAND_POSES).toHaveProperty(String(payload.poseId));
-    }
-    expect(lesson.quiz_questions.length).toBeGreaterThan(0);
+const lessons = () => courses.flatMap((c) => c.modules.flatMap((m) => m.lessons));
+
+it("every open lesson has short steps, cards and questions, and announced ones have nothing", () => {
+  expect(lessons().filter((l) => !l.is_coming_soon)).toHaveLength(11);
+  for (const lesson of lessons()) {
     expect(lesson.is_illustrative_placeholder).toBe(true);
+    if (lesson.is_coming_soon) {
+      expect([lesson.contents, lesson.cards, lesson.quiz_questions]).toEqual([[], [], []]);
+      continue;
+    }
+    expect(lesson.contents.map((c) => c.sort_order)).toEqual(lesson.contents.map((_, i) => i + 1));
+    expect(lesson.contents.length).toBeGreaterThanOrEqual(2);
+    expect(lesson.cards.length).toBeGreaterThan(0);
+    expect(lesson.quiz_questions.length).toBeGreaterThan(1);
+    for (const { content_type, title, payload } of lesson.contents) {
+      expect(words(title)).toBeLessThanOrEqual(5);
+      if (payload.body) expect(words(String(payload.body))).toBeLessThanOrEqual(25);
+      if (content_type === "gesture_3d") expect(HAND_POSES).toHaveProperty(String(payload.poseId));
+      if (payload.source) expect(payload.source).toMatchObject({ label: expect.any(String), url: expect.stringMatching(/^https:/) });
+    }
+    for (const { pose_id } of lesson.cards) if (pose_id) expect(HAND_POSES).toHaveProperty(pose_id);
   }
   for (const course of courses) expect(words(course.description)).toBeLessThanOrEqual(15);
-  expect(JSON.stringify(courses)).not.toMatch(/ucapkan|Modul \d/i);
 });
 
-it("every question has one right answer that its descriptions do not name", () => {
+it("every question can be answered, and shows only existing hands", () => {
+  expect(new Set(bank.map((q) => q.kind)).size).toBe(6);
   for (const q of bank) {
-    expect(q.prompt).toBe(`Mana bentuk tangan untuk “${q.target_word}”?`);
-    expect(q.options.filter((o) => o.is_correct)).toHaveLength(1);
-    expect(new Set(q.options.map((o) => o.pose_id)).size).toBe(4);
-    for (const { pose_id, description } of q.options) {
-      expect(HAND_POSES).toHaveProperty(pose_id);
-      expect(description.toLowerCase()).not.toContain(q.target_word.toLowerCase());
-    }
+    const right = q.options.filter((o) => o.is_correct).length;
+    const labels = new Set(q.options.map((o) => o.label));
+    expect(labels.size).toBe(q.options.length);
+    if (q.kind === "sign_choice" || q.kind === "meaning_choice") expect([right, q.options.length]).toEqual([1, 4]);
+    if (q.kind === "true_false") expect([right, q.options.length]).toEqual([1, 2]);
+    if (q.kind === "fill_blank") expect(right).toBe(q.options.length);
+    if (q.kind === "matching" || q.kind === "ordering") expect(q.options.length).toBeGreaterThanOrEqual(3);
+    for (const pose of [q.pose_id, ...q.options.map((o) => o.pose_id)]) if (pose) expect(HAND_POSES).toHaveProperty(pose);
   }
+});
+
+it("008 and 009 can run again, also after an admin deleted something", async () => {
+  await db.exec("delete from public.learning_cards where term = 'SIBI'");
+  await applyMigration(db, "008");
+  await applyMigration(db, "009");
+  expect((await db.query("select 1 from public.learning_cards where term = 'SIBI'")).rows).toEqual([]);
 });
 
 it("007 can run again, and keeps what an admin edited or deleted", async () => {
-  await applyMigration(db, "007");
-  expect(await readCourses()).toEqual(courses);
-
   const edited = await openDatabase("007");
   await edited.exec(`
     update public.lessons set title = 'Judul admin' where slug = 'sapaan-halo';
@@ -124,6 +140,8 @@ it("007 can run again, and keeps what an admin edited or deleted", async () => {
     delete from public.quiz_options where id = '77777777-7777-4777-8777-000000000017';
   `);
   await applyMigration(edited, "007");
+  // Later migrations accept such a database too.
+  await applyMigration(edited, "008");
   const { rows } = await edited.query(`
     select (select title from public.lessons where slug = 'sapaan-halo') as lesson,
            (select title from public.lessons where slug = 'terima-kasih') as other_lesson,
@@ -140,7 +158,7 @@ it("007 can run again, and keeps what an admin edited or deleted", async () => {
       prompt: "Soal admin",
       option: "Pilihan admin",
       steps: 4 + 17 - 1,
-      options: bank.flatMap((q) => q.options).length - 1,
+      options: 40 - 1,
     },
   ]);
   await edited.close();

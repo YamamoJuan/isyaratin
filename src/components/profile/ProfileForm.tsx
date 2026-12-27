@@ -11,13 +11,13 @@ import { cn } from "@/lib/utils";
 import { profileUpdateSchema } from "@/lib/validation/auth";
 import type { UserProfile } from "@/types/lms";
 
-const TIMEZONES = [
-  { value: "Asia/Jakarta", label: "WIB (Jakarta)" },
-  { value: "Asia/Makassar", label: "WITA (Makassar)" },
-  { value: "Asia/Jayapura", label: "WIT (Jayapura)" },
+const GOALS = [
+  { value: "xp", label: "XP" },
+  { value: "lessons", label: "Pelajaran" },
+  { value: "questions", label: "Soal kuis" },
 ];
 
-const FIELD = "mt-1.5 h-12 w-full rounded-xl border border-line bg-paper px-4";
+const FIELD = "mt-1.5 h-12 w-full rounded-xl border border-line bg-card px-4";
 
 export function ProfileForm({ profile }: { profile: UserProfile }) {
   const { refreshProfile } = useAuth();
@@ -29,7 +29,8 @@ export function ProfileForm({ profile }: { profile: UserProfile }) {
     const form = new FormData(event.currentTarget);
     const parsed = profileUpdateSchema.safeParse({
       full_name: form.get("full_name"),
-      timezone: form.get("timezone"),
+      daily_goal_kind: form.get("daily_goal_kind"),
+      daily_goal_target: form.get("daily_goal_target"),
       avatar_seed: form.get("avatar_seed"),
       show_on_leaderboard: form.has("show_on_leaderboard"),
     });
@@ -83,19 +84,29 @@ export function ProfileForm({ profile }: { profile: UserProfile }) {
         </div>
       </fieldset>
 
-      <div>
-        <label htmlFor="timezone" className="font-semibold">
-          Zona waktu
-        </label>
-        <select id="timezone" name="timezone" defaultValue={profile.timezone} className={FIELD}>
-          {TIMEZONES.map(({ value, label }) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
-        <p className="mt-1.5 text-sm text-ink-soft">Menentukan kapan hari baru dimulai untuk runtunmu.</p>
-      </div>
+      <fieldset>
+        <legend className="font-semibold">Target harian</legend>
+        <div className="grid grid-cols-[6rem_1fr] gap-3">
+          <input
+            type="number"
+            name="daily_goal_target"
+            aria-label="Jumlah"
+            min={1}
+            max={500}
+            required
+            defaultValue={profile.daily_goal_target}
+            className={FIELD}
+          />
+          <select name="daily_goal_kind" aria-label="Yang dihitung" defaultValue={profile.daily_goal_kind} className={FIELD}>
+            {GOALS.map(({ value, label }) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <p className="mt-1.5 text-sm text-ink-soft">Hari baru dimulai pukul 00.00 WIB.</p>
+      </fieldset>
 
       <div>
         <label className="flex min-h-11 cursor-pointer items-center gap-3 font-semibold">

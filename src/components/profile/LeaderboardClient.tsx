@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { Flame, Trophy } from "lucide-react";
 import { Avatar } from "@/components/profile/Avatar";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Message, Notice } from "@/components/ui/feedback";
@@ -13,6 +14,9 @@ const PERIODS = [
   { id: "weekly", label: "7 hari terakhir" },
   { id: "all_time", label: "Sepanjang waktu" },
 ] as const;
+
+/** The first three places. */
+const PLACES = ["bg-lime", "bg-lavender", "bg-tangerine"];
 
 export function LeaderboardClient() {
   const { user, isConfigured } = useAuth();
@@ -28,7 +32,7 @@ export function LeaderboardClient() {
       (error) => {
         console.error("Leaderboard could not be loaded:", error);
         if (current) setEntries("error");
-      }
+      },
     );
     return () => {
       current = false;
@@ -39,7 +43,10 @@ export function LeaderboardClient() {
 
   if (!isConfigured) {
     return (
-      <Message title="Belum ada peringkat" text="Peringkat membutuhkan akun. Di mode demo, progresmu hanya ada di browser ini.">
+      <Message
+        title="Belum ada peringkat"
+        text="Peringkat membutuhkan akun. Di mode demo, progresmu hanya ada di browser ini."
+      >
         <ButtonLink href="/dashboard">Lanjut belajar</ButtonLink>
       </Message>
     );
@@ -58,7 +65,7 @@ export function LeaderboardClient() {
               onClick={() => setPeriod(id)}
               className={cn(
                 "min-h-11 rounded-lg px-2 text-sm font-semibold transition-colors",
-                period === id ? "bg-paper text-primary" : "text-ink-soft hover:text-ink"
+                period === id ? "bg-card text-primary shadow-card" : "text-ink-soft hover:text-ink",
               )}
             >
               {label}
@@ -81,27 +88,45 @@ export function LeaderboardClient() {
               </Button>
             </div>
           ) : entries.length === 0 ? (
-            <div className="flex flex-col items-start gap-4">
+            <div className="flex flex-col items-start gap-4 rounded-3xl bg-lavender-soft p-6">
+              <Trophy className="h-10 w-10" aria-hidden="true" />
               <p>Belum ada yang mendapat XP{period === "weekly" && " dalam 7 hari terakhir"}.</p>
               <ButtonLink href="/dashboard">Lanjut belajar</ButtonLink>
             </div>
           ) : (
-            <ol className="divide-y divide-line">
-              {entries.map((entry) => {
+            <ol className="space-y-2">
+              {entries.map((entry, i) => {
                 const isMe = entry.user_id === user?.id;
                 return (
                   <li
                     key={entry.user_id}
                     aria-current={isMe || undefined}
-                    className={cn("flex items-center gap-3 px-3 py-3", isMe && "rounded-xl bg-primary-soft")}
+                    className={cn(
+                      "flex animate-rise items-center gap-3 rounded-2xl border bg-card px-3 py-3",
+                      isMe ? "border-primary bg-primary-soft" : "border-line/60",
+                    )}
+                    style={{ animationDelay: `${Math.min(i, 10) * 40}ms` }}
                   >
-                    <span className="w-6 shrink-0 text-right tabular-nums text-ink-soft">{entry.rank_position}</span>
+                    <span
+                      className={cn(
+                        "flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-bold tabular-nums",
+                        PLACES[entry.rank_position - 1] ?? "text-ink-soft",
+                      )}
+                    >
+                      {entry.rank_position}
+                    </span>
                     <Avatar name={entry.full_name} seed={entry.avatar_seed} />
                     <span className="flex min-w-0 flex-1 gap-1">
                       <span className="truncate font-semibold">{entry.full_name}</span>
                       {isMe && <span className="text-ink-soft">(kamu)</span>}
                     </span>
-                    <span className="shrink-0 tabular-nums">{entry.total_xp} XP</span>
+                    {entry.current_streak > 0 && (
+                      <span className="hidden shrink-0 items-center gap-1 text-sm tabular-nums text-ink-soft sm:flex">
+                        <Flame className="h-4 w-4" aria-hidden="true" />
+                        {entry.current_streak} hari
+                      </span>
+                    )}
+                    <span className="shrink-0 font-bold tabular-nums">{entry.total_xp} XP</span>
                   </li>
                 );
               })}

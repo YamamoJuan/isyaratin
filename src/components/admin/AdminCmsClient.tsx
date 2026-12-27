@@ -5,11 +5,11 @@ import { Button } from "@/components/ui/Button";
 import { Message, Notice } from "@/components/ui/feedback";
 import { useAuth } from "@/lib/context/AuthContext";
 import { lessonsOf } from "@/lib/learning";
-import { fetchLearningPaths } from "@/lib/lms/repository";
+import { fetchLearningPaths, isSchemaError } from "@/lib/lms/repository";
 import { createClient } from "@/lib/supabase/client";
 import type { LmsCourse, LmsLearningPath } from "@/types/lms";
 
-const FIELD = "mt-1.5 min-h-12 w-full rounded-xl border border-line bg-paper px-4";
+const FIELD = "mt-1.5 min-h-12 w-full rounded-xl border border-line bg-card px-4";
 
 const slugify = (text: string) =>
   text
@@ -134,14 +134,14 @@ function CourseRow({ course, onChanged }: { course: LmsCourse; onChanged: () => 
 }
 
 export function AdminCmsClient() {
-  const [paths, setPaths] = useState<LmsLearningPath[] | "loading" | "error">("loading");
+  const [paths, setPaths] = useState<LmsLearningPath[] | "loading" | "error" | "schema">("loading");
 
   const load = useCallback(async () => {
     try {
       setPaths(await fetchLearningPaths());
     } catch (error) {
       console.error("Courses could not be loaded:", error);
-      setPaths("error");
+      setPaths(isSchemaError(error) ? "schema" : "error");
     }
   }, []);
 
@@ -154,6 +154,13 @@ export function AdminCmsClient() {
       <p role="status" className="py-20 text-center text-ink-soft">
         Memuat…
       </p>
+    );
+  }
+  if (paths === "schema") {
+    return (
+      <Message title="Database belum diperbarui" text="Terapkan migration sampai 009. Langkahnya ada di SUPABASE_SETUP.md.">
+        <Button onClick={load}>Muat ulang</Button>
+      </Message>
     );
   }
   if (paths === "error" || paths.length === 0) {

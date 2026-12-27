@@ -4,8 +4,9 @@ import { cn } from "@/lib/utils";
 
 const VARIANTS = {
   /** The one main action of a screen. */
-  primary: "bg-primary text-white hover:bg-primary-dark",
-  secondary: "bg-mist text-ink hover:bg-line",
+  primary:
+    "bg-primary text-white shadow-[0_3px_0_0_theme(colors.primary.dark)] hover:bg-primary-dark active:translate-y-[3px] active:shadow-none",
+  secondary: "border border-line bg-card text-ink hover:bg-mist",
   quiet: "text-primary hover:bg-primary-soft",
 };
 
@@ -16,7 +17,7 @@ interface Look {
 
 const look = ({ variant = "primary", className }: Look) =>
   cn(
-    "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-center font-semibold transition-colors",
+    "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-center font-semibold transition",
     VARIANTS[variant],
     className
   );

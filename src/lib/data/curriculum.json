@@ -4,26 +4,764 @@
     "learning_path_id": "11111111-1111-4111-8111-000000000001",
     "slug": "dasar-dasar-bisindo",
     "title": "Dasar-dasar BISINDO",
-    "description": "Bentuk tangan untuk halo, terima kasih, belajar, dan baik.",
+    "description": "Kenali BISINDO dan etikanya, baca bentuk tangan, lalu pelajari kosakata pertamamu.",
     "difficulty": "Pemula",
-    "estimated_minutes": 25,
+    "estimated_minutes": 45,
     "accent": "cobalt",
     "objectives": [
-      "Memahami perbedaan mendasar antara BISINDO dan SIBI",
-      "Menguasai etika kontak mata dan ruang isyarat",
-      "Mempraktikkan sapaan dan respons dasar dengan percaya diri"
+      "Menjelaskan apa itu BISINDO dan bedanya dengan SIBI",
+      "Berkomunikasi dengan sopan bersama teman Tuli",
+      "Membaca bentuk tangan jari demi jari",
+      "Mengingat empat kosakata pertama"
     ],
     "sort_order": 1,
     "is_published": true,
     "is_illustrative_placeholder": true,
+    "category": "Pengenalan BISINDO",
+    "assessment": {
+      "course_id": "22222222-2222-4222-8222-000000000001",
+      "title": "Ujian praktik: Dasar-dasar BISINDO",
+      "instructions": [
+        "Duduk di tempat terang dengan latar polos.",
+        "Pastikan wajah dan kedua tangan terlihat.",
+        "Peragakan setiap isyarat yang diminta, satu per satu."
+      ],
+      "tasks": [
+        {
+          "label": "HALO",
+          "title": "Halo"
+        },
+        {
+          "label": "TERIMA_KASIH",
+          "title": "Terima kasih"
+        },
+        {
+          "label": "BELAJAR",
+          "title": "Belajar"
+        },
+        {
+          "label": "BAIK",
+          "title": "Baik"
+        }
+      ],
+      "pass_score": 80,
+      "integration_status": "pending"
+    },
     "modules": [
+      {
+        "id": "33333333-3333-4333-8333-000000000011",
+        "course_id": "22222222-2222-4222-8222-000000000001",
+        "title": "Pengenalan BISINDO",
+        "description": "Bahasanya, komunitasnya, dan etikanya.",
+        "sort_order": 1,
+        "unlock_after_module_id": null,
+        "is_published": true,
+        "lessons": [
+          {
+            "id": "cfe53f3e-798d-de0b-f33d-831d365289bf",
+            "module_id": "33333333-3333-4333-8333-000000000011",
+            "slug": "apa-itu-bisindo",
+            "title": "Apa itu BISINDO?",
+            "subtitle": "Asal-usul dan bedanya dengan SIBI.",
+            "duration_minutes": 4,
+            "xp_reward": 20,
+            "difficulty": "Pemula",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 1,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [
+              {
+                "id": "da93cea4-afa8-a2a4-f57d-05c7d8be577e",
+                "lesson_id": "cfe53f3e-798d-de0b-f33d-831d365289bf",
+                "content_type": "text",
+                "title": "Bahasa dari komunitas Tuli",
+                "payload": {
+                  "body": "BISINDO, Bahasa Isyarat Indonesia, tumbuh alami dari percakapan sehari-hari komunitas Tuli. Tidak ada lembaga resmi yang menetapkannya.",
+                  "source": {
+                    "url": "https://openlibrary.telkomuniversity.ac.id/home/information/id/477.html",
+                    "label": "Open Library Telkom University"
+                  }
+                },
+                "sort_order": 1
+              },
+              {
+                "id": "da63a39a-714b-be20-6092-0ee338d8a5ab",
+                "lesson_id": "cfe53f3e-798d-de0b-f33d-831d365289bf",
+                "content_type": "text",
+                "title": "Berbeda dari SIBI",
+                "payload": {
+                  "body": "SIBI disusun untuk pendidikan dan mengikuti susunan kata bahasa Indonesia. BISINDO punya polanya sendiri.",
+                  "source": {
+                    "url": "https://openlibrary.telkomuniversity.ac.id/home/information/id/582.html",
+                    "label": "Open Library Telkom University"
+                  }
+                },
+                "sort_order": 2
+              },
+              {
+                "id": "d7a78bdb-9f48-7a8f-b203-bf01fa7ee3de",
+                "lesson_id": "cfe53f3e-798d-de0b-f33d-831d365289bf",
+                "content_type": "text",
+                "title": "Beda daerah, beda isyarat",
+                "payload": {
+                  "body": "Isyarat di satu komunitas belum tentu sama dengan komunitas lain, mirip dialek pada bahasa lisan.",
+                  "source": {
+                    "url": "https://openlibrary.telkomuniversity.ac.id/home/information/id/582.html",
+                    "label": "Open Library Telkom University"
+                  }
+                },
+                "sort_order": 3
+              },
+              {
+                "id": "b27e7978-5b0b-702a-7992-244332a459b7",
+                "lesson_id": "cfe53f3e-798d-de0b-f33d-831d365289bf",
+                "content_type": "true_false",
+                "title": "Cek pemahaman",
+                "payload": {
+                  "statement": "BISINDO adalah bahasa Indonesia yang dieja dengan tangan.",
+                  "explanation": "BISINDO punya pola sendiri dan tidak selalu mengikuti susunan bahasa Indonesia.",
+                  "correctAnswer": false
+                },
+                "sort_order": 4
+              }
+            ],
+            "cards": [
+              {
+                "id": "c24be2bb-50e9-f9d7-da37-0ef7af9fb9cd",
+                "lesson_id": "cfe53f3e-798d-de0b-f33d-831d365289bf",
+                "term": "BISINDO",
+                "meaning": "Bahasa Isyarat Indonesia",
+                "note": "Tumbuh alami di komunitas Tuli.",
+                "pose_id": null,
+                "video_url": null,
+                "sort_order": 1
+              },
+              {
+                "id": "1180bb25-aa10-0dda-ba9e-e90b5b0d58aa",
+                "lesson_id": "cfe53f3e-798d-de0b-f33d-831d365289bf",
+                "term": "SIBI",
+                "meaning": "Sistem Isyarat Bahasa Indonesia",
+                "note": "Mengikuti struktur bahasa Indonesia. Banyak dipakai di Sekolah Luar Biasa.",
+                "pose_id": null,
+                "video_url": null,
+                "sort_order": 2
+              },
+              {
+                "id": "49209cbb-9816-cc99-110c-96c5943ff3f8",
+                "lesson_id": "cfe53f3e-798d-de0b-f33d-831d365289bf",
+                "term": "Variasi daerah",
+                "meaning": "Perbedaan isyarat antar komunitas",
+                "note": "Mirip dialek pada bahasa lisan.",
+                "pose_id": null,
+                "video_url": null,
+                "sort_order": 3
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "6c0d63a7-e87c-78f9-c934-a63f7ae64b98"
+              },
+              {
+                "id": "c814bd56-71bd-fcb6-d097-57b0d1d6eaae"
+              },
+              {
+                "id": "d8464d7f-7d84-fddd-a155-2a5b388b1bc7"
+              },
+              {
+                "id": "a2c6ac59-fbcb-7e8d-ded0-befd995f6592"
+              }
+            ]
+          },
+          {
+            "id": "11768e76-5cef-0a7e-c5a4-571c29bc8246",
+            "module_id": "33333333-3333-4333-8333-000000000011",
+            "slug": "komunikasi-visual",
+            "title": "Komunikasi visual",
+            "subtitle": "Pesan yang dibawa tangan, wajah, dan tubuh.",
+            "duration_minutes": 4,
+            "xp_reward": 20,
+            "difficulty": "Pemula",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 2,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [
+              {
+                "id": "e0cbe5a2-1b95-65c5-dfd6-b5e71a2c7f77",
+                "lesson_id": "11768e76-5cef-0a7e-c5a4-571c29bc8246",
+                "content_type": "text",
+                "title": "Bukan hanya tangan",
+                "payload": {
+                  "body": "BISINDO memakai gerakan tangan, ekspresi wajah, dan bahasa tubuh untuk menyampaikan pesan.",
+                  "source": {
+                    "url": "https://openlibrary.telkomuniversity.ac.id/home/information/id/582.html",
+                    "label": "Open Library Telkom University"
+                  }
+                },
+                "sort_order": 1
+              },
+              {
+                "id": "89a41a13-739e-49fa-ba69-5a41ba476597",
+                "lesson_id": "11768e76-5cef-0a7e-c5a4-571c29bc8246",
+                "content_type": "text",
+                "title": "Dua kelompok unsur",
+                "payload": {
+                  "body": "Unsur manual ada pada tangan: bentuk, arah telapak, dan gerak. Unsur nonmanual ada pada kepala, pandangan, wajah, dan mulut.",
+                  "source": {
+                    "url": "https://plb.ulm.ac.id/id/wp-content/uploads/2022/10/1.-EVALUASI-PELATIHAN-BISINDO-DI-PROGRAM-STUDI-PENDIDIKAN-KHUSUS.pdf",
+                    "label": "PLB Universitas Lambung Mangkurat"
+                  }
+                },
+                "sort_order": 2
+              },
+              {
+                "id": "5b3cb6d5-17b2-ba6a-262d-d2b82db01c10",
+                "lesson_id": "11768e76-5cef-0a7e-c5a4-571c29bc8246",
+                "content_type": "text",
+                "title": "Supaya terlihat jelas",
+                "payload": {
+                  "body": "Pilih tempat yang terang. Jangan membelakangi jendela pada siang hari, karena kamu akan terlihat seperti siluet.",
+                  "source": {
+                    "url": "https://hellosehat.com/tht/telinga/berkomunikasi-dengan-orang-tuli/",
+                    "label": "Hello Sehat"
+                  }
+                },
+                "sort_order": 3
+              }
+            ],
+            "cards": [
+              {
+                "id": "13d07c70-289e-3dcb-5ac5-7f14c2b9af26",
+                "lesson_id": "11768e76-5cef-0a7e-c5a4-571c29bc8246",
+                "term": "Unsur manual",
+                "meaning": "Bentuk tangan, arah telapak, gerak",
+                "note": "Semuanya ada pada tangan.",
+                "pose_id": null,
+                "video_url": null,
+                "sort_order": 1
+              },
+              {
+                "id": "8ca19a51-6c6b-f83e-4cdd-d564e233669d",
+                "lesson_id": "11768e76-5cef-0a7e-c5a4-571c29bc8246",
+                "term": "Unsur nonmanual",
+                "meaning": "Kepala, pandangan, wajah, mulut",
+                "note": "Ikut menyampaikan pesan bersama tangan.",
+                "pose_id": null,
+                "video_url": null,
+                "sort_order": 2
+              },
+              {
+                "id": "a4fe875f-3f2f-a0a2-b0c9-b44349756f25",
+                "lesson_id": "11768e76-5cef-0a7e-c5a4-571c29bc8246",
+                "term": "Siluet",
+                "meaning": "Wajah dan tangan yang gelap karena cahaya dari belakang",
+                "note": "Hindari dengan tidak membelakangi jendela.",
+                "pose_id": null,
+                "video_url": null,
+                "sort_order": 3
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "60cb9782-ac30-690c-d263-95589453d39b"
+              },
+              {
+                "id": "d5779c35-3a72-7ff5-38ba-26cc3cab9713"
+              },
+              {
+                "id": "0a8e6c77-8c5f-03e4-27c0-161f2476118c"
+              }
+            ]
+          },
+          {
+            "id": "ea8d8a53-9c71-d5dc-08a9-db76efd6ce98",
+            "module_id": "33333333-3333-4333-8333-000000000011",
+            "slug": "etika-teman-tuli",
+            "title": "Etika dengan teman Tuli",
+            "subtitle": "Menyapa, menatap, dan mengulang dengan sopan.",
+            "duration_minutes": 5,
+            "xp_reward": 20,
+            "difficulty": "Pemula",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 3,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [
+              {
+                "id": "08969a40-f0ed-0fe3-7a5f-7ac2a1100ee5",
+                "lesson_id": "ea8d8a53-9c71-d5dc-08a9-db76efd6ce98",
+                "content_type": "text",
+                "title": "Tuli, dengan T kapital",
+                "payload": {
+                  "body": "Banyak orang memilih sebutan Tuli. Huruf T kapital menandai identitas, seperti pada nama.",
+                  "source": {
+                    "url": "https://hellosehat.com/tht/telinga/berkomunikasi-dengan-orang-tuli/",
+                    "label": "Hello Sehat"
+                  }
+                },
+                "sort_order": 1
+              },
+              {
+                "id": "a768900a-7a4a-1e0e-bd5b-6f0646c4f144",
+                "lesson_id": "ea8d8a53-9c71-d5dc-08a9-db76efd6ce98",
+                "content_type": "text",
+                "title": "Minta perhatian dengan sopan",
+                "payload": {
+                  "body": "Lambaikan tangan, atau sentuh lengan atau bahunya dengan pelan.",
+                  "source": {
+                    "url": "https://hellosehat.com/tht/telinga/berkomunikasi-dengan-orang-tuli/",
+                    "label": "Hello Sehat"
+                  }
+                },
+                "sort_order": 2
+              },
+              {
+                "id": "de9ca5ce-f94b-96bb-8226-34dba317d6cc",
+                "lesson_id": "ea8d8a53-9c71-d5dc-08a9-db76efd6ce98",
+                "content_type": "text",
+                "title": "Tatap lawan bicaramu",
+                "payload": {
+                  "body": "Jaga kontak mata. Kalau ada juru bahasa isyarat, tetap pandang orang yang kamu ajak bicara.",
+                  "source": {
+                    "url": "https://indonesiabaik.id/infografis/etika-saat-berinteraksi-dengan-kaum-tuli",
+                    "label": "Indonesia Baik"
+                  }
+                },
+                "sort_order": 3
+              },
+              {
+                "id": "9fdfd454-0d5c-a39d-8e64-e057676ea855",
+                "lesson_id": "ea8d8a53-9c71-d5dc-08a9-db76efd6ce98",
+                "content_type": "text",
+                "title": "Kalau belum dipahami",
+                "payload": {
+                  "body": "Sampaikan dengan kalimat yang berbeda. Mengulang dengan cara yang sama persis bisa membingungkan.",
+                  "source": {
+                    "url": "https://hellosehat.com/tht/telinga/berkomunikasi-dengan-orang-tuli/",
+                    "label": "Hello Sehat"
+                  }
+                },
+                "sort_order": 4
+              }
+            ],
+            "cards": [
+              {
+                "id": "ea71c8fe-695e-c2db-b105-30a10c54b3ee",
+                "lesson_id": "ea8d8a53-9c71-d5dc-08a9-db76efd6ce98",
+                "term": "Tuli",
+                "meaning": "Sebutan yang menandai identitas",
+                "note": "Ditulis dengan T kapital, seperti nama.",
+                "pose_id": null,
+                "video_url": null,
+                "sort_order": 1
+              },
+              {
+                "id": "bbc27789-93b7-e995-539b-9bee40615acc",
+                "lesson_id": "ea8d8a53-9c71-d5dc-08a9-db76efd6ce98",
+                "term": "Meminta perhatian",
+                "meaning": "Lambaian atau sentuhan pelan di bahu",
+                "note": "Jangan terlalu keras.",
+                "pose_id": null,
+                "video_url": null,
+                "sort_order": 2
+              },
+              {
+                "id": "4db0f04c-c18f-944f-ae0c-466296a0c181",
+                "lesson_id": "ea8d8a53-9c71-d5dc-08a9-db76efd6ce98",
+                "term": "Juru bahasa isyarat",
+                "meaning": "Penerjemah percakapan",
+                "note": "Tetap pandang teman Tulimu, bukan juru bahasanya.",
+                "pose_id": null,
+                "video_url": null,
+                "sort_order": 3
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "506b0abb-81a0-bafc-ed50-a0de3eb40cde"
+              },
+              {
+                "id": "af6e3896-1353-70e8-859c-602f94034b0f"
+              },
+              {
+                "id": "1144a0ba-062a-51c6-72fb-af19115ce948"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "33333333-3333-4333-8333-000000000012",
+        "course_id": "22222222-2222-4222-8222-000000000001",
+        "title": "Dasar-dasar isyarat",
+        "description": "Bentuk tangan, arah, gerak, dan ekspresi.",
+        "sort_order": 2,
+        "unlock_after_module_id": "33333333-3333-4333-8333-000000000011",
+        "is_published": true,
+        "lessons": [
+          {
+            "id": "c11ceaec-4df6-dba9-0735-0c64eeb9a64d",
+            "module_id": "33333333-3333-4333-8333-000000000012",
+            "slug": "bentuk-tangan",
+            "title": "Membaca bentuk tangan",
+            "subtitle": "Melihat jari mana yang tegak, terbuka, atau menutup.",
+            "duration_minutes": 4,
+            "xp_reward": 20,
+            "difficulty": "Pemula",
+            "pose_id": "angka_satu",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 1,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [
+              {
+                "id": "38b3e066-ef9c-d2c0-203c-99e2db4d1b02",
+                "lesson_id": "c11ceaec-4df6-dba9-0735-0c64eeb9a64d",
+                "content_type": "gesture_3d",
+                "title": "Satu jari tegak",
+                "payload": {
+                  "body": "Mulai dari jari yang tegak. Di sini hanya telunjuk.",
+                  "poseId": "angka_satu"
+                },
+                "sort_order": 1
+              },
+              {
+                "id": "5853b2eb-4c56-89fd-a0ff-b7fd206477cd",
+                "lesson_id": "c11ceaec-4df6-dba9-0735-0c64eeb9a64d",
+                "content_type": "gesture_3d",
+                "title": "Jari terbuka",
+                "payload": {
+                  "body": "Kelima jari terbuka. Lihat jarak di antara jari.",
+                  "poseId": "halo"
+                },
+                "sort_order": 2
+              },
+              {
+                "id": "3a93f94a-f6b1-8f8b-5d6a-0ae3f55bac66",
+                "lesson_id": "c11ceaec-4df6-dba9-0735-0c64eeb9a64d",
+                "content_type": "gesture_3d",
+                "title": "Jari rapat",
+                "payload": {
+                  "body": "Empat jari lurus tanpa celah. Bandingkan dengan sebelumnya.",
+                  "poseId": "terima_kasih"
+                },
+                "sort_order": 3
+              },
+              {
+                "id": "620bf3d0-a941-b6e8-e6ef-73313fdcefc2",
+                "lesson_id": "c11ceaec-4df6-dba9-0735-0c64eeb9a64d",
+                "content_type": "gesture_3d",
+                "title": "Mengepal",
+                "payload": {
+                  "body": "Empat jari menutup ke telapak. Ibu jari tetap tegak.",
+                  "poseId": "baik"
+                },
+                "sort_order": 4
+              }
+            ],
+            "cards": [
+              {
+                "id": "23e0a230-a487-8711-ff91-fe3eb6149816",
+                "lesson_id": "c11ceaec-4df6-dba9-0735-0c64eeb9a64d",
+                "term": "Telunjuk tegak",
+                "meaning": "Satu jari lurus, jari lainnya menutup",
+                "note": "",
+                "pose_id": "angka_satu",
+                "video_url": null,
+                "sort_order": 1
+              },
+              {
+                "id": "b6d821f6-a276-2f53-72fe-f3585f59450b",
+                "lesson_id": "c11ceaec-4df6-dba9-0735-0c64eeb9a64d",
+                "term": "Jari renggang",
+                "meaning": "Kelima jari terbuka dengan jarak",
+                "note": "",
+                "pose_id": "halo",
+                "video_url": null,
+                "sort_order": 2
+              },
+              {
+                "id": "c2876e44-e16a-54c4-f73d-a4244d2a0634",
+                "lesson_id": "c11ceaec-4df6-dba9-0735-0c64eeb9a64d",
+                "term": "Jari rapat",
+                "meaning": "Empat jari lurus tanpa celah",
+                "note": "",
+                "pose_id": "terima_kasih",
+                "video_url": null,
+                "sort_order": 3
+              },
+              {
+                "id": "8d0968bc-2cd3-f50b-5e49-20f417ae4218",
+                "lesson_id": "c11ceaec-4df6-dba9-0735-0c64eeb9a64d",
+                "term": "Ibu jari tegak",
+                "meaning": "Empat jari lainnya mengepal",
+                "note": "",
+                "pose_id": "baik",
+                "video_url": null,
+                "sort_order": 4
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "eb6d16e7-047e-261d-6b1a-8cc8fc5c0a00"
+              },
+              {
+                "id": "a69dfde5-25c0-79aa-995b-d44762849f85"
+              },
+              {
+                "id": "801f5a59-6938-e814-8d47-4389aff2d75c"
+              }
+            ]
+          },
+          {
+            "id": "7527e899-76e2-a2e2-b06e-212f988a722b",
+            "module_id": "33333333-3333-4333-8333-000000000012",
+            "slug": "arah-gerak-ekspresi",
+            "title": "Arah, gerak, dan ekspresi",
+            "subtitle": "Yang tidak terlihat dari foto tangan saja.",
+            "duration_minutes": 4,
+            "xp_reward": 20,
+            "difficulty": "Pemula",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 2,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [
+              {
+                "id": "87a7310e-fefd-8a67-eaf2-a61a09153572",
+                "lesson_id": "7527e899-76e2-a2e2-b06e-212f988a722b",
+                "content_type": "gesture_3d",
+                "title": "Arah telapak",
+                "payload": {
+                  "body": "Arah telapak adalah bagian dari isyarat. Putar tangan ini dan lihat sisi lainnya.",
+                  "poseId": "halo"
+                },
+                "sort_order": 1
+              },
+              {
+                "id": "ad761b4d-0aab-ceb3-ea9e-00404e7cebfd",
+                "lesson_id": "7527e899-76e2-a2e2-b06e-212f988a722b",
+                "content_type": "text",
+                "title": "Gerak",
+                "payload": {
+                  "body": "Gerak tangan juga unsur manual. Model tangan di sini diam, jadi geraknya perlu kamu lihat dari pengguna BISINDO.",
+                  "source": {
+                    "url": "https://plb.ulm.ac.id/id/wp-content/uploads/2022/10/1.-EVALUASI-PELATIHAN-BISINDO-DI-PROGRAM-STUDI-PENDIDIKAN-KHUSUS.pdf",
+                    "label": "PLB Universitas Lambung Mangkurat"
+                  }
+                },
+                "sort_order": 2
+              },
+              {
+                "id": "e291372e-def1-4d1c-c27a-dcda424b49d8",
+                "lesson_id": "7527e899-76e2-a2e2-b06e-212f988a722b",
+                "content_type": "text",
+                "title": "Wajah dan mulut",
+                "payload": {
+                  "body": "Gerakan mulut termasuk ekspresi nonmanual dan penting dalam struktur bahasa isyarat.",
+                  "source": {
+                    "url": "https://plb.ulm.ac.id/id/wp-content/uploads/2022/10/1.-EVALUASI-PELATIHAN-BISINDO-DI-PROGRAM-STUDI-PENDIDIKAN-KHUSUS.pdf",
+                    "label": "PLB Universitas Lambung Mangkurat"
+                  }
+                },
+                "sort_order": 3
+              },
+              {
+                "id": "2a3d2bba-fae1-b8fe-5276-27985ad7354b",
+                "lesson_id": "7527e899-76e2-a2e2-b06e-212f988a722b",
+                "content_type": "true_false",
+                "title": "Cek pemahaman",
+                "payload": {
+                  "statement": "Foto tangan sudah cukup untuk mempelajari sebuah isyarat.",
+                  "explanation": "Foto tidak menunjukkan gerak, dan sering kali tidak menunjukkan wajah.",
+                  "correctAnswer": false
+                },
+                "sort_order": 4
+              }
+            ],
+            "cards": [
+              {
+                "id": "3ffd0b06-42e2-8952-be4d-e1546da3fa13",
+                "lesson_id": "7527e899-76e2-a2e2-b06e-212f988a722b",
+                "term": "Arah telapak",
+                "meaning": "Ke mana telapak tangan menghadap",
+                "note": "Termasuk unsur manual.",
+                "pose_id": null,
+                "video_url": null,
+                "sort_order": 1
+              },
+              {
+                "id": "8ea56a5e-2751-f172-3255-cef8a1b9472a",
+                "lesson_id": "7527e899-76e2-a2e2-b06e-212f988a722b",
+                "term": "Gerak",
+                "meaning": "Perpindahan tangan selama isyarat",
+                "note": "Tidak terlihat pada foto.",
+                "pose_id": null,
+                "video_url": null,
+                "sort_order": 2
+              },
+              {
+                "id": "7f8aacf7-f9e7-50bc-74dd-4c0aab43f8b3",
+                "lesson_id": "7527e899-76e2-a2e2-b06e-212f988a722b",
+                "term": "Gerakan mulut",
+                "meaning": "Bagian dari unsur nonmanual",
+                "note": "",
+                "pose_id": null,
+                "video_url": null,
+                "sort_order": 3
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "241e5335-caa7-bf9f-2a7c-e61ff53148e0"
+              },
+              {
+                "id": "8ae298b2-4bf1-fab2-fc44-2f71f4ca2bf3"
+              },
+              {
+                "id": "f234a0c6-73ce-563e-bfcc-3860bc9f09d2"
+              }
+            ]
+          },
+          {
+            "id": "425f3bf1-1679-b225-24b9-e2b70c952f3e",
+            "module_id": "33333333-3333-4333-8333-000000000012",
+            "slug": "latihan-membaca-bentuk",
+            "title": "Latihan membaca bentuk",
+            "subtitle": "Bentuk yang mirip, dibedakan jari demi jari.",
+            "duration_minutes": 4,
+            "xp_reward": 20,
+            "difficulty": "Pemula",
+            "pose_id": "oke",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 3,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [
+              {
+                "id": "7f0bdee7-0a60-9bfa-7d46-efecc01637f6",
+                "lesson_id": "425f3bf1-1679-b225-24b9-e2b70c952f3e",
+                "content_type": "practice",
+                "title": "Siapkan tanganmu",
+                "payload": {
+                  "checklist": [
+                    "Tirukan setiap tangan di depan cermin",
+                    "Bandingkan jari satu per satu, mulai dari ibu jari",
+                    "Putar tanganmu untuk melihatnya dari samping"
+                  ]
+                },
+                "sort_order": 1
+              },
+              {
+                "id": "036488c4-0644-3459-cf2a-b614a08e9878",
+                "lesson_id": "425f3bf1-1679-b225-24b9-e2b70c952f3e",
+                "content_type": "gesture_3d",
+                "title": "Dua ujung bertemu",
+                "payload": {
+                  "body": "Ujung ibu jari menyentuh telunjuk. Tiga jari lain terbuka.",
+                  "poseId": "oke"
+                },
+                "sort_order": 2
+              },
+              {
+                "id": "2a5215b6-1599-386b-dfee-f2613db93d0e",
+                "lesson_id": "425f3bf1-1679-b225-24b9-e2b70c952f3e",
+                "content_type": "gesture_3d",
+                "title": "Sudut siku-siku",
+                "payload": {
+                  "body": "Ibu jari ke samping, telunjuk ke atas.",
+                  "poseId": "alfabet_L"
+                },
+                "sort_order": 3
+              },
+              {
+                "id": "ef949b0d-e28f-abf9-d13a-9de5c9968fbb",
+                "lesson_id": "425f3bf1-1679-b225-24b9-e2b70c952f3e",
+                "content_type": "gesture_3d",
+                "title": "Dua jari terluar",
+                "payload": {
+                  "body": "Ibu jari dan kelingking terbuka. Tiga jari di tengah menutup.",
+                  "poseId": "alfabet_Y"
+                },
+                "sort_order": 4
+              }
+            ],
+            "cards": [
+              {
+                "id": "290cbcca-82de-6261-ec83-b57a9690bf11",
+                "lesson_id": "425f3bf1-1679-b225-24b9-e2b70c952f3e",
+                "term": "Ujung jari bertemu",
+                "meaning": "Ibu jari menyentuh telunjuk",
+                "note": "",
+                "pose_id": "oke",
+                "video_url": null,
+                "sort_order": 1
+              },
+              {
+                "id": "334f0f56-42db-483b-a4cb-6ac076fea655",
+                "lesson_id": "425f3bf1-1679-b225-24b9-e2b70c952f3e",
+                "term": "Sudut siku-siku",
+                "meaning": "Ibu jari ke samping, telunjuk tegak",
+                "note": "",
+                "pose_id": "alfabet_L",
+                "video_url": null,
+                "sort_order": 2
+              },
+              {
+                "id": "21ec6b42-69b9-b4cc-9ab7-a867b3e7fe69",
+                "lesson_id": "425f3bf1-1679-b225-24b9-e2b70c952f3e",
+                "term": "Dua jari terluar",
+                "meaning": "Ibu jari dan kelingking terbuka",
+                "note": "",
+                "pose_id": "alfabet_Y",
+                "video_url": null,
+                "sort_order": 3
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "609b8b43-1774-97f2-926f-6cdc08014557"
+              },
+              {
+                "id": "87cffd2c-a4c0-c162-05e9-690a1919566e"
+              },
+              {
+                "id": "b857cc24-9f22-dae5-b0dc-55e2d2d43a66"
+              }
+            ]
+          }
+        ]
+      },
       {
         "id": "33333333-3333-4333-8333-000000000001",
         "course_id": "22222222-2222-4222-8222-000000000001",
-        "title": "Membuka percakapan",
+        "title": "Kosakata: salam",
         "description": "Etika komunikasi inklusif, sapaan pertama, dan apresiasi dasar.",
-        "sort_order": 1,
-        "unlock_after_module_id": null,
+        "sort_order": 3,
+        "unlock_after_module_id": "33333333-3333-4333-8333-000000000012",
         "is_published": true,
         "lessons": [
           {
@@ -33,7 +771,7 @@
             "title": "Halo",
             "subtitle": "Membuka percakapan dengan kontak mata dan gestur ramah.",
             "duration_minutes": 4,
-            "xp_reward": 40,
+            "xp_reward": 20,
             "difficulty": "Pemula",
             "pose_id": "halo",
             "summary": "Dalam BISINDO, sapaan tidak hanya bertumpu pada posisi tangan. Kontak mata yang hangat dan ekspresi wajah yang terbuka adalah bagian utama dari tata bahasa isyarat.",
@@ -42,6 +780,7 @@
             "sort_order": 1,
             "is_published": true,
             "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
             "contents": [
               {
                 "id": "55555555-5555-4555-8555-000000000101",
@@ -113,9 +852,24 @@
                 "sort_order": 6
               }
             ],
+            "cards": [
+              {
+                "id": "57c63821-0599-cb8f-6845-6db10b0c11b1",
+                "lesson_id": "44444444-4444-4444-8444-000000000001",
+                "term": "Halo",
+                "meaning": "Sapaan pembuka",
+                "note": "Tatap lawan bicara dulu.",
+                "pose_id": "halo",
+                "video_url": null,
+                "sort_order": 1
+              }
+            ],
             "quiz_questions": [
               {
                 "id": "66666666-6666-4666-8666-000000000001"
+              },
+              {
+                "id": "5e225b08-ad31-5eea-e920-577e54c469d9"
               }
             ]
           },
@@ -126,7 +880,7 @@
             "title": "Terima kasih",
             "subtitle": "Gestur apresiasi yang sederhana namun bermakna dalam.",
             "duration_minutes": 5,
-            "xp_reward": 50,
+            "xp_reward": 20,
             "difficulty": "Pemula",
             "pose_id": "terima_kasih",
             "summary": "Isyarat apresiasi membantu membangun keakraban sejak pertemuan pertama. Perhatikan kelurusan jari serta arah gerakan yang tenang.",
@@ -135,6 +889,7 @@
             "sort_order": 2,
             "is_published": true,
             "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
             "contents": [
               {
                 "id": "55555555-5555-4555-8555-000000000201",
@@ -193,9 +948,24 @@
                 "sort_order": 4
               }
             ],
+            "cards": [
+              {
+                "id": "fc8c1fb1-f565-bcf7-e2e2-40eb79a8b426",
+                "lesson_id": "44444444-4444-4444-8444-000000000002",
+                "term": "Terima kasih",
+                "meaning": "Ungkapan menghargai bantuan",
+                "note": "",
+                "pose_id": "terima_kasih",
+                "video_url": null,
+                "sort_order": 1
+              }
+            ],
             "quiz_questions": [
               {
                 "id": "66666666-6666-4666-8666-000000000005"
+              },
+              {
+                "id": "67a41125-d217-dcb0-cbd8-e38ab7dbeaa6"
               }
             ]
           }
@@ -204,9 +974,9 @@
       {
         "id": "33333333-3333-4333-8333-000000000002",
         "course_id": "22222222-2222-4222-8222-000000000001",
-        "title": "Respons & perkenalan",
+        "title": "Kosakata: sehari-hari",
         "description": "Menunjukkan persetujuan, kata belajar, dan membangun percakapan dua arah.",
-        "sort_order": 2,
+        "sort_order": 4,
         "unlock_after_module_id": "33333333-3333-4333-8333-000000000001",
         "is_published": true,
         "lessons": [
@@ -217,7 +987,7 @@
             "title": "Belajar",
             "subtitle": "Memahami dinamika perubahan bentuk tangan dari menguncup ke terbuka.",
             "duration_minutes": 5,
-            "xp_reward": 55,
+            "xp_reward": 20,
             "difficulty": "Dasar",
             "pose_id": "belajar",
             "summary": "Banyak kosakata isyarat memadukan bentuk awal dan arah gerak. Latihan ini memperkenalkan kesadaran transisi jari di ruang isyarat.",
@@ -226,6 +996,7 @@
             "sort_order": 1,
             "is_published": true,
             "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
             "contents": [
               {
                 "id": "55555555-5555-4555-8555-000000000301",
@@ -261,9 +1032,24 @@
                 "sort_order": 3
               }
             ],
+            "cards": [
+              {
+                "id": "0b12f279-b7af-287c-296f-4e2a249ae48e",
+                "lesson_id": "44444444-4444-4444-8444-000000000003",
+                "term": "Belajar",
+                "meaning": "Kegiatan mempelajari sesuatu",
+                "note": "",
+                "pose_id": "belajar",
+                "video_url": null,
+                "sort_order": 1
+              }
+            ],
             "quiz_questions": [
               {
                 "id": "66666666-6666-4666-8666-000000000006"
+              },
+              {
+                "id": "2abb59fe-b144-8b06-6383-cb534b02b4f8"
               }
             ]
           },
@@ -274,7 +1060,7 @@
             "title": "Baik",
             "subtitle": "Merespons percakapan secara aktif agar interaksi terasa hidup.",
             "duration_minutes": 4,
-            "xp_reward": 45,
+            "xp_reward": 20,
             "difficulty": "Pemula",
             "pose_id": "baik",
             "summary": "Dalam percakapan visual, umpan balik singkat sangat penting agar pembicara tahu bahwa pesannya tersampaikan dengan jelas.",
@@ -283,6 +1069,7 @@
             "sort_order": 2,
             "is_published": true,
             "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
             "contents": [
               {
                 "id": "55555555-5555-4555-8555-000000000401",
@@ -318,11 +1105,89 @@
                 "sort_order": 3
               }
             ],
+            "cards": [
+              {
+                "id": "675e42f4-a711-bd9f-401d-8a7ec108c0ae",
+                "lesson_id": "44444444-4444-4444-8444-000000000004",
+                "term": "Baik",
+                "meaning": "Tanda setuju atau kabar baik",
+                "note": "",
+                "pose_id": "baik",
+                "video_url": null,
+                "sort_order": 1
+              }
+            ],
             "quiz_questions": [
               {
                 "id": "66666666-6666-4666-8666-000000000003"
+              },
+              {
+                "id": "b2db942d-8cad-765a-84fe-ce8985467a63"
               }
             ]
+          },
+          {
+            "id": "9d65bc56-4a24-2b88-249e-e285fa07a736",
+            "module_id": "33333333-3333-4333-8333-000000000002",
+            "slug": "kata-ganti-orang",
+            "title": "Kata ganti orang",
+            "subtitle": "Aku, kamu, dia.",
+            "duration_minutes": 5,
+            "xp_reward": 20,
+            "difficulty": "Pemula",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 3,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": true,
+            "contents": [],
+            "cards": [],
+            "quiz_questions": []
+          },
+          {
+            "id": "f63fad0e-e862-6a13-c6b8-9ec9bf18ee01",
+            "module_id": "33333333-3333-4333-8333-000000000002",
+            "slug": "keluarga-dan-teman",
+            "title": "Keluarga dan teman",
+            "subtitle": "Orang-orang di sekitarmu.",
+            "duration_minutes": 5,
+            "xp_reward": 20,
+            "difficulty": "Pemula",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 4,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": true,
+            "contents": [],
+            "cards": [],
+            "quiz_questions": []
+          },
+          {
+            "id": "82247a3c-79e2-88b5-8db6-8bdff50997b4",
+            "module_id": "33333333-3333-4333-8333-000000000002",
+            "slug": "aktivitas-sehari-hari",
+            "title": "Aktivitas sehari-hari",
+            "subtitle": "Kegiatan dari pagi sampai malam.",
+            "duration_minutes": 5,
+            "xp_reward": 20,
+            "difficulty": "Pemula",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 5,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": true,
+            "contents": [],
+            "cards": [],
+            "quiz_questions": []
           }
         ]
       }
@@ -345,6 +1210,40 @@
     "sort_order": 1,
     "is_published": true,
     "is_illustrative_placeholder": true,
+    "category": "Alfabet dan Angka",
+    "assessment": {
+      "course_id": "22222222-2222-4222-8222-000000000002",
+      "title": "Ujian praktik: Angka 1 sampai 5",
+      "instructions": [
+        "Duduk di tempat terang dengan latar polos.",
+        "Pastikan wajah dan kedua tangan terlihat.",
+        "Peragakan setiap isyarat yang diminta, satu per satu."
+      ],
+      "tasks": [
+        {
+          "label": "ANGKA_1",
+          "title": "Angka 1"
+        },
+        {
+          "label": "ANGKA_2",
+          "title": "Angka 2"
+        },
+        {
+          "label": "ANGKA_3",
+          "title": "Angka 3"
+        },
+        {
+          "label": "ANGKA_4",
+          "title": "Angka 4"
+        },
+        {
+          "label": "ANGKA_5",
+          "title": "Angka 5"
+        }
+      ],
+      "pass_score": 80,
+      "integration_status": "pending"
+    },
     "modules": [
       {
         "id": "33333333-3333-4333-8333-000000000003",
@@ -362,7 +1261,7 @@
             "title": "Angka 1 sampai 5",
             "subtitle": "Membedakan konfigurasi jari yang jelas dan mudah dibaca.",
             "duration_minutes": 6,
-            "xp_reward": 60,
+            "xp_reward": 20,
             "difficulty": "Pemula",
             "pose_id": "angka_tiga",
             "summary": "Angka dasar melatih kelenturan jari secara individual. Fokus pada pemisahan jari yang aktif dan jari yang menutup ke telapak.",
@@ -371,6 +1270,7 @@
             "sort_order": 1,
             "is_published": true,
             "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
             "contents": [
               {
                 "id": "55555555-5555-4555-8555-000000000501",
@@ -428,6 +1328,58 @@
                 "sort_order": 5
               }
             ],
+            "cards": [
+              {
+                "id": "464b6741-0f2d-348c-2cc1-513a86d4c31d",
+                "lesson_id": "44444444-4444-4444-8444-000000000005",
+                "term": "Angka 1",
+                "meaning": "Telunjuk tegak, jari lainnya menutup.",
+                "note": "",
+                "pose_id": "angka_satu",
+                "video_url": null,
+                "sort_order": 1
+              },
+              {
+                "id": "ba8f9164-b34b-247c-f95c-5b6161a4be75",
+                "lesson_id": "44444444-4444-4444-8444-000000000005",
+                "term": "Angka 2",
+                "meaning": "Telunjuk dan jari tengah tegak, jari lainnya menutup.",
+                "note": "",
+                "pose_id": "angka_dua",
+                "video_url": null,
+                "sort_order": 2
+              },
+              {
+                "id": "996bc473-13e6-5680-3ae0-5cc7a47f7af0",
+                "lesson_id": "44444444-4444-4444-8444-000000000005",
+                "term": "Angka 3",
+                "meaning": "Ibu jari, telunjuk, dan jari tengah terbuka.",
+                "note": "",
+                "pose_id": "angka_tiga",
+                "video_url": null,
+                "sort_order": 3
+              },
+              {
+                "id": "428fcb31-8d57-2af5-da9b-db5fcc431748",
+                "lesson_id": "44444444-4444-4444-8444-000000000005",
+                "term": "Angka 4",
+                "meaning": "Empat jari tegak, ibu jari melipat.",
+                "note": "",
+                "pose_id": "angka_empat",
+                "video_url": null,
+                "sort_order": 4
+              },
+              {
+                "id": "8f09a6e1-9720-4b51-35ce-91aa942cae1f",
+                "lesson_id": "44444444-4444-4444-8444-000000000005",
+                "term": "Angka 5",
+                "meaning": "Kelima jari terbuka dan renggang.",
+                "note": "",
+                "pose_id": "angka_lima",
+                "video_url": null,
+                "sort_order": 5
+              }
+            ],
             "quiz_questions": [
               {
                 "id": "66666666-6666-4666-8666-000000000002"
@@ -443,6 +1395,15 @@
               },
               {
                 "id": "66666666-6666-4666-8666-000000000010"
+              },
+              {
+                "id": "1fabac81-ef3d-622b-1246-8c8594154807"
+              },
+              {
+                "id": "0f6a2341-c9cb-746e-a235-89df907a1a14"
+              },
+              {
+                "id": "0f5b548a-a288-d37b-c190-42318bb15974"
               }
             ]
           }
@@ -467,6 +1428,8 @@
     "sort_order": 1,
     "is_published": true,
     "is_illustrative_placeholder": true,
+    "category": "Kosakata Sehari-hari",
+    "assessment": null,
     "modules": [
       {
         "id": "33333333-3333-4333-8333-000000000004",
@@ -497,6 +1460,8 @@
     "sort_order": 1,
     "is_published": true,
     "is_illustrative_placeholder": true,
+    "category": "Ekspresi dan Percakapan",
+    "assessment": null,
     "modules": [
       {
         "id": "33333333-3333-4333-8333-000000000005",

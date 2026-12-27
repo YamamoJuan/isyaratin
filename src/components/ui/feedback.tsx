@@ -9,9 +9,9 @@ export function ProgressBar({ value, label, className }: { value: number; label:
       aria-valuenow={value}
       aria-valuemin={0}
       aria-valuemax={100}
-      className={cn("h-2 overflow-hidden rounded-full bg-mist", className)}
+      className={cn("h-3 overflow-hidden rounded-full bg-mist", className)}
     >
-      <div className="h-full rounded-full bg-primary transition-[width] duration-200" style={{ width: `${value}%` }} />
+      <div className="h-full rounded-full bg-primary transition-[width] duration-500" style={{ width: `${value}%` }} />
     </div>
   );
 }
@@ -33,6 +33,28 @@ export function Notice({
     <div className={cn("flex gap-3 rounded-xl px-4 py-3 text-sm", look, className)} {...props}>
       <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
       <div>{children}</div>
+    </div>
+  );
+}
+
+/** A white card on the warm page. */
+export function Card({ className, ...props }: React.ComponentProps<"section">) {
+  return <section className={cn("rounded-3xl border border-line/60 bg-card p-5 shadow-card sm:p-6", className)} {...props} />;
+}
+
+/** The shape of a page while its data loads. */
+export function Skeleton() {
+  return (
+    <div role="status" className="mx-auto max-w-5xl px-5 py-8 sm:py-12">
+      <span className="sr-only">Memuat…</span>
+      <div aria-hidden="true" className="animate-pulse space-y-6">
+        <div className="h-9 w-56 rounded-xl bg-mist" />
+        <div className="grid gap-6 md:grid-cols-[2fr_1fr]">
+          <div className="h-64 rounded-3xl bg-mist" />
+          <div className="h-64 rounded-3xl bg-mist" />
+        </div>
+        <div className="h-40 rounded-3xl bg-mist" />
+      </div>
     </div>
   );
 }

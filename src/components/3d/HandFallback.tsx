@@ -8,7 +8,7 @@ export function HandFallback({ pose, reason = "loading" }: { pose: HandPose; rea
       <p role="status" className="px-4 text-center text-sm">
         {reason === "loading" ? "Memuat model 3D…" : "Model 3D tidak bisa dibuka di perangkat ini."}
       </p>
-      <HandImage poseId={pose.id} className="min-h-0 flex-1 scale-100" />
+      <HandImage poseId={pose.id} priority className="min-h-0 flex-1 scale-100" />
     </div>
   );
 }

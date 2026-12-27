@@ -64,7 +64,8 @@ export const profileUpdateSchema = z.object({
     .trim()
     .min(2, "Nama minimal 2 karakter.")
     .max(80, "Nama maksimal 80 karakter."),
-  timezone: z.string().min(3, "Zona waktu tidak valid."),
+  daily_goal_kind: z.enum(["xp", "lessons", "questions"]),
+  daily_goal_target: z.coerce.number().int().min(1, "Target minimal 1.").max(500, "Target maksimal 500."),
   avatar_seed: z.enum(["cobalt", "tangerine", "lime", "lavender", "ink"]),
   show_on_leaderboard: z.boolean(),
 });

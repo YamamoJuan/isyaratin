@@ -2,11 +2,13 @@ import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseEnv, isSupabaseConfigured } from "./config";
 
+/** /kursus is public, so visitors can look around before they sign up. */
 const PROTECTED_PREFIXES = [
   "/dashboard",
   "/belajar",
   "/kuis",
-  "/kursus",
+  "/kartu",
+  "/ujian",
   "/praktik",
   "/profil",
   "/leaderboard",
@@ -62,19 +64,25 @@ export async function updateSession(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const pathname = request.nextUrl.pathname;
+  // A session refreshed just now has new cookies; without them the browser keeps a used refresh token.
+  const redirect = (url: URL) => {
+    const answer = NextResponse.redirect(url);
+    response.cookies.getAll().forEach((cookie) => answer.cookies.set(cookie));
+    return answer;
+  };
 
   if (!user && isProtectedRoute(pathname)) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/masuk";
     loginUrl.searchParams.set("redirect", pathname);
-    return NextResponse.redirect(loginUrl);
+    return redirect(loginUrl);
   }
 
   if (user && isAuthRoute(pathname)) {
     const dashboardUrl = request.nextUrl.clone();
     dashboardUrl.pathname = "/dashboard";
     dashboardUrl.search = "";
-    return NextResponse.redirect(dashboardUrl);
+    return redirect(dashboardUrl);
   }
 
   return response;

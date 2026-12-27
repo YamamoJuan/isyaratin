@@ -11,8 +11,19 @@ import {
   registerSchema,
   translateSupabaseAuthError,
 } from "@/lib/validation/auth";
-import { isAuthRoute, isProtectedRoute } from "@/lib/supabase/middleware";
+import { isAuthRoute, isProtectedRoute, updateSession } from "@/lib/supabase/middleware";
 
+vi.mock("@supabase/ssr", () => ({
+  // A session that is refreshed on this very request.
+  createServerClient: (_url: string, _key: string, { cookies }: { cookies: { setAll: (c: object[]) => void } }) => ({
+    auth: {
+      getUser: async () => {
+        cookies.setAll([{ name: "sb-token", value: "new", options: { path: "/" } }]);
+        return { data: { user: { id: "x" } } };
+      },
+    },
+  }),
+}));
 vi.mock("@/lib/supabase/server", () => ({ createServerSupabaseClient: vi.fn() }));
 
 describe("Authentication Validation & Route Protection", () => {
@@ -89,6 +100,15 @@ describe("Authentication Validation & Route Protection", () => {
     expect(await location("/\\evil.example")).toBe("https://isyaratin.example/dashboard");
   });
 
+  it("keeps a session that was refreshed during a redirect", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://test.supabase.co");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "test");
+    const answer = await updateSession(new NextRequest("https://isyaratin.example/masuk"));
+    vi.unstubAllEnvs();
+    expect(answer.headers.get("location")).toBe("https://isyaratin.example/dashboard");
+    expect(answer.cookies.get("sb-token")?.value).toBe("new");
+  });
+
   it("shows no raw English error to the learner", () => {
     expect(translateSupabaseAuthError("Failed to fetch")).toContain("internet");
     expect(translateSupabaseAuthError("Database error saving new user")).toContain("Terjadi kendala");
@@ -99,6 +119,9 @@ describe("Authentication Validation & Route Protection", () => {
     expect(isProtectedRoute("/belajar/sapaan-halo")).toBe(true);
     expect(isProtectedRoute("/admin")).toBe(true);
     expect(isProtectedRoute("/praktik")).toBe(true);
+    expect(isProtectedRoute("/kartu")).toBe(true);
+    expect(isProtectedRoute("/ujian/dasar-dasar-bisindo")).toBe(true);
+    expect(isProtectedRoute("/kursus")).toBe(false);
     expect(isProtectedRoute("/")).toBe(false);
     expect(isProtectedRoute("/alfabet")).toBe(false);
 

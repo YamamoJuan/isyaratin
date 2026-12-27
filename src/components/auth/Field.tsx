@@ -31,7 +31,7 @@ export function Field({ label, hint, error, type = "text", ...props }: FieldProp
           aria-invalid={error ? true : undefined}
           aria-describedby={note ? `${id}-note` : undefined}
           className={cn(
-            "h-12 w-full rounded-xl border bg-paper px-4",
+            "h-12 w-full rounded-xl border bg-card px-4",
             error ? "border-bad" : "border-line",
             isPassword && "pr-12"
           )}

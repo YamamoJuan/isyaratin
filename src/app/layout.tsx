@@ -12,10 +12,10 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: { default: "IsyaratIN", template: "%s | IsyaratIN" },
-  description: "Belajar bahasa isyarat lewat bentuk tangan yang bisa kamu putar, latihan singkat, dan kuis.",
+  description: "Belajar BISINDO selangkah demi selangkah: pelajaran singkat, kartu, kuis, dan progres yang terlihat.",
 };
 
-export const viewport: Viewport = { themeColor: "#FFFFFF" };
+export const viewport: Viewport = { themeColor: "#FBF8F2" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

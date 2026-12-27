@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Camera, CircleStop, Loader2, Play, RotateCcw, VideoOff, X } from "lucide-react";
+import { Camera, CircleStop, CloudOff, Loader2, Play, RotateCcw, VideoOff, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Notice } from "@/components/ui/feedback";
 import { HandImage, Stage } from "@/components/ui/Stage";
 import { MAX_FRAMES, MAX_GESTURE_MS, type GestureFrame, type Recognition } from "@/lib/gesture/contract";
 import { CameraError, openHandCamera, type CameraProblem } from "@/lib/gesture/handCamera";
-import { sendGesture, toFrame, trimEmptyEnds, type SendProblem } from "@/lib/gesture/recording";
+import { framing, sendGesture, toFrame, trimEmptyEnds, type Framing, type SendProblem } from "@/lib/gesture/recording";
 import { cn } from "@/lib/utils";
 
 /** Shapes seen in the experimental recordings. Not verified as BISINDO. */
@@ -19,11 +19,14 @@ const TARGETS = [
 
 const COUNTDOWN_S = 3;
 
-type Phase = "off" | "opening" | "ready" | "countdown" | "recording" | "sending" | "done";
+/** Shorter than this and the service answers too_short. */
+const ENOUGH_MS = 1200;
+
+type Phase = "off" | "asking" | "opening" | "ready" | "countdown" | "recording" | "sending" | "done";
 
 const PROBLEMS: Record<CameraProblem | SendProblem, string> = {
   camera_unsupported: "Browser ini tidak bisa membuka kamera. Buka halaman lewat http://localhost atau HTTPS di browser terbaru.",
-  camera_denied: "Izin kamera ditolak. Izinkan kamera untuk situs ini di pengaturan browser, lalu coba lagi.",
+  camera_denied: "Izin kamera ditolak. Klik ikon di samping alamat situs, ubah Kamera menjadi Izinkan, lalu coba lagi.",
   camera_missing: "Kamera tidak ditemukan. Sambungkan kamera, lalu coba lagi.",
   camera_busy: "Kamera tidak bisa dibuka. Tutup aplikasi lain yang memakainya, lalu coba lagi.",
   camera_lost: "Kamera terputus. Periksa sambungannya, lalu nyalakan lagi.",
@@ -31,7 +34,8 @@ const PROBLEMS: Record<CameraProblem | SendProblem, string> = {
   unauthorized: "Sesi masukmu sudah berakhir. Masuk lagi untuk mengirim rekaman.",
   too_large: "Rekaman terlalu besar. Rekam gerakan yang lebih singkat.",
   invalid_request: "Rekaman tidak bisa dibaca. Coba rekam ulang.",
-  ml_unavailable: "Layanan pengenalan gerakan sedang tidak berjalan. Coba lagi nanti.",
+  ml_unavailable:
+    "Pengenalan gerakan sedang offline, jadi gerakanmu tidak diperiksa. Kamera dan deteksi tangan tetap bisa kamu pakai untuk berlatih.",
   ml_timeout: "Layanan pengenalan gerakan terlalu lama menjawab. Coba lagi.",
   ml_error: "Layanan pengenalan gerakan mengalami masalah. Coba lagi nanti.",
   backend_unavailable: "Server aplikasi tidak bisa dihubungi. Periksa koneksi, lalu coba lagi.",
@@ -42,6 +46,20 @@ const REASONS = {
   too_few_frames: "Kamera terlalu lambat untuk dibaca. Tutup aplikasi lain, lalu coba lagi.",
   hand_not_visible: "Tangan tidak cukup terlihat. Pastikan seluruh tangan ada di dalam gambar selama merekam.",
 };
+
+const FRAMING: Record<Framing, string> = {
+  none: "Angkat tanganmu",
+  cut: "Geser ke tengah",
+  far: "Dekatkan tangan",
+  good: "Posisi pas",
+};
+
+const STEPS = [
+  "Duduk menghadap cahaya, dengan latar yang polos.",
+  "Nyalakan kamera dan izinkan aksesnya.",
+  "Tirukan bentuk target dengan satu tangan, di dalam bingkai.",
+  "Tekan Mulai, tahan 1 sampai 2 detik, lalu tekan Berhenti.",
+];
 
 const readable = (label: string) => TARGETS.find((t) => t.label === label)?.name ?? label.replaceAll("_", " ").toLowerCase();
 
@@ -60,6 +78,11 @@ export function PracticeClient() {
   const [phase, setPhase] = useState<Phase>("off");
   const [countdown, setCountdown] = useState(COUNTDOWN_S);
   const [handCount, setHandCount] = useState(0);
+  const [position, setPosition] = useState<Framing>("none");
+  /** Whether the recording is long enough to be judged. */
+  const [enough, setEnough] = useState(false);
+  /** The service that judges recordings does not run, as far as known. */
+  const [offline, setOffline] = useState(false);
   const [problem, setProblem] = useState<CameraProblem | SendProblem | null>(null);
   const [result, setResult] = useState<Recognition | null>(null);
 
@@ -80,6 +103,13 @@ export function PracticeClient() {
   };
 
   useEffect(() => () => cameraRef.current?.abort(), []);
+
+  useEffect(() => {
+    fetch("/api/gesture/recognize")
+      .then((response) => response.json())
+      .then(({ online }) => setOffline(online === false))
+      .catch((error) => console.error("Recognition status unknown:", error));
+  }, []);
 
   // On a phone the answer appears below the picture, out of view.
   useEffect(() => {
@@ -102,21 +132,25 @@ export function PracticeClient() {
     cameraRef.current = controller;
     setProblem(null);
     setResult(null);
-    setPhase("opening");
+    setPhase("asking");
     try {
       await openHandCamera({
         video: videoRef.current!,
         canvas: canvasRef.current!,
         signal: controller.signal,
+        onStream: () => setPhase("opening"),
         onLost: closeCamera,
         onHands: (hands, timestamp) => {
           setHandCount(hands.landmarks.length);
+          setPosition(framing(hands.landmarks));
           const frames = framesRef.current;
           if (!frames) return;
           if (frames.length === MAX_FRAMES || (frames.length > 0 && timestamp - frames[0].timestamp > MAX_GESTURE_MS)) {
             void finishRecording();
           } else {
             frames.push(toFrame(hands, timestamp));
+            const seen = trimEmptyEnds(frames);
+            setEnough(seen[0].hands.length > 0 && seen[seen.length - 1].timestamp - seen[0].timestamp >= ENOUGH_MS);
           }
         },
       });
@@ -132,6 +166,7 @@ export function PracticeClient() {
     setProblem(null);
     setResult(null);
     setCountdown(COUNTDOWN_S);
+    setEnough(false);
     setPhase("countdown");
   };
 
@@ -144,6 +179,7 @@ export function PracticeClient() {
     const { videoWidth, videoHeight } = videoRef.current!;
     const answer = await sendGesture({ image_width: videoWidth, image_height: videoHeight, frames: trimEmptyEnds(frames) });
     if (camera.signal.aborted) return;
+    setOffline("problem" in answer && answer.problem === "ml_unavailable");
     if ("recognition" in answer) {
       setResult(answer.recognition);
       setPhase("done");
@@ -153,12 +189,14 @@ export function PracticeClient() {
     }
   };
 
-  const cameraOn = phase !== "off" && phase !== "opening";
+  const cameraOn = phase !== "off" && phase !== "asking" && phase !== "opening";
+  const starting = phase === "asking" || phase === "opening";
   const busy = phase === "countdown" || phase === "recording" || phase === "sending";
   const answer = result && describe(result, target);
 
   const main = {
     off: { text: "Nyalakan kamera", icon: Camera, action: openCamera },
+    asking: { text: "Menunggu izin…", icon: Loader2, action: undefined },
     opening: { text: "Menyiapkan kamera…", icon: Loader2, action: undefined },
     ready: { text: "Mulai", icon: Play, action: startCountdown },
     countdown: { text: "Batal", icon: X, action: () => setPhase("ready") },
@@ -169,10 +207,11 @@ export function PracticeClient() {
 
   const hint = {
     off: "",
+    asking: "",
     opening: "",
     ready: "Tekan Mulai, lalu angkat satu tangan.",
     countdown: "Angkat satu tangan dan bentuk targetnya.",
-    recording: "Tahan 1 sampai 2 detik. Tekan Berhenti dengan tangan lain.",
+    recording: enough ? "Sudah cukup. Tekan Berhenti dengan tangan lain." : "Tahan bentuknya…",
     sending: "",
     done: "",
   }[phase];
@@ -218,7 +257,13 @@ export function PracticeClient() {
         </fieldset>
 
         <div className="flex min-w-0 flex-col gap-4">
-          <div className="relative aspect-video overflow-hidden rounded-3xl bg-ink text-sm text-white">
+          <div
+            className={cn(
+              "relative aspect-video overflow-hidden rounded-3xl bg-ink text-sm text-white ring-4 ring-transparent transition-shadow duration-300",
+              cameraOn && position === "good" && "ring-lime",
+              cameraOn && (position === "cut" || position === "far") && "ring-tangerine"
+            )}
+          >
             {/* Mirrored for the viewer only. MediaPipe reads the unmirrored picture. */}
             <div className={cn("absolute inset-0 -scale-x-100", !cameraOn && "invisible")}>
               <video ref={videoRef} muted playsInline className="h-full w-full object-contain" aria-label="Gambar kameramu" />
@@ -226,18 +271,22 @@ export function PracticeClient() {
             </div>
             {!cameraOn && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center">
-                {phase === "opening" ? (
+                {starting ? (
                   <Loader2 className="h-8 w-8 animate-spin" aria-hidden="true" />
                 ) : (
                   <VideoOff className="h-8 w-8" aria-hidden="true" />
                 )}
-                <p className="font-semibold">{phase === "opening" ? "Menyiapkan pendeteksi tangan" : "Kamera mati"}</p>
+                <p className="font-semibold">
+                  {phase === "asking" ? "Pilih Izinkan di browser" : phase === "opening" ? "Menyiapkan pendeteksi tangan" : "Kamera mati"}
+                </p>
                 <p>Video tetap di perangkatmu. Hanya titik koordinat tangan yang dikirim.</p>
               </div>
             )}
             {phase === "countdown" && (
               <p className="absolute inset-0 flex items-center justify-center bg-ink/50 text-[6rem] font-extrabold">
-                {countdown}
+                <span key={countdown} className="animate-pop">
+                  {countdown}
+                </span>
               </p>
             )}
             {cameraOn && (
@@ -245,9 +294,19 @@ export function PracticeClient() {
                 {handCount === 0 ? "Tangan belum terlihat" : `${handCount} tangan terlihat`}
               </p>
             )}
+            {cameraOn && phase !== "countdown" && (
+              <p
+                className={cn(
+                  "absolute bottom-3 right-3 rounded-lg px-3 py-1.5 font-semibold text-ink",
+                  position === "good" ? "bg-lime" : "bg-tangerine"
+                )}
+              >
+                {FRAMING[position]}
+              </p>
+            )}
             {phase === "recording" && (
               <p className="absolute bottom-3 left-3 flex items-center gap-2 rounded-lg bg-paper px-3 py-1.5 font-semibold text-ink">
-                <span className="h-2.5 w-2.5 rounded-full bg-bad" aria-hidden="true" />
+                <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-bad" aria-hidden="true" />
                 Merekam
               </p>
             )}
@@ -258,12 +317,33 @@ export function PracticeClient() {
               <main.icon className={cn("h-5 w-5", !main.action && "animate-spin")} aria-hidden="true" />
               {main.text}
             </Button>
-            {cameraOn && (
+            {phase !== "off" && (
               <Button variant="secondary" onClick={() => closeCamera(null)} className="grow sm:grow-0">
-                Matikan kamera
+                {starting ? "Batalkan" : "Matikan kamera"}
               </Button>
             )}
           </div>
+          {offline && phase !== "sending" && problem !== "ml_unavailable" && (
+            <p className="flex items-center gap-2 text-sm text-ink-soft">
+              <CloudOff className="h-5 w-5 shrink-0" aria-hidden="true" />
+              Pengenalan gerakan sedang offline. Kamu tetap bisa berlatih dengan kamera, tanpa hasil pemeriksaan.
+            </p>
+          )}
+          {phase === "off" && !problem && (
+            <ol className="grid gap-3 sm:grid-cols-2">
+              {STEPS.map((text, i) => (
+                <li key={text} className="flex gap-3 rounded-2xl bg-card p-4 shadow-card">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-lavender text-sm font-bold"
+                  >
+                    {i + 1}
+                  </span>
+                  {text}
+                </li>
+              ))}
+            </ol>
+          )}
           {hint && (
             <p aria-live="polite" className="text-ink-soft">
               {hint}
@@ -272,9 +352,18 @@ export function PracticeClient() {
           <div ref={feedbackRef} className="scroll-mb-24">
             <div role="status">
               {answer && result && (
-                <div data-status={result.status} className="rounded-xl bg-mist p-5">
+                <div data-status={result.status} className="animate-rise rounded-3xl bg-mist p-5">
                   <h2 className="text-heading">{answer.title}</h2>
                   <p className="mt-1">{answer.text}</p>
+                  {result.status !== "insufficient_data" && (
+                    <div aria-hidden="true" className="relative mt-4 h-3 rounded-full bg-card">
+                      <div
+                        className="h-full rounded-full bg-accent"
+                        style={{ width: `${Math.min(1, Math.max(0, result.similarity)) * 100}%` }}
+                      />
+                      <span className="absolute -inset-y-1 left-1/2 w-0.5 bg-ink" />
+                    </div>
+                  )}
                   {result.status !== "insufficient_data" && (
                     <p className="mt-3 text-sm text-ink-soft">
                       Skor kemiripan{" "}
@@ -287,7 +376,7 @@ export function PracticeClient() {
             </div>
             <div role="alert">
               {problem && (
-                <Notice tone="bad" data-problem={problem}>
+                <Notice tone={problem === "ml_unavailable" ? "info" : "bad"} className="text-base" data-problem={problem}>
                   {PROBLEMS[problem]}{" "}
                   {problem === "unauthorized" && (
                     <Link href="/masuk?redirect=/praktik" className="font-semibold underline">

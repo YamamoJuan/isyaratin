@@ -32,7 +32,7 @@ Buka <http://localhost:3000/praktik>. Pakai `localhost`, bukan alamat IP: browse
 Jika Supabase diatur di `.env.local`, halaman ini meminta login. Untuk mencoba tanpa akun, jalankan mode demo:
 
 ```bash
-NEXT_PUBLIC_SUPABASE_URL= NEXT_PUBLIC_SUPABASE_ANON_KEY= npm run dev
+npm run demo
 ```
 
 ## Mencoba
@@ -71,6 +71,8 @@ Format input ada di `src/lib/gesture/contract.ts`, sama dengan kontrak `isyarati
 | 503 | `ml_unavailable` | Layanan ML tidak berjalan |
 | 504 | `ml_timeout` | Tidak ada jawaban dalam 5 detik |
 
+`GET` di alamat yang sama menjawab `{ "online": true }` jika layanan ML berjalan.
+
 Route ini tidak menulis XP, progres, atau nilai kuis.
 
 ## Pengujian
@@ -95,7 +97,7 @@ masuk Git. Build tes ada di `.next-e2e/`, terpisah dari `npm run dev`. Tes denga
 
 ## Migration celah XP
 
-`supabase/migrations/005_close_xp_loopholes.sql` belum diterapkan ke database mana pun. Isinya:
+`supabase/migrations/005_close_xp_loopholes.sql` harus diterapkan sebelum aplikasi dipakai umum. Isinya:
 
 1. Pengguna tidak bisa lagi memanggil fungsi pemberi XP secara langsung.
 2. Satu soal kuis memberi XP sekali per hari. Migration 006 mengubahnya menjadi sekali selamanya.

@@ -29,10 +29,38 @@ Buka **Supabase Dashboard → SQL Editor** dan jalankan semua file berikut secar
 5. `supabase/migrations/005_close_xp_loopholes.sql` — Menutup celah XP dan eskalasi peran. Cara menguji: [docs/praktik-kamera.md](docs/praktik-kamera.md#migration-celah-xp).
 6. `supabase/migrations/006_learning_integrity.sql` — Progres hanya ditulis fungsi database, kunci jawaban tidak bisa dibaca sebelum menjawab, kuis dinilai per jawaban, dan modul terkunci ditolak di server.
 7. `supabase/migrations/007_lesson_steps.sql` — Langkah gerakan, judul yang lebih pendek, dan soal untuk setiap pelajaran.
+8. `supabase/migrations/008_learning_platform.sql` — Kartu belajar, enam jenis soal, tantangan dan target harian, statistik, XP yang bisa diatur, serta ujian praktik sebagai satu-satunya cara menyelesaikan kursus. Kalau 005 atau 006 dijalankan ulang, jalankan 008 lagi sesudahnya.
+9. `supabase/migrations/009_learning_content.sql` — Materi teori bersumber, kartu, dan soal baru. Isinya hanya diterapkan sekali.
 
-> **Database yang sudah dipakai:** cadangkan dulu, coba di proyek percobaan, lalu terapkan 006 dan 007 **bersamaan** dengan versi aplikasi ini. Versi lama tidak bisa menyimpan progres atau kuis setelah 006, dan versi ini tidak bisa menilai kuis sebelum 006. Progres yang sudah ada tidak diubah.
+## 3. Memperbarui Database yang Sudah Dipakai
 
-## 3. Pengaturan Autentikasi di Supabase
+Gejalanya: aplikasi menampilkan **"Database belum diperbarui"**, dan konsol browser menyebut `practical_assessments`.
+
+Langkah ini untuk database yang berhenti di 004. Menjalankan 005 lagi aman.
+
+1. **Cadangkan** database: Dashboard → Database → Backups, atau `supabase db dump` untuk skema dan `supabase db dump --data-only` untuk isinya.
+2. Gabungkan migration 005 sampai 009, berurutan:
+
+   ```bash
+   { echo 'begin;'; cat supabase/migrations/00[5-9]_*.sql; echo 'commit;'; } > ../isyaratin-005-009.sql
+   ```
+
+3. Tempel seluruh isi file itu ke **SQL Editor** sebagai satu query, lalu jalankan. Coba dulu di proyek percobaan kalau ada. Kalau ada satu bagian yang gagal, tidak ada yang tersimpan.
+4. Periksa hasilnya. Ketiganya harus menjawab `true`:
+
+   ```sql
+   select to_regclass('public.practical_assessments') is not null as migration_008,
+          exists (select 1 from public.lessons where slug = 'apa-itu-bisindo') as migration_009,
+          not has_function_privilege('authenticated', 'public.award_xp_internal(uuid, text, text, integer, text)', 'execute') as migration_005;
+   ```
+
+5. Muat ulang aplikasi. Kalau pesannya masih muncul, jalankan `notify pgrst, 'reload schema';` di SQL Editor.
+
+Terapkan **bersamaan** dengan versi aplikasi ini: versi lama tidak bisa menyimpan progres atau kuis setelah 006, dan versi ini tidak bisa memuat pelajaran sebelum 008. Progres, XP, runtun, kuis, dan status kursus yang sudah ada tidak berubah; ini diuji di `src/lib/__tests__/database-upgrade.test.ts`.
+
+Migration 005 dan 006 juga menutup celah keamanan, jadi jangan ditunda. Setelahnya, jalankan query pemeriksaan di [docs/praktik-kamera.md](docs/praktik-kamera.md#migration-celah-xp).
+
+## 4. Pengaturan Autentikasi di Supabase
 
 Di **Supabase Dashboard → Authentication → URL Configuration**:
 
@@ -44,7 +72,7 @@ Di **Supabase Dashboard → Authentication → URL Configuration**:
 Di **Authentication → Providers → Email**:
 - Pastikan **Email** aktif (mendukung **Email + Kata Sandi**, **Konfirmasi Email**, dan **Magic Link**).
 
-## 4. Mempromosikan Akun Admin CMS (Aman)
+## 5. Mempromosikan Akun Admin CMS (Aman)
 
 Pengguna tidak dapat mengubah peran (`role`) miliknya dari aplikasi karena dilindungi trigger `prevent_role_self_escalation`. Untuk memberikan akses `/admin` ke akun tertentu, jalankan di **Supabase SQL Editor**:
 
@@ -56,17 +84,23 @@ where id = (
 );
 ```
 
-## 5. Aturan XP & Gamifikasi Terpusat
+## 6. Aturan XP & Gamifikasi Terpusat
 
 | Aktivitas | Reward XP | Aturan Anti-Duplikasi |
 | --- | --- | --- |
-| Menyelesaikan Pelajaran | Sesuai `lessons.xp_reward` (default 40–60 XP) | 1x per pelajaran (`lesson:<user>:<lesson>`) |
+| Menyelesaikan Pelajaran | Sesuai `lessons.xp_reward` (20 XP pada materi bawaan) | 1x per pelajaran (`lesson:<user>:<lesson>`) |
 | Menyelesaikan Modul Penuh | +50 XP bonus | 1x per modul (`module:<user>:<module>`) |
-| Kuis Visual | +25 XP per jawaban benar | Sekali per soal, selamanya |
+| Lulus kuis, minimal 70% | +10 XP | 1x per kuis |
+| Kuis tanpa salah | +10 XP | 1x per kuis |
+| Lulus tantangan harian | +30 XP | 1x per hari (WIB) |
+| Lulus ujian praktik | +100 XP | 1x per kursus |
 | Pembukaan Pencapaian | +20 s.d. +100 XP | 1x per kode pencapaian |
 
 **Tingkat Level:**
-- Level 1: **Pemula** (`0–149 XP`)
-- Level 2: **Penjelajah** (`150–399 XP`)
-- Level 3: **Komunikator** (`400–799 XP`)
-- Level 4: **Mahir** (`800+ XP`)
+- Level 1: **Pemula** (`0–99 XP`)
+- Level 2: **Penjelajah** (`100–299 XP`)
+- Level 3: **Pembelajar** (`300–599 XP`)
+- Level 4: **Mahir** (`600–999 XP`)
+- Level 5: **Penguasa Isyarat** (`1000+ XP`)
+
+Nilai XP diatur di tabel `xp_rules` dan kolom `lessons.xp_reward`, bukan di kode.

@@ -1,6 +1,7 @@
+import fs from "fs";
 import path from "path";
 import { chromium, expect, test, type Browser, type Page } from "@playwright/test";
-import { APP, APP_WITHOUT_ML } from "../playwright.config";
+import { APP, APP_WITHOUT_ML, HAS_ML, ML_REPO } from "../playwright.config";
 import { FIXTURES } from "./fixtures";
 
 let browser: Browser | undefined;
@@ -9,6 +10,8 @@ test.afterEach(async () => browser?.close());
 /** Opens the page with a recording as the webcam, a denied permission, or no webcam at all. */
 async function openPage(camera: string | "denied" | "missing", base = APP): Promise<Page> {
   const fake = camera !== "denied" && camera !== "missing";
+  const clip = path.join(FIXTURES, `${camera}.mjpeg`);
+  test.skip(fake && !fs.existsSync(clip), `No webcam clip ${clip}, and no recordings in ${ML_REPO} to make it from`);
   browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_PATH || undefined,
     args: [
@@ -18,7 +21,7 @@ async function openPage(camera: string | "denied" | "missing", base = APP): Prom
       ...(camera === "missing" ? ["--use-fake-device-for-media-stream=device-count=0"] : []),
       ...(camera === "denied" ? ["--use-fake-device-for-media-stream"] : []),
       ...(fake
-        ? ["--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${path.join(FIXTURES, `${camera}.mjpeg`)}`]
+        ? ["--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${clip}`]
         : []),
     ],
   });
@@ -27,6 +30,9 @@ async function openPage(camera: string | "denied" | "missing", base = APP): Prom
   await page.goto(`${base}/praktik`);
   return page;
 }
+
+/** For tests of the model's own answer. */
+const needsModel = () => test.skip(!HAS_ML, `The real model is not installed: no ${ML_REPO}`);
 
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 
@@ -47,6 +53,7 @@ const problem = (page: Page) => page.locator("[data-problem]");
 
 for (const [clip, name] of [["angka1", "Angka 1"], ["angka2", "Angka 2"]]) {
   test(`recognizes ${name} through the real model, gives no XP and can be repeated`, async () => {
+    needsModel();
     const page = await openPage(clip);
     await page.waitForLoadState("networkidle");
     const storage = () => page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }]));
@@ -85,6 +92,7 @@ for (const [clip, name] of [["angka1", "Angka 1"], ["angka2", "Angka 2"]]) {
 }
 
 test("reports a different target as different, not as wrong", async () => {
+  needsModel();
   const page = await openPage("angka2");
   await turnOn(page);
   await record(page, 2000);
@@ -100,10 +108,11 @@ test("sends both hands", async () => {
   const { frames } = (await sent).postDataJSON() as { frames: { hands: { handedness: string }[] }[] };
   const both = frames.filter((f) => f.hands.length === 2);
   expect(both.length).toBeGreaterThan(frames.length / 2);
-  await expect(result(page)).toBeVisible();
+  if (HAS_ML) await expect(result(page)).toBeVisible();
 });
 
 test("no hand in view gives insufficient_data", async () => {
+  needsModel();
   const page = await openPage("noHands");
   await turnOn(page);
   await expect(page.getByText("Tangan belum terlihat")).toBeVisible();
@@ -113,6 +122,7 @@ test("no hand in view gives insufficient_data", async () => {
 });
 
 test("too short a recording gives insufficient_data", async () => {
+  needsModel();
   const page = await openPage("angka1");
   await turnOn(page);
   // Pressed from inside the page: Playwright needs most of a second for a click next to the hand detector.
@@ -129,6 +139,7 @@ test("too short a recording gives insufficient_data", async () => {
 });
 
 test("a gesture unlike every example gives unknown", async () => {
+  needsModel();
   const page = await openPage("angka1");
   // The real recording with its points folded together, judged by the real model.
   await page.route("**/api/gesture/recognize", async (route) => {
@@ -144,6 +155,7 @@ test("a gesture unlike every example gives unknown", async () => {
 });
 
 test("stops by itself at the longest allowed gesture", async () => {
+  needsModel();
   const page = await openPage("angka1");
   await turnOn(page);
   await button(page, "Mulai").click();
@@ -186,6 +198,7 @@ test("explains an unreachable app server and stays usable", async () => {
 
 test("explains a stopped ML service and stays usable", async () => {
   const page = await openPage("angka1", APP_WITHOUT_ML);
+  await expect(page.getByText(/^Pengenalan gerakan sedang offline/)).toBeVisible();
   await turnOn(page);
   await record(page, 1000);
   await expect(problem(page)).toHaveAttribute("data-problem", "ml_unavailable");
