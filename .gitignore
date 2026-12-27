@@ -31,3 +31,7 @@ supabase/.temp/
 supabase/.branches/
 npm-debug.log*
 .DS_Store
+
+# internal notes, not for the public repository
+docs/PRODUCT_DECISION_LOG.md
+docs/PROPOSAL_ALIGNMENT_AUDIT.md
