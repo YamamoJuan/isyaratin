@@ -1,32 +1,14 @@
 import { expect, test } from "@playwright/test";
 import { APP_SAVED } from "../playwright.config";
-import { button } from "./helpers";
+import { button, fakeWebcam } from "./helpers";
 import { READY_FOR_EXAM } from "./supabase";
 
 test.use({ baseURL: APP_SAVED, viewport: { width: 360, height: 740 } });
 
 test("the numbers exam runs by itself, is judged on the server and completes the course", async ({ page }) => {
   test.setTimeout(120_000);
-  // A webcam that shows a still from the team's video of whichever number the test asks for.
-  await page.addInitScript(() => {
-    const canvas = Object.assign(document.createElement("canvas"), { width: 1280, height: 720 });
-    const video = Object.assign(document.createElement("video"), { muted: true });
-    setInterval(() => {
-      const context = canvas.getContext("2d")!;
-      const scale = Math.min(1280 / (video.videoWidth || 1), 720 / (video.videoHeight || 1));
-      const [w, h] = [video.videoWidth * scale, video.videoHeight * scale];
-      context.fillRect(0, 0, 1280, 720);
-      if (video.readyState >= 2) context.drawImage(video, (1280 - w) / 2, (720 - h) / 2, w, h);
-    }, 33);
-    Object.assign(window, {
-      show: (n: number) => {
-        video.src = `/videos/angka_${n}.mp4`;
-        video.currentTime = 0.8;
-      },
-    });
-    navigator.mediaDevices.getUserMedia = async () => canvas.captureStream(30);
-  });
-  const show = (n: number) => page.evaluate((n) => (window as unknown as { show: (n: number) => void }).show(n), n);
+  const webcam = await fakeWebcam(page);
+  const show = (n: number) => webcam(`angka_${n}`);
 
   await page.goto("/masuk?redirect=/ujian/ejaan-jari-dan-hitungan");
   await page.getByLabel("Email").fill(READY_FOR_EXAM);

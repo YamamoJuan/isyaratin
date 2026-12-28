@@ -19,7 +19,7 @@ export function CourseDetail({ slug }: { slug: string }) {
         const { done, total, percent } = courseProgress(course, progress.completedLessonIds);
         if (total === 0)
           return (
-            <Message title={course.title} text="Pelajarannya belum tersedia.">
+            <Message title={course.title} text="Segera hadir. Pelajarannya muncul setelah video isyaratnya siap.">
               {back}
             </Message>
           );
@@ -37,7 +37,7 @@ export function CourseDetail({ slug }: { slug: string }) {
           { name: "Pelajaran", note: `${done}/${total}`, met: status.lessonsDone },
           { name: "Latihan lulus", note: `${passed}/${total}`, met: passed === total },
           { name: "Kuis akhir", note: "", met: status.finalQuizPassed },
-          { name: "Ujian praktik", note: "", met: status.completed },
+          ...(course.assessment ? [{ name: "Ujian praktik", note: "", met: status.completed }] : []),
         ];
         return (
           <div className="mx-auto grid max-w-5xl gap-8 px-5 py-6 sm:py-12 lg:grid-cols-[20rem_1fr] lg:gap-12">
@@ -46,7 +46,7 @@ export function CourseDetail({ slug }: { slug: string }) {
                 {status.completed && (
                   <p className="mb-4 flex animate-pop items-center gap-3 rounded-2xl bg-lime px-4 py-3 font-bold">
                     <Award className="h-7 w-7 shrink-0" aria-hidden="true" />
-                    Kamu lulus ujian praktiknya
+                    {course.assessment ? "Kamu lulus ujian praktiknya" : "Kamu menyelesaikan kursus ini"}
                   </p>
                 )}
                 <h1 className="text-title">{course.title}</h1>
@@ -78,19 +78,27 @@ export function CourseDetail({ slug }: { slug: string }) {
                   <ButtonLink href={`/belajar/${next.lesson.slug}`} className="mt-5 w-full">
                     {done === 0 ? "Mulai" : `Lanjut: ${next.lesson.title}`}
                   </ButtonLink>
-                ) : status.finalQuizPassed ? (
+                ) : !status.finalQuizPassed ? (
+                  <ButtonLink href={`/kuis/akhir-${course.slug}`} className="mt-5 w-full">
+                    Mulai kuis akhir
+                  </ButtonLink>
+                ) : course.assessment ? (
                   <ButtonLink href={`/ujian/${course.slug}`} className="mt-5 w-full">
                     Lihat ujian praktik
                   </ButtonLink>
+                ) : status.completed ? (
+                  <ButtonLink href="/kursus" className="mt-5 w-full">
+                    Pilih kursus lain
+                  </ButtonLink>
                 ) : (
-                  <ButtonLink href={`/kuis/akhir-${course.slug}`} className="mt-5 w-full">
-                    Mulai kuis akhir
+                  <ButtonLink href={`/kuis/${status.unpassed[0].slug}`} className="mt-5 w-full">
+                    Ulangi latihan: {status.unpassed[0].title}
                   </ButtonLink>
                 )}
                 <h2 className="mt-6 font-bold">Syarat menyelesaikan kursus</h2>
                 <ul className="mt-2 grid grid-cols-2 gap-2 text-sm">
                   {goals.map(({ name, note, met }) => (
-                    <li key={name} className={cn("rounded-xl px-3 py-2", met ? "bg-good-soft text-good" : "bg-mist")}>
+                    <li key={name} className={cn("rounded-xl px-3 py-2 last:odd:col-span-2", met ? "bg-good-soft text-good" : "bg-mist")}>
                       <span className="flex items-center gap-1 font-semibold">
                         {met && <Check className="h-4 w-4 shrink-0" aria-hidden="true" />}
                         {name}

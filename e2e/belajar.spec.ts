@@ -1,7 +1,7 @@
 import fs from "fs";
 import { expect, test, type Page } from "@playwright/test";
 import { APP, APP_SAVED } from "../playwright.config";
-import { answerQuestion, button, takeLesson, takeQuiz, verdict } from "./helpers";
+import { blockYouTube, answerQuestion, button, takeLesson, takeQuiz, verdict } from "./helpers";
 
 const FIRST = "/belajar/apa-itu-bisindo";
 
@@ -71,13 +71,13 @@ test.describe("demo mode", () => {
 
   test("the catalogue can be searched and filtered", async ({ page }) => {
     await page.goto("/kursus");
-    await expect(page.getByRole("status").filter({ hasText: "4 kursus" })).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: "5 kursus" })).toBeVisible();
     await page.getByRole("searchbox").fill("etika");
     await expect(page.getByRole("status").filter({ hasText: "1 kursus" })).toBeVisible();
     await page.getByLabel("Tingkat").selectOption("Menengah");
     await expect(page.getByText("Tidak ada kursus yang cocok.")).toBeVisible();
     await button(page, "Hapus saringan").click();
-    await expect(page.getByRole("status").filter({ hasText: "4 kursus" })).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: "5 kursus" })).toBeVisible();
   });
 
   test("a quiz never receives the key before an answer, and shows mistakes at the end", async ({ page }) => {
@@ -134,20 +134,31 @@ test.describe("demo mode", () => {
     await expect(verdict(page)).toBeVisible();
   });
 
-  test("the numbers lesson plays the team's videos, and falls back to the illustration without them", async ({ page }) => {
+  test("the numbers cards play the team's videos, and fall back to the illustration without them", async ({ page }) => {
     test.skip(!fs.existsSync("public/videos/angka_1.mp4"), "the videos are not in public/videos");
     await page.goto("/belajar/angka-dasar");
     const video = page.locator("video");
     await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0.2);
-    await button(page, "Lambat").click();
-    expect(await video.evaluate((v: HTMLVideoElement) => v.playbackRate)).toBe(0.5);
-    await button(page, "Lanjut").click();
+    await button(page, "Balik kartu").click();
+    await button(page, "Sudah paham").click();
     await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentSrc)).toContain("/videos/angka_2");
 
     await page.route("**/videos/**", (route) => route.abort());
     await page.reload();
-    await expect(page.getByRole("main").getByRole("img")).toBeVisible();
+    await expect(page.locator("main img")).toBeVisible();
     await expect(video).toHaveCount(0);
+  });
+
+  test("the alphabet page plays a letter, also slowly, and leads to the packages", async ({ page }) => {
+    await page.goto("/alfabet");
+    const video = page.locator("video");
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0.2);
+    await button(page, "Lambat").click();
+    expect(await video.evaluate((v: HTMLVideoElement) => v.playbackRate)).toBe(0.5);
+    await button(page, "Berikutnya").click();
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentSrc)).toContain("/videos/huruf_b");
+    await page.getByRole("link", { name: "Belajar per paket" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Abjad A sampai Z" })).toBeVisible();
   });
 
   test("answers fit on a phone, also with corrections", async ({ page }) => {
@@ -166,12 +177,24 @@ test.describe("demo mode", () => {
   });
 
   test("no page scrolls sideways on a phone", async ({ page }) => {
+    await blockYouTube(page);
     await page.setViewportSize({ width: 360, height: 740 });
-    for (const path of ["/", "/dashboard", "/kursus", "/kursus/dasar-dasar-bisindo", "/kuis", FIRST, "/kuis/angka-dasar", "/ujian/dasar-dasar-bisindo", "/kartu", "/profil"]) {
+    for (const path of ["/", "/dashboard", "/kursus", "/kursus/dasar-dasar-bisindo", "/kursus/abjad", "/kuis", FIRST, "/belajar/abjad-a-e", "/kursus/kosakata-interaksi-harian", "/belajar/kalimat-kenalan", "/alfabet", "/kuis/angka-dasar", "/ujian/dasar-dasar-bisindo", "/kartu", "/profil"]) {
       await page.goto(path);
       await expect(page.locator("h1").first()).toBeVisible();
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       expect(wide, path).toBeLessThanOrEqual(0);
+    }
+  });
+
+  test("the sentence courses are open, and nothing is announced any more", async ({ page }) => {
+    await page.goto("/kursus");
+    await expect(page.getByRole("link", { name: /Kosakata interaksi harian|Ekspresi & umpan balik/ })).toHaveCount(2);
+    await expect(page.getByText("Segera hadir", { exact: true })).toHaveCount(0);
+    for (const slug of ["kosakata-interaksi-harian", "ekspresi-dan-umpan-balik"]) {
+      await page.goto(`/kursus/${slug}`);
+      await expect(page.getByRole("link", { name: "Mulai", exact: true })).toBeVisible();
+      await expect(page.getByText("Ujian praktik")).toHaveCount(0);
     }
   });
 

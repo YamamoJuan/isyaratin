@@ -37,6 +37,8 @@ Buka **Supabase Dashboard → SQL Editor** dan jalankan semua file berikut secar
 10. `supabase/migrations/010_leaderboard_privacy.sql` — Peringkat hanya bisa dibaca setelah masuk, dan nama akun baru tidak lagi diambil dari alamat email. Aman dijalankan ulang.
 11. `supabase/migrations/011_sign_videos.sql` — Video tim untuk angka 1 sampai 5 di pelajaran, kartu, dan kuis. Aman dijalankan ulang.
 12. `supabase/migrations/012_numbers_exam.sql` — Membuka ujian praktik angka 1 sampai 5 lewat kamera. Ujian lain tetap menunggu. Aman dijalankan ulang.
+13. `supabase/migrations/013_alphabet_packages.sql` — Kursus "Abjad A sampai Z": lima paket huruf dengan kartu video dan kuis. Hanya menambah materi, dan isinya hanya diterapkan sekali.
+14. `supabase/migrations/014_daily_sentences.sql` — Enam paket kalimat sehari-hari untuk kursus kosakata dan ekspresi. Videonya diputar dari YouTube. Isinya hanya diterapkan sekali, dan teks kursus yang sudah diubah admin tidak ditimpa.
 
 ## 3. Memperbarui Database yang Sudah Dipakai
 
@@ -60,7 +62,7 @@ Langkah ini untuk database yang berhenti di 004. Menjalankan 005 lagi aman.
           not has_function_privilege('authenticated', 'public.award_xp_internal(uuid, text, text, integer, text)', 'execute') as migration_005;
    ```
 
-5. Jalankan isi `010_leaderboard_privacy.sql`, `011_sign_videos.sql`, lalu `012_numbers_exam.sql`. Database yang sudah di 009 cukup menjalankan langkah ini, dan yang sudah di 011 cukup menjalankan 012.
+5. Jalankan isi `010_leaderboard_privacy.sql`, `011_sign_videos.sql`, `012_numbers_exam.sql`, `013_alphabet_packages.sql`, lalu `014_daily_sentences.sql`. Database yang sudah di 009 cukup menjalankan langkah ini, dan yang sudah di 012 cukup menjalankan 013 dan 014.
 6. Muat ulang aplikasi. Kalau pesannya masih muncul, jalankan `notify pgrst, 'reload schema';` di SQL Editor.
 
 Terapkan **bersamaan** dengan versi aplikasi ini: versi lama tidak bisa menyimpan progres atau kuis setelah 006, dan versi ini tidak bisa memuat pelajaran sebelum 008. Progres, XP, runtun, kuis, dan status kursus yang sudah ada tidak berubah; ini diuji di `src/lib/__tests__/database-upgrade.test.ts`.

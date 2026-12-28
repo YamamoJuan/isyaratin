@@ -12,7 +12,7 @@
 
 1. Terapkan setiap migration baru sesuai [SUPABASE_SETUP.md](../SUPABASE_SETUP.md), lalu uji pendaftaran dan masuk dengan akun sungguhan.
 2. Putuskan materi rilis pertama dan cara memvalidasi label BISINDO, dan catat izin tampil penanda isyarat.
-3. Tambah video untuk kosakata. Angka 1 sampai 5 dan huruf A sampai Z sudah memakai rekaman tim (migration 011).
+3. Minta guru BISINDO memeriksa kalimat di kursus kosakata dan ekspresi (migration 014). Videonya milik Dan Hyuk dan diputar dari YouTube, jadi rekaman tim sendiri lebih aman untuk jangka panjang. Angka dan huruf sudah memakai rekaman tim (migration 011 dan 013).
 4. Isi pelajaran yang bertanda "segera hadir" setelah materinya terverifikasi.
 5. Uji dengan 3 sampai 5 calon pengguna, termasuk teman Tuli.
 6. Tahap 5. Syarat mulai: ada pengenal gerakan yang diuji dengan orang di luar data latih.

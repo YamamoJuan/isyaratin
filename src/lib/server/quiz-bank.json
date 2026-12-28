@@ -1,5 +1,177 @@
 [
   {
+    "id": "068e76f0-4c6b-32d5-e3e1-daffbd961019",
+    "lesson_id": "dac12c24-aa31-3237-b427-f0c461fdd330",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf P.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_p.mp4",
+    "options": [
+      {
+        "id": "b31be105-833e-468c-f0b9-94186509a011",
+        "label": "Huruf P",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "9d39044e-82b9-66c5-3e02-1a1508b66fac",
+        "label": "Huruf Q",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "342e00a4-b0e8-06e9-2cb2-d5e53051708d",
+        "label": "Huruf R",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "f80b3f34-8563-de15-6095-960acb98c18a",
+        "label": "Huruf S",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "1e3567e5-c04b-cb44-1bbd-b8d69d0baf93",
+    "lesson_id": "98d68362-bec9-c040-84d8-7a070e3a4a64",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf F.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_f.mp4",
+    "options": [
+      {
+        "id": "8bc42f34-29ec-3a56-f79d-67c48a855da3",
+        "label": "Huruf F",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "ed10d93f-ef57-e76b-32dd-8a8962819f17",
+        "label": "Huruf G",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "c6115538-6a61-4d26-e098-14195f9a34c2",
+        "label": "Huruf H",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "60f576f9-69b9-b055-ae29-a16e5020edae",
+        "label": "Huruf I",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "247511f7-5b46-dacd-e162-88b0a8c0b93e",
+    "lesson_id": "5d0fe94c-01f9-67d4-cb78-5f02af37a824",
+    "kind": "meaning_choice",
+    "prompt": "Temanmu bertanya, “Nama kamu siapa?” Mana balasan yang cocok?",
+    "explanation": "Kamu menyebut namamu.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "0dac8f6e-54f1-8845-4e95-3158514dc442",
+        "label": "Perkenalkan, nama aku …",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "6e469a6f-9c77-08dd-721d-e14e1b310d96",
+        "label": "Kamu dari mana?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "007ab7e7-1307-9e1e-d581-245611fe9fe0",
+        "label": "Sampai jumpa lagi",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "539c05cf-678c-59d1-e610-a75e47a6f31a",
+        "label": "Tolong ulangi",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "27844f19-122a-1047-8198-4f863cda9647",
+    "lesson_id": "b2c60b17-6fa1-e9cc-3de1-9281f0f25e77",
+    "kind": "meaning_choice",
+    "prompt": "Kamu ingin memakai pulpen temanmu sebentar. Mana kalimat yang cocok?",
+    "explanation": "Kamu meminta izin meminjam.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "100cbd51-87b7-ef53-e1b4-f6715279bd2a",
+        "label": "Boleh saya pinjam sebentar?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "366a47de-37d7-abee-e99e-7dd17355d0a8",
+        "label": "Kamu butuh bantuan?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "aa38e6f9-0124-75ed-40dd-b37ac346ad7d",
+        "label": "Kita kerjakan bersama-sama",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "79177a24-05a5-1abe-7b0e-85b52ea47ada",
+        "label": "Ada yang bisa saya bantu?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
     "id": "66666666-6666-4666-8666-000000000001",
     "lesson_id": "44444444-4444-4444-8444-000000000001",
     "kind": "sign_choice",
@@ -38,6 +210,436 @@
         "pose_id": "oke",
         "video_url": null,
         "description": "Ujung ibu jari dan telunjuk bertemu, tiga jari lainnya terbuka.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "6a8298eb-5ec9-19d8-17d5-f458c177397f",
+    "lesson_id": "d080f04b-87b2-5a51-3265-c5a3514d0a34",
+    "kind": "meaning_choice",
+    "prompt": "Kamu ingin memberi tahu bahwa kamu belum paham. Mana kalimat yang cocok?",
+    "explanation": "Kamu bilang bahwa kamu tidak mengerti.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "748e2a8c-3101-149b-0247-53d460157920",
+        "label": "Aku tidak mengerti",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "e07e8616-3e52-f902-1e45-75c440b002c9",
+        "label": "Aku lagi makan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "13a6a2c3-de21-714f-e615-62986e7e8457",
+        "label": "Salam kenal",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "84030220-a8bd-b34e-1d46-dd5ed8cb3bea",
+        "label": "Sampai jumpa lagi",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "8b98b056-e637-5ed3-d170-55faf4dc4707",
+    "lesson_id": "db1951a7-587a-f69f-8473-d7a2eb667ed9",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf U.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_u.mp4",
+    "options": [
+      {
+        "id": "e7c1da97-24e2-53d6-251f-05aaef8eabce",
+        "label": "Huruf U",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "ac84bfb4-f048-3638-5f77-2ca823724c25",
+        "label": "Huruf V",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "64101b35-19be-094f-35da-5eb34e4e8eea",
+        "label": "Huruf W",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "93952edc-c7b0-d955-5119-dce5c8311215",
+        "label": "Huruf X",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "8d261fb0-6cde-b6f0-f108-d2e9b58a5f09",
+    "lesson_id": "351cdb00-b2b3-716b-4d5f-8ada3c0a5a74",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf A.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_a.mp4",
+    "options": [
+      {
+        "id": "680412b2-079c-ee85-4ebf-3131f7f67260",
+        "label": "Huruf A",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "0915c3e6-754b-ac3a-3e98-ace0a0951551",
+        "label": "Huruf B",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "7ebc3885-8a9d-2ce0-4dc0-754d887721b7",
+        "label": "Huruf C",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "56833735-ec6c-8210-e147-14d6b8293c8d",
+        "label": "Huruf D",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "9f59d787-9d49-e338-01f1-32337cb0e7ee",
+    "lesson_id": "68d60e08-3efc-9c5e-0c22-71fa7ce30b94",
+    "kind": "meaning_choice",
+    "prompt": "Temanmu bertanya, “Kamu lagi apa?” Mana balasan yang cocok?",
+    "explanation": "Kamu menyebut kegiatanmu.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "68476400-268e-2ad8-c767-b7815418fcc9",
+        "label": "Aku lagi makan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "540ac2e8-85ce-74c1-a228-f9675a8beb4b",
+        "label": "Dah, hati-hati di jalan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "dd4b44d9-59d1-9e33-7072-c89fb20a4ac6",
+        "label": "Salam kenal",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "a977ee32-3a4e-e369-ca2c-34631f9e28a0",
+        "label": "Saya berasal dari Jakarta",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "a4fa9d3b-7774-3d84-e0f9-e4b2c2da2c8d",
+    "lesson_id": "869432d8-082d-6c5c-c8c4-039abead669f",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf K.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_k.mp4",
+    "options": [
+      {
+        "id": "7f991d38-af6b-1387-90ee-554295e529bb",
+        "label": "Huruf K",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "e90d2357-ef22-69e2-ef3d-d5bf74497ca5",
+        "label": "Huruf L",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "ca99fece-517b-bc5e-3488-3019f5e6b735",
+        "label": "Huruf M",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "fef6a02a-e354-aaef-8ca4-47835d8754c4",
+        "label": "Huruf N",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "d9824a1b-cbfb-4a11-54e3-eae73f97eca3",
+    "lesson_id": "d6aeeec0-607b-66dd-a1df-0480e8a977e3",
+    "kind": "meaning_choice",
+    "prompt": "Temanmu bertanya, “Halo, apa kabar?” Mana balasan yang cocok?",
+    "explanation": "Kamu menjawab kabarmu.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "ea76b90e-ce4b-a9e4-408f-d527c5cc1db3",
+        "label": "Alhamdulillah, aku sehat",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "86d0d8e2-4719-e45c-b20f-d226f9c2c243",
+        "label": "Nama kamu siapa?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "4f40dae5-e8e6-8d95-c41a-215e2b34162d",
+        "label": "Tolong ulangi",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "9b7c73df-d3d4-c729-00f2-832aa95a75df",
+        "label": "Sampai jumpa lagi",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "de8768e6-65c4-0994-03e6-cbcf271748dc",
+    "lesson_id": "439eabed-ae6e-5c5b-0ada-5afaa89ac837",
+    "kind": "meaning_choice",
+    "prompt": "Temanmu bertanya, “Kamu dari mana?” Mana balasan yang cocok?",
+    "explanation": "Kamu menyebut kota asalmu.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "ef1e1bed-b1b9-76b7-f8b7-3807b4d376ef",
+        "label": "Saya berasal dari Jakarta",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "70b77fd8-b850-97e0-77f9-651a2326d689",
+        "label": "Nama kamu siapa?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "e47743c5-62ea-4dc2-3777-88b23021f1cc",
+        "label": "Apakah boleh kita berteman?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "fe83042f-91bf-1186-b4c6-49384c8a4320",
+        "label": "Aku lagi makan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "117673cf-2423-13fd-7c42-81a5bc58366c",
+    "lesson_id": "d080f04b-87b2-5a51-3265-c5a3514d0a34",
+    "kind": "meaning_choice",
+    "prompt": "Kamu ingin temanmu mengulang kalimatnya. Mana kalimat yang cocok?",
+    "explanation": "Kamu memintanya mengulang.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "a63b831d-081f-bafc-7272-aae281faf0ba",
+        "label": "Tolong ulangi",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "48fcdc41-3ab0-4f04-0503-d5cb7236df7f",
+        "label": "Tolong bantu saya",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "9c3c1535-5c5e-f628-029d-5260c78ef48d",
+        "label": "Kamu lagi apa?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "d158b121-da5f-b21a-73b7-d02ebf245a8f",
+        "label": "Kamu dari mana?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "242c34e4-185e-9920-1ab8-5d02f23129ea",
+    "lesson_id": "db1951a7-587a-f69f-8473-d7a2eb667ed9",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf V.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_v.mp4",
+    "options": [
+      {
+        "id": "fb886496-3866-dd32-6f10-92caa22e4dff",
+        "label": "Huruf V",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "364ab714-d91b-5f49-627b-ba3f277feea3",
+        "label": "Huruf W",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "726de34b-4210-a2aa-4356-fc3eb2da72b1",
+        "label": "Huruf X",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "9f762830-2b94-6f9c-c8d6-6907a35ad128",
+        "label": "Huruf Y",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "4db452dc-e289-fee4-2dd8-848772b6f73d",
+    "lesson_id": "dac12c24-aa31-3237-b427-f0c461fdd330",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf Q.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_q.mp4",
+    "options": [
+      {
+        "id": "bec1e902-b08f-1a3a-2b9e-6220d6ff1e01",
+        "label": "Huruf Q",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "db3888e4-33eb-8118-afff-9c866b55e2f8",
+        "label": "Huruf R",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "20166bf7-2380-3ecf-11b0-dd46dad3cfe2",
+        "label": "Huruf S",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "0858cf7b-83bc-d772-bed7-0faed69fe388",
+        "label": "Huruf T",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
         "is_correct": false
       }
     ]
@@ -86,6 +688,307 @@
     ]
   },
   {
+    "id": "6cf03f6f-6743-5947-1a0d-cba97c001cef",
+    "lesson_id": "98d68362-bec9-c040-84d8-7a070e3a4a64",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf G.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_g.mp4",
+    "options": [
+      {
+        "id": "f30e786a-87c0-1e0a-c800-0b627b2c91b6",
+        "label": "Huruf G",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "ddd011f1-ee3f-bb49-00da-e7e2c7f26c6d",
+        "label": "Huruf H",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "ec7f2929-ec8f-9e6d-2408-9c6d6ceccc7b",
+        "label": "Huruf I",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "7ca2f9d5-a1c7-16f8-8de1-4811cc8f6af9",
+        "label": "Huruf J",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "b2367f50-5bcf-0505-1240-7745ec5df740",
+    "lesson_id": "b2c60b17-6fa1-e9cc-3de1-9281f0f25e77",
+    "kind": "meaning_choice",
+    "prompt": "Temanmu kesulitan mengangkat meja. Kamu ingin menolong. Mana kalimat yang cocok?",
+    "explanation": "Kamu menawarkan bantuan.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "866ce5c0-6dea-5edd-bea4-58f1d6172984",
+        "label": "Ada yang bisa saya bantu?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "f1e81ae8-ef6f-965e-fcfd-913b8e917dd3",
+        "label": "Tolong bantu saya",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "59a93528-6177-aeaf-3532-706cac1a7b18",
+        "label": "Boleh saya pinjam sebentar?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "0d8b5a63-9e5b-ee28-d17a-2b2827dae4af",
+        "label": "Aku lagi makan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "d346a755-5e2f-25ec-1839-818c5cd51c03",
+    "lesson_id": "869432d8-082d-6c5c-c8c4-039abead669f",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf L.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_l.mp4",
+    "options": [
+      {
+        "id": "8ebad5db-c503-4a11-0049-3144dc155503",
+        "label": "Huruf L",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "43172ab8-bfcd-1279-8fad-6ab39891f755",
+        "label": "Huruf M",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "4f66e893-1c4e-eae0-3acc-a3b7f96b5f89",
+        "label": "Huruf N",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "1f3fe231-f1e2-21dd-4d27-af0e4b5cb1eb",
+        "label": "Huruf O",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "e05eeb06-4c72-6b55-aaf8-a93eddcd69b5",
+    "lesson_id": "d6aeeec0-607b-66dd-a1df-0480e8a977e3",
+    "kind": "meaning_choice",
+    "prompt": "Temanmu terlihat sedih dan kamu siap mendengarkan. Mana kalimat yang cocok?",
+    "explanation": "Kamu mengajaknya bercerita.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "e127937a-ff67-f297-e86c-7f36e2fec49d",
+        "label": "Kalau ada masalah, cerita aja",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "bcdb1e4b-5a48-d2fd-ccb6-a669667b6e65",
+        "label": "Alhamdulillah, aku sehat",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "a13626f5-0e79-f673-4027-66cea57bf1df",
+        "label": "Boleh saya pinjam sebentar?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "2afcdb88-ca92-a875-cf59-92ad322740c3",
+        "label": "Aku lagi makan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "f1ff16fd-f7e0-9a42-a57a-c78b1ded5f5d",
+    "lesson_id": "351cdb00-b2b3-716b-4d5f-8ada3c0a5a74",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf B.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_b.mp4",
+    "options": [
+      {
+        "id": "20133d1e-7473-9ded-a1ac-3919da4f26e9",
+        "label": "Huruf B",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "da8a7239-a597-41f0-cfb9-ba97a55d213d",
+        "label": "Huruf C",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "c05fe775-2915-84dc-b734-56e1ea7d25cf",
+        "label": "Huruf D",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "c87c3d4f-9219-6bda-8e78-7bf6513595dc",
+        "label": "Huruf E",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "0fbcf603-e5b8-4b34-0118-3031b2a8c1c3",
+    "lesson_id": "869432d8-082d-6c5c-c8c4-039abead669f",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf M.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_m.mp4",
+    "options": [
+      {
+        "id": "dfcc3cba-a39b-a440-5566-02750e01f686",
+        "label": "Huruf K",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "ff8cd84c-64a3-cd20-86c8-c379eac9210c",
+        "label": "Huruf M",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "34e8ef54-879a-4bc0-759b-db9a76639895",
+        "label": "Huruf N",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "efad74f9-67f9-2c48-9e67-5c9279ad2556",
+        "label": "Huruf O",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "1190d5ff-48ea-c05b-2c4a-e11f6355f1ab",
+    "lesson_id": "dac12c24-aa31-3237-b427-f0c461fdd330",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf R.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_r.mp4",
+    "options": [
+      {
+        "id": "c3fcda54-b261-5212-d600-2d446eef5fda",
+        "label": "Huruf P",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "293e2fa3-98be-f7f2-5531-aca3d3d52434",
+        "label": "Huruf R",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "d3192914-543a-5f06-5d1d-bef6756e8c8b",
+        "label": "Huruf S",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "f60143f7-5347-a0f5-71d6-b3458e341e46",
+        "label": "Huruf T",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
     "id": "66666666-6666-4666-8666-000000000003",
     "lesson_id": "44444444-4444-4444-8444-000000000004",
     "kind": "sign_choice",
@@ -124,6 +1027,178 @@
         "pose_id": "alfabet_I",
         "video_url": null,
         "description": "Kelingking tegak, jari lainnya menutup.",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "bc996ee1-3622-3984-e9f7-3033c43b5ff4",
+    "lesson_id": "db1951a7-587a-f69f-8473-d7a2eb667ed9",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf W.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_w.mp4",
+    "options": [
+      {
+        "id": "3c92b1c9-dbfe-117c-fc9d-b6bb854553fb",
+        "label": "Huruf W",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "2d32b7cb-7854-6bc4-8094-241e1fb26122",
+        "label": "Huruf X",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "96a968e5-4797-5d71-8b72-89d1c4d0f4ed",
+        "label": "Huruf Y",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "3c8a69e0-6b9c-079b-c8f2-63eeb72892ba",
+        "label": "Huruf Z",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c9ef73da-b764-e0c3-bff0-a6d83e166c3c",
+    "lesson_id": "351cdb00-b2b3-716b-4d5f-8ada3c0a5a74",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf C.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_c.mp4",
+    "options": [
+      {
+        "id": "86a07b9f-c24a-1c62-61a5-da7fd150432b",
+        "label": "Huruf A",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "56ef9ae5-3d54-3697-ca83-8613d8559047",
+        "label": "Huruf C",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "b128fc86-31a8-9268-5f72-7a9d29fd2c22",
+        "label": "Huruf D",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "ebcc0d0a-02fd-b235-2394-e8f7efe583b0",
+        "label": "Huruf E",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "e6c2d6ec-b233-376b-3847-3f8252839335",
+    "lesson_id": "98d68362-bec9-c040-84d8-7a070e3a4a64",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf H.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_h.mp4",
+    "options": [
+      {
+        "id": "a06ebeee-617f-7a50-e0ea-741b7ea0704d",
+        "label": "Huruf F",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "29f5e69a-c69a-8cac-ddcd-7eb3f7479803",
+        "label": "Huruf H",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "93e66a08-09f6-1dcb-0f8e-928f400ee3ff",
+        "label": "Huruf I",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "f02f7f5f-90dd-168a-4e62-231cc9a69ba8",
+        "label": "Huruf J",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "559846f4-bd06-f0d6-6c36-698e96ceab41",
+    "lesson_id": "db1951a7-587a-f69f-8473-d7a2eb667ed9",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf X.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_x.mp4",
+    "options": [
+      {
+        "id": "b336a3aa-ba1c-fcb8-642a-ce100b00431c",
+        "label": "Huruf U",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "63f0a25e-9760-5cfa-128a-73885b4b63da",
+        "label": "Huruf X",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "45edae51-4ce9-b52c-bc0d-e69201e56446",
+        "label": "Huruf Y",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "9afea243-2e37-a6dc-16bd-e742839be7eb",
+        "label": "Huruf Z",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
         "is_correct": false
       }
     ]
@@ -172,6 +1247,221 @@
     ]
   },
   {
+    "id": "790ea7d8-3141-ae4e-46d7-0be32e90b82e",
+    "lesson_id": "351cdb00-b2b3-716b-4d5f-8ada3c0a5a74",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf D.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_d.mp4",
+    "options": [
+      {
+        "id": "747fbb8e-4099-e6ac-09cf-796e071e87fd",
+        "label": "Huruf A",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "81f47272-1a21-82ae-a629-f52fb14e2af6",
+        "label": "Huruf B",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "4340c619-b972-06dc-46e1-71eb9fbc87de",
+        "label": "Huruf D",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "3990c083-0324-5e50-36c9-21390ecd1cf1",
+        "label": "Huruf E",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "9b727919-c4f4-557b-5415-13b0fb8d042c",
+    "lesson_id": "98d68362-bec9-c040-84d8-7a070e3a4a64",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf I.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_i.mp4",
+    "options": [
+      {
+        "id": "e12f3405-5127-1def-0985-a9428bf43b8f",
+        "label": "Huruf F",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "453fbb67-55b3-b165-cde1-a161e0a8120c",
+        "label": "Huruf G",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "fdb8cb12-edcd-2669-bd1f-5bf94ab8e29b",
+        "label": "Huruf I",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "d9434669-3371-f61d-01f5-eb90d0b01b55",
+        "label": "Huruf J",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "a0154f98-1af3-c228-15ea-62b1796c5e20",
+    "lesson_id": "dac12c24-aa31-3237-b427-f0c461fdd330",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf S.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_s.mp4",
+    "options": [
+      {
+        "id": "3bd58b74-ed99-9de7-af2b-6fd11da7f058",
+        "label": "Huruf P",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "f29aa23c-6b08-d6a6-4d51-e061be8f7d15",
+        "label": "Huruf Q",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "a7a81a25-9ba7-1ef9-c899-a761f5803630",
+        "label": "Huruf S",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "cf97a662-f6da-9143-90fa-ea5e69ec0a47",
+        "label": "Huruf T",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "e055d705-7983-6ec0-4345-d6e44952e1c6",
+    "lesson_id": "869432d8-082d-6c5c-c8c4-039abead669f",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf N.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_n.mp4",
+    "options": [
+      {
+        "id": "de5bbcbb-9fce-133c-7595-f600ab30c5b1",
+        "label": "Huruf K",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "18823ad0-1dce-152f-fc2e-006e5a319945",
+        "label": "Huruf L",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "3c07b06e-9c48-787a-ce8c-bdbeb80c4454",
+        "label": "Huruf N",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "60becf70-3ad9-2d09-d7b9-c6acb888e498",
+        "label": "Huruf O",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "2d02f2a4-6902-ad2d-2723-f7fcbed79f90",
+    "lesson_id": "dac12c24-aa31-3237-b427-f0c461fdd330",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf T.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_t.mp4",
+    "options": [
+      {
+        "id": "96749cee-8ecf-9490-181c-e766f7ffac19",
+        "label": "Huruf P",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "d511d9aa-fad6-4124-a431-796b0b3ee274",
+        "label": "Huruf Q",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "92a8b00a-d87f-52e7-385c-ea738a7972ef",
+        "label": "Huruf R",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "df7ae2ce-3539-8c7a-441b-b0f0b0977034",
+        "label": "Huruf T",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
     "id": "66666666-6666-4666-8666-000000000005",
     "lesson_id": "44444444-4444-4444-8444-000000000002",
     "kind": "sign_choice",
@@ -211,6 +1501,221 @@
         "video_url": null,
         "description": "Ujung ibu jari dan telunjuk bertemu, tiga jari lainnya terbuka.",
         "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "67a88b67-b094-78b3-4c38-d4459ebb73ba",
+    "lesson_id": "98d68362-bec9-c040-84d8-7a070e3a4a64",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf J.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_j.mp4",
+    "options": [
+      {
+        "id": "ad70a6a8-23a6-65f1-f098-626f61cd05aa",
+        "label": "Huruf F",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "34d81f87-3b4d-8c29-0daf-26ce29350b0d",
+        "label": "Huruf G",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "7a171c92-48a6-2d2d-98c5-b0e22f6ef094",
+        "label": "Huruf H",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "d602ac45-0e54-8150-a63b-74f23673fd8c",
+        "label": "Huruf J",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "9725b707-cbfb-65b1-f6df-0c8b6342ed11",
+    "lesson_id": "869432d8-082d-6c5c-c8c4-039abead669f",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf O.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_o.mp4",
+    "options": [
+      {
+        "id": "5b211543-cc8c-f45b-dff7-ad440fff0391",
+        "label": "Huruf K",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "1cbfc669-e0bb-90a6-baec-65ba8eaf05f5",
+        "label": "Huruf L",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "0c8accf9-7806-ae7a-4540-a5f542a9ced7",
+        "label": "Huruf M",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "82506b4c-69be-2c15-2629-d133af36a13e",
+        "label": "Huruf O",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "af46db19-0edc-7464-54f0-ce84bde62b19",
+    "lesson_id": "351cdb00-b2b3-716b-4d5f-8ada3c0a5a74",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf E.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_e.mp4",
+    "options": [
+      {
+        "id": "035ec247-ca3a-3c82-b54b-12ef17bd2a66",
+        "label": "Huruf A",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "ea9a38f1-6242-1b6c-1ded-1f64d6254575",
+        "label": "Huruf B",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "dbddcd02-ee6c-7615-e09d-5e7d5960d2da",
+        "label": "Huruf C",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "8716b87f-9146-8bd4-04f6-39d9b4750723",
+        "label": "Huruf E",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "dcf72ccd-4b8e-a208-70c9-b594cb1421dc",
+    "lesson_id": "db1951a7-587a-f69f-8473-d7a2eb667ed9",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf Y.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_y.mp4",
+    "options": [
+      {
+        "id": "db051acb-7891-58e4-d023-1c7782e00c37",
+        "label": "Huruf U",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "1bd00ab9-27d8-3bd5-9b82-d67f86f119bd",
+        "label": "Huruf V",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "8467a19e-1ebe-f90e-36bc-87baeb0e0a1c",
+        "label": "Huruf Y",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "34c28369-434b-c942-4e1b-2425ffa84461",
+        "label": "Huruf Z",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "16c2189d-c8ca-88ee-67a4-d60e86d93b19",
+    "lesson_id": "db1951a7-587a-f69f-8473-d7a2eb667ed9",
+    "kind": "meaning_choice",
+    "prompt": "Huruf apa di video ini?",
+    "explanation": "Di video tim kami, ini huruf Z.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_z.mp4",
+    "options": [
+      {
+        "id": "6f8e6a06-df5b-17aa-732f-3e12e4c392e4",
+        "label": "Huruf U",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "87e46cd9-b4da-a64d-f23c-f59f1de2931a",
+        "label": "Huruf V",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "56d1b53d-8be8-3fd0-15cf-2d28814ec1ba",
+        "label": "Huruf W",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "b9ab948b-5bc9-a5e4-2728-441e273a8aa7",
+        "label": "Huruf Z",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
       }
     ]
   },
@@ -426,6 +1931,1354 @@
         "video_url": null,
         "description": "Kelima jari terbuka dan renggang.",
         "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "07dc0445-3492-d962-8b36-bbe654ca0489",
+    "lesson_id": "351cdb00-b2b3-716b-4d5f-8ada3c0a5a74",
+    "kind": "sign_choice",
+    "prompt": "Mana video huruf B?",
+    "explanation": "Di video tim kami, ini huruf B.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "1c4f380a-21eb-2ba9-f215-1b1b157df06a",
+        "label": "Huruf B",
+        "pose_id": null,
+        "video_url": "/videos/huruf_b.mp4",
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "67634dd0-08fb-2655-38b3-f02caa765005",
+        "label": "Huruf C",
+        "pose_id": null,
+        "video_url": "/videos/huruf_c.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "50bf8d1d-6335-b03e-21ef-d83910628f89",
+        "label": "Huruf D",
+        "pose_id": null,
+        "video_url": "/videos/huruf_d.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "3ce349c0-0d7f-f130-58cd-ae680849688a",
+        "label": "Huruf E",
+        "pose_id": null,
+        "video_url": "/videos/huruf_e.mp4",
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "1b33e2e8-22d5-5db5-b373-d7d0409a3d78",
+    "lesson_id": "dac12c24-aa31-3237-b427-f0c461fdd330",
+    "kind": "sign_choice",
+    "prompt": "Mana video huruf Q?",
+    "explanation": "Di video tim kami, ini huruf Q.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "4444e31b-9160-ff14-cc8e-01e0c9f08174",
+        "label": "Huruf Q",
+        "pose_id": null,
+        "video_url": "/videos/huruf_q.mp4",
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "88e3a8e8-9b9b-5680-3b4a-321d127c7354",
+        "label": "Huruf R",
+        "pose_id": null,
+        "video_url": "/videos/huruf_r.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "faa769e3-0403-a8dc-0ae6-d6637f8d06cb",
+        "label": "Huruf S",
+        "pose_id": null,
+        "video_url": "/videos/huruf_s.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "c1ea68d4-bc71-da84-e464-7a3274b15b84",
+        "label": "Huruf T",
+        "pose_id": null,
+        "video_url": "/videos/huruf_t.mp4",
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "202ff537-ed31-46c3-9f71-1c3118e57612",
+    "lesson_id": "869432d8-082d-6c5c-c8c4-039abead669f",
+    "kind": "sign_choice",
+    "prompt": "Mana video huruf L?",
+    "explanation": "Di video tim kami, ini huruf L.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "d2b7aea9-10e7-9b5e-6ba9-ed902ca963b7",
+        "label": "Huruf L",
+        "pose_id": null,
+        "video_url": "/videos/huruf_l.mp4",
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "06871cec-1882-9f3f-78d3-0fa151279255",
+        "label": "Huruf M",
+        "pose_id": null,
+        "video_url": "/videos/huruf_m.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "b51f5ed2-eb50-cf54-0651-3bebdb167d9b",
+        "label": "Huruf N",
+        "pose_id": null,
+        "video_url": "/videos/huruf_n.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "e57683dc-ea4d-6e03-d1f3-03b0add3d50f",
+        "label": "Huruf O",
+        "pose_id": null,
+        "video_url": "/videos/huruf_o.mp4",
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "4bdcd7a9-015f-9477-a299-d3fd1ee4ed41",
+    "lesson_id": "98d68362-bec9-c040-84d8-7a070e3a4a64",
+    "kind": "sign_choice",
+    "prompt": "Mana video huruf G?",
+    "explanation": "Di video tim kami, ini huruf G.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "6d850592-ee91-b5b5-99b6-5e632b5b2fe1",
+        "label": "Huruf G",
+        "pose_id": null,
+        "video_url": "/videos/huruf_g.mp4",
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "303abe8d-2577-9264-f32a-fc90cea04cb3",
+        "label": "Huruf H",
+        "pose_id": null,
+        "video_url": "/videos/huruf_h.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "a755f0ed-0361-aff5-b249-349820f08601",
+        "label": "Huruf I",
+        "pose_id": null,
+        "video_url": "/videos/huruf_i.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "d9d41a8e-42bd-6341-6d2d-dbecd71bc5bd",
+        "label": "Huruf J",
+        "pose_id": null,
+        "video_url": "/videos/huruf_j.mp4",
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "5cdeb216-bfd7-a81b-f0fe-a99a56d05dfb",
+    "lesson_id": "d6aeeec0-607b-66dd-a1df-0480e8a977e3",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: menanyakan hari seseorang",
+    "explanation": "Bagaimana hari kamu?",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "4e467e84-b6a1-dde0-a51e-6b7e39432f96",
+        "label": "Bagaimana",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "6bc49a21-c673-2bd8-0673-57bf1a37a9c2",
+        "label": "Hari",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "7d106c73-7a61-7f33-b60a-d5b71e1b9b30",
+        "label": "Kamu",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "650f5cb3-0d11-01b7-fb35-21903f856630",
+    "lesson_id": "5d0fe94c-01f9-67d4-cb78-5f02af37a824",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: menyapa dan menanyakan kabar",
+    "explanation": "Halo, apa kabar?",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "7f63ce5e-562b-fe37-7188-c17e48479a2a",
+        "label": "Halo",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "67c6a3ca-8910-c0d1-6074-fc5f00aa7fed",
+        "label": "Apa",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "1841dae1-d59a-505b-a2b2-8e88210fd745",
+        "label": "Kabar",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "804e6786-17bd-a543-6059-9510d39ddee3",
+    "lesson_id": "439eabed-ae6e-5c5b-0ada-5afaa89ac837",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: menyebut kota asal",
+    "explanation": "Saya berasal dari Jakarta",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "8025b68c-e78a-afe6-efdc-f1d9993c3de1",
+        "label": "Saya",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "fdebe9ec-4504-a81a-bc8d-513c4887ffc0",
+        "label": "Berasal",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "df0de3d6-1861-ee1f-0326-0b4c0b67603e",
+        "label": "Dari",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "8d4f9514-12d4-ad76-0dbf-265f920f1efa",
+        "label": "Jakarta",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "988cb9e7-17e1-8e99-01f4-beacd940766d",
+    "lesson_id": "b2c60b17-6fa1-e9cc-3de1-9281f0f25e77",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: menawarkan bantuan",
+    "explanation": "Ada yang bisa saya bantu?",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "229accdd-c4a1-f5e7-ee78-f931d10f9206",
+        "label": "Ada",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "a1ff9f75-cbad-9cca-1d5a-1143a22a66f4",
+        "label": "Yang bisa",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "765a1601-0250-8c64-e8b5-6de4b862419c",
+        "label": "Saya",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "a980c2d4-f976-d9ff-bbe0-822997f8cd37",
+        "label": "Bantu",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "a023a2bb-c563-bff2-934a-76c979a35983",
+    "lesson_id": "db1951a7-587a-f69f-8473-d7a2eb667ed9",
+    "kind": "sign_choice",
+    "prompt": "Mana video huruf V?",
+    "explanation": "Di video tim kami, ini huruf V.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "7794b1e6-d355-4cb5-74ba-ce3a89c0da1b",
+        "label": "Huruf V",
+        "pose_id": null,
+        "video_url": "/videos/huruf_v.mp4",
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "1951f306-1717-d475-cc9a-bd63bde62967",
+        "label": "Huruf W",
+        "pose_id": null,
+        "video_url": "/videos/huruf_w.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "10e25d14-5da6-b182-933b-35fc18b85660",
+        "label": "Huruf X",
+        "pose_id": null,
+        "video_url": "/videos/huruf_x.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "7b3e8a08-1df8-f12c-33f1-129a34ea13b0",
+        "label": "Huruf Y",
+        "pose_id": null,
+        "video_url": "/videos/huruf_y.mp4",
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "ff7cbc39-9375-dc9f-7e58-4f25c3fc091f",
+    "lesson_id": "68d60e08-3efc-9c5e-0c22-71fa7ce30b94",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: menanyakan kegiatan saat ini",
+    "explanation": "Kamu lagi apa?",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "74c1268a-f129-d63e-efb8-35dbde2e8cb9",
+        "label": "Kamu",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "f6523359-5d6d-2716-e00e-d7879f5cb59e",
+        "label": "Lagi",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "dc9fcb9f-fe9a-ca9a-bee4-93667409556a",
+        "label": "Apa",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "0e561ce5-f4db-ab53-c7c4-1c42aeefd653",
+    "lesson_id": "351cdb00-b2b3-716b-4d5f-8ada3c0a5a74",
+    "kind": "fill_blank",
+    "prompt": "Ketik huruf yang ada di video ini.",
+    "explanation": "Di video tim kami, ini huruf D.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_d.mp4",
+    "options": [
+      {
+        "id": "b8e31701-5c63-f7bb-94a7-023a6bb375df",
+        "label": "D",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "c1ddfd8b-c224-4dd9-708f-912e4735a1c6",
+        "label": "Huruf D",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "35a8782c-986a-ee62-b0cb-f351a9822e72",
+    "lesson_id": "b2c60b17-6fa1-e9cc-3de1-9281f0f25e77",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: menanyakan apakah seseorang perlu dibantu",
+    "explanation": "Kamu butuh bantuan?",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "80d135f6-02a2-2508-ab6d-74d666f6b187",
+        "label": "Kamu",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "7484d74c-7d7a-61e7-67b1-b44e38681609",
+        "label": "Butuh",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "e6e9a77b-46dd-0f3c-8844-d98a986c511d",
+        "label": "Bantuan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "41caac7e-2d55-bbc2-d22e-10a598bf4ac3",
+    "lesson_id": "dac12c24-aa31-3237-b427-f0c461fdd330",
+    "kind": "fill_blank",
+    "prompt": "Ketik huruf yang ada di video ini.",
+    "explanation": "Di video tim kami, ini huruf S.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_s.mp4",
+    "options": [
+      {
+        "id": "fd2a736a-773c-9a91-e166-600fdd17edf8",
+        "label": "S",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "d6a4d5cb-3614-3bce-53dc-d0e8fafcca4a",
+        "label": "Huruf S",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "88c4ba76-974a-75ce-0e50-2dfd6f5bd093",
+    "lesson_id": "db1951a7-587a-f69f-8473-d7a2eb667ed9",
+    "kind": "fill_blank",
+    "prompt": "Ketik huruf yang ada di video ini.",
+    "explanation": "Di video tim kami, ini huruf X.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_x.mp4",
+    "options": [
+      {
+        "id": "9140ba44-abbc-bcd5-4bbe-cb6337004fa2",
+        "label": "X",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "16e12671-1ac1-6b5f-0fee-d32c6917cb25",
+        "label": "Huruf X",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "974c8492-648f-6737-ad06-e7caa8537904",
+    "lesson_id": "439eabed-ae6e-5c5b-0ada-5afaa89ac837",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: menanyakan asal",
+    "explanation": "Kamu dari mana?",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "6f3de39f-8819-ced4-e4b2-c92efbbc2f8d",
+        "label": "Kamu",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "f9ab22f7-7231-6d2d-4d91-8a2bd51a03cc",
+        "label": "Dari",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "f937744f-5873-1d86-4700-8a05fde093c0",
+        "label": "Mana",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "a2221d6e-e88e-a773-7301-cf9e073bf1ad",
+    "lesson_id": "d6aeeec0-607b-66dd-a1df-0480e8a977e3",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: menjawab bahwa kabarmu baik",
+    "explanation": "Alhamdulillah, aku sehat",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "27d1b6b2-8fbd-bec4-fbf7-3a06b6ee71c6",
+        "label": "Alhamdulillah",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "845c9ed4-62f0-475e-75f9-c4fab6cf8642",
+        "label": "Saya",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "6688b200-bd5c-4f79-ed5d-7875a841cf8d",
+        "label": "Sehat",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "b0048dff-3682-37a8-075a-108d1cc7c120",
+    "lesson_id": "5d0fe94c-01f9-67d4-cb78-5f02af37a824",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: memperkenalkan diri",
+    "explanation": "Perkenalkan, nama aku …",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "a4f08c94-4e09-0b87-491a-69f421601ca0",
+        "label": "Perkenalkan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "57fdb65a-6579-9a7d-769d-b031cf60d3f6",
+        "label": "Nama",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "8e5224ce-63f9-333a-ce3f-173313bceed8",
+        "label": "Aku",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "badca637-ce31-8338-0fea-67663f40b578",
+    "lesson_id": "869432d8-082d-6c5c-c8c4-039abead669f",
+    "kind": "fill_blank",
+    "prompt": "Ketik huruf yang ada di video ini.",
+    "explanation": "Di video tim kami, ini huruf N.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_n.mp4",
+    "options": [
+      {
+        "id": "4b368f47-08d2-3b09-557f-0a5fcf341f7e",
+        "label": "N",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "95a78cee-4a25-c6d2-82c3-636f0df234f2",
+        "label": "Huruf N",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "db89164e-ee2d-ec65-a04e-04dde71516d1",
+    "lesson_id": "98d68362-bec9-c040-84d8-7a070e3a4a64",
+    "kind": "fill_blank",
+    "prompt": "Ketik huruf yang ada di video ini.",
+    "explanation": "Di video tim kami, ini huruf I.",
+    "pose_id": null,
+    "video_url": "/videos/huruf_i.mp4",
+    "options": [
+      {
+        "id": "54c363ac-56e3-7f5d-884d-95af2f71b80e",
+        "label": "I",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "0c6255b5-8bc8-5575-5ae7-8238376dbe4e",
+        "label": "Huruf I",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "fcb21af5-0cd8-225b-8b69-4ec096271591",
+    "lesson_id": "68d60e08-3efc-9c5e-0c22-71fa7ce30b94",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: memberi tahu bahwa kamu sedang makan",
+    "explanation": "Aku lagi makan",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "2a4bd679-f5fd-646f-b0db-d634d2849c15",
+        "label": "Aku",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "5de8b155-3b78-e6e8-44ca-14de8c8358d0",
+        "label": "Lagi",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "3573f9ba-702e-0e77-e98a-2b271a219300",
+        "label": "Makan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "66e9f94c-a6f5-c8d7-64a5-baafe333866a",
+    "lesson_id": "439eabed-ae6e-5c5b-0ada-5afaa89ac837",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: menunjukkan bahwa kamu senang bertemu",
+    "explanation": "Senang bertemu dengan kamu",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "d9325030-48cf-97e7-839a-30a9505416c5",
+        "label": "Senang",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "e6d23bd7-40a2-d2b8-a431-a2f467841faa",
+        "label": "Bertemu",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "c091d095-d4f0-4f5e-edfb-bc059e719c65",
+        "label": "Dengan kamu",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "7be4df5c-7df3-72bf-3fe6-eb3776d16975",
+    "lesson_id": "b2c60b17-6fa1-e9cc-3de1-9281f0f25e77",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: meminta bantuan",
+    "explanation": "Tolong bantu saya",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "3b7ceca7-2398-7e44-8572-b0056f69f82f",
+        "label": "Tolong",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "42481fb6-6c73-25b1-b507-41ae5280a3e8",
+        "label": "Bantu",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "62d59657-4962-54f5-3421-14d751dd1928",
+        "label": "Saya",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "bf8b0ebc-7dc1-bcee-f9d7-6a91575dee8b",
+    "lesson_id": "5d0fe94c-01f9-67d4-cb78-5f02af37a824",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: menanyakan nama",
+    "explanation": "Nama kamu siapa?",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "ee4b5ff5-31aa-df73-c42e-2c7bc06751fe",
+        "label": "Nama",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "b4a6e000-bce2-831c-2c54-d94c3a71a530",
+        "label": "Kamu",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "7f9d7ab1-5138-746a-f1a9-a8bb2b406a4f",
+        "label": "Siapa",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "dcdb9d9e-5183-bd6f-7f5d-ee3fe61d170f",
+    "lesson_id": "68d60e08-3efc-9c5e-0c22-71fa7ce30b94",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: mengajak belajar bersama",
+    "explanation": "Mari kita belajar bersama",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "db683b4d-cdc8-15a7-d4fd-f204091b8bb9",
+        "label": "Mari",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "bd4db359-28f8-2a2e-dd79-6bbdb8457124",
+        "label": "Kita",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "3469b102-3ceb-5670-b835-2e4a2eb8ae70",
+        "label": "Belajar",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "73396578-b25f-8f91-383b-7bb9faaed909",
+        "label": "Bersama",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "f54e2cc7-771e-108b-a70c-db5d4c228bf7",
+    "lesson_id": "d6aeeec0-607b-66dd-a1df-0480e8a977e3",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: memberi tahu bahwa kamu siap mendengarkan",
+    "explanation": "Kalau ada masalah, cerita aja",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "3932c572-e68d-d55b-11f7-573c65dceea9",
+        "label": "Kalau",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "ce9160da-66c5-9fcb-6249-9a869c03b49d",
+        "label": "Ada",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "4d6045e3-67e4-4064-7267-61d2326a1e6d",
+        "label": "Masalah",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "2db9297f-5a38-f74c-d54b-714e952414cf",
+        "label": "Cerita",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "78e49fbc-7f72-87c6-043a-caf07242ae40",
+        "label": "Saja",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "77046843-197b-6283-ba05-3a424090f17a",
+    "lesson_id": "68d60e08-3efc-9c5e-0c22-71fa7ce30b94",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: berpamitan",
+    "explanation": "Sampai jumpa lagi",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "98248597-c098-2516-fb27-d64cc042dbbe",
+        "label": "Sampai",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "1486d625-2f2a-cfbf-2776-6134e60b22fa",
+        "label": "Jumpa",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "b38c5817-e881-82c7-77e5-3cd17eed1f0a",
+        "label": "Lagi",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "84953882-02d5-5126-3d36-f9ea4bcf3cf6",
+    "lesson_id": "439eabed-ae6e-5c5b-0ada-5afaa89ac837",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: mengajak berteman",
+    "explanation": "Apakah boleh kita berteman?",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "4423432d-9c75-dfa0-0279-9dadd8868cf9",
+        "label": "Apakah",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "5c8d9968-0fa2-3d36-ad55-e27018decb51",
+        "label": "Boleh",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "feaaee18-9689-01bb-fb00-2ed796615a04",
+        "label": "Kita",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "617fef37-ef8e-2c04-264a-90fd1239599e",
+        "label": "Berteman",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "8504a18e-82d7-9fbd-5c70-24b4af964471",
+    "lesson_id": "b2c60b17-6fa1-e9cc-3de1-9281f0f25e77",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: meminta izin meminjam",
+    "explanation": "Boleh saya pinjam sebentar?",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "e8f7b03e-e453-7b88-5835-87d06e588ea2",
+        "label": "Boleh",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "939c761c-7a9e-1030-47a1-17999b4111ea",
+        "label": "Saya",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "77b12d3f-0ac0-80d9-7c05-4b7dae642095",
+        "label": "Pinjam",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "57504ec6-f4e3-521d-f3fd-b985bd19b4aa",
+        "label": "Sebentar",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "850348aa-16dc-c771-336f-c08f12e440fe",
+    "lesson_id": "68d60e08-3efc-9c5e-0c22-71fa7ce30b94",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: melepas seseorang yang akan pergi",
+    "explanation": "Dah, hati-hati di jalan",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "4f3301ff-f26c-a10b-d60d-a3f3d2365f18",
+        "label": "Dah",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "bb12e63b-d35b-aaf0-7b58-654a18250101",
+        "label": "Hati-hati",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "4b0f435e-2c6b-8c78-fe22-ed256f118f0a",
+        "label": "Di jalan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "b4ff0896-8635-aa7c-5b8e-03d50e4a07fe",
+    "lesson_id": "b2c60b17-6fa1-e9cc-3de1-9281f0f25e77",
+    "kind": "ordering",
+    "prompt": "Urutkan seperti di video: mengajak mengerjakan sesuatu bersama",
+    "explanation": "Kita kerjakan bersama-sama",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "f8f44362-e30c-f01a-373d-79ef3cf9ce3f",
+        "label": "Kita",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "448511c7-7d2c-446e-1711-94b89a59cac2",
+        "label": "Kerjakan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "8f0f151e-89b3-5d89-1c62-79b3392be574",
+        "label": "Bersama-sama",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "42c31c73-300d-db67-9e5f-997a60f654cb",
+    "lesson_id": "68d60e08-3efc-9c5e-0c22-71fa7ce30b94",
+    "kind": "matching",
+    "prompt": "Pasangkan kegunaan dengan kalimatnya",
+    "explanation": "Lihat lagi kartunya kalau ada yang tertukar.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "a6863a6b-8a48-8701-9047-9c86990dfb4d",
+        "label": "Kamu lagi apa?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Menanyakan kegiatan saat ini",
+        "is_correct": false
+      },
+      {
+        "id": "6617c63f-9aed-2438-8459-62b672ecb671",
+        "label": "Aku lagi makan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Memberi tahu bahwa kamu sedang makan",
+        "is_correct": false
+      },
+      {
+        "id": "ae7ddd0c-620c-7a96-b831-f6fc26828cc2",
+        "label": "Mari kita belajar bersama",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Mengajak belajar bersama",
+        "is_correct": false
+      },
+      {
+        "id": "3ad14b7e-1d7e-43b2-c99c-33bd2514b1f4",
+        "label": "Sampai jumpa lagi",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Berpamitan",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "50a07e38-96c2-511f-69a6-5a18d70e956f",
+    "lesson_id": "d080f04b-87b2-5a51-3265-c5a3514d0a34",
+    "kind": "matching",
+    "prompt": "Pasangkan kegunaan dengan kalimatnya",
+    "explanation": "Lihat lagi kartunya kalau ada yang tertukar.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "a6f830b7-4434-5655-fba3-3c23ef8c1d90",
+        "label": "Aku tidak mengerti",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Memberi tahu bahwa kamu belum paham",
+        "is_correct": false
+      },
+      {
+        "id": "3c3c713b-add0-f1fc-2eb2-913cbb208dbc",
+        "label": "Tolong ulangi",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Meminta seseorang mengulang",
+        "is_correct": false
+      },
+      {
+        "id": "d2861943-be4d-7354-61a6-91cfd907f02e",
+        "label": "Ada yang bisa saya bantu?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Menawarkan bantuan",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "89e8f32f-9f25-f0e5-286c-a7b5154c1096",
+    "lesson_id": "d6aeeec0-607b-66dd-a1df-0480e8a977e3",
+    "kind": "matching",
+    "prompt": "Pasangkan kegunaan dengan kalimatnya",
+    "explanation": "Lihat lagi kartunya kalau ada yang tertukar.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "66bc28a1-1a17-8daf-be55-34b29a57a968",
+        "label": "Bagaimana hari kamu?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Menanyakan hari seseorang",
+        "is_correct": false
+      },
+      {
+        "id": "96e6df82-eedd-21b8-6f1d-b943a15f68a0",
+        "label": "Alhamdulillah, aku sehat",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Menjawab bahwa kabarmu baik",
+        "is_correct": false
+      },
+      {
+        "id": "20c25a9e-0687-06a2-295d-9838050e3fa3",
+        "label": "Kalau ada masalah, cerita aja",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Memberi tahu bahwa kamu siap mendengarkan",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "937a7bac-63b0-ec0c-5625-1bf3937dddc7",
+    "lesson_id": "5d0fe94c-01f9-67d4-cb78-5f02af37a824",
+    "kind": "matching",
+    "prompt": "Pasangkan kegunaan dengan kalimatnya",
+    "explanation": "Lihat lagi kartunya kalau ada yang tertukar.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "289ed849-8104-5ab3-dc79-d0ff93ab82df",
+        "label": "Halo, apa kabar?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Menyapa dan menanyakan kabar",
+        "is_correct": false
+      },
+      {
+        "id": "74bfe816-55ae-afba-cb9e-f9c3822bc426",
+        "label": "Perkenalkan, nama aku …",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Memperkenalkan diri",
+        "is_correct": false
+      },
+      {
+        "id": "34df4e06-c6fe-77dd-ba4c-d4c272abaf39",
+        "label": "Nama kamu siapa?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Menanyakan nama",
+        "is_correct": false
+      },
+      {
+        "id": "aad569f9-f1c5-1f4d-204e-3d08242e84c4",
+        "label": "Salam kenal",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Diucapkan setelah berkenalan",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "bf0d4e2e-ed50-6de2-6b67-221ca6138aa1",
+    "lesson_id": "439eabed-ae6e-5c5b-0ada-5afaa89ac837",
+    "kind": "matching",
+    "prompt": "Pasangkan kegunaan dengan kalimatnya",
+    "explanation": "Lihat lagi kartunya kalau ada yang tertukar.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "889fdc4e-5b2a-8ea3-050a-72aac88e746a",
+        "label": "Saya berasal dari Jakarta",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Menyebut kota asal",
+        "is_correct": false
+      },
+      {
+        "id": "06bbdf6c-493e-5476-55e0-b2396ba218b4",
+        "label": "Kamu dari mana?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Menanyakan asal",
+        "is_correct": false
+      },
+      {
+        "id": "179ed8d1-db0d-9284-ec2c-6aba9db49676",
+        "label": "Senang bertemu dengan kamu",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Menunjukkan bahwa kamu senang bertemu",
+        "is_correct": false
+      },
+      {
+        "id": "44cd3ece-8474-b559-c12f-c1ba20ee4872",
+        "label": "Apakah boleh kita berteman?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Mengajak berteman",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "fed51e85-7717-597b-0a40-c005a88a5acb",
+    "lesson_id": "b2c60b17-6fa1-e9cc-3de1-9281f0f25e77",
+    "kind": "matching",
+    "prompt": "Pasangkan kegunaan dengan kalimatnya",
+    "explanation": "Lihat lagi kartunya kalau ada yang tertukar.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "67537b12-eb50-f948-9cd5-fd42b08f9bdd",
+        "label": "Ada yang bisa saya bantu?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Menawarkan bantuan",
+        "is_correct": false
+      },
+      {
+        "id": "0571699a-95dc-80e0-485a-a4edccdf6587",
+        "label": "Tolong bantu saya",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Meminta bantuan",
+        "is_correct": false
+      },
+      {
+        "id": "602ffce3-fbd4-2fa2-ae8e-a380769690d0",
+        "label": "Boleh saya pinjam sebentar?",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Meminta izin meminjam",
+        "is_correct": false
+      },
+      {
+        "id": "76be824e-8873-c9d0-4e03-e34bbc1e1795",
+        "label": "Kita kerjakan bersama-sama",
+        "pose_id": null,
+        "video_url": null,
+        "description": "Mengajak mengerjakan sesuatu bersama",
+        "is_correct": false
       }
     ]
   },

@@ -7,7 +7,7 @@ export function LessonStages({ title, stages, current }: { title: string; stages
   return (
     <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
       <p className="font-semibold">{title}</p>
-      <ol className="flex gap-1.5">
+      <ol className="flex flex-wrap gap-1.5">
         {stages.map((stage, i) => (
           <li
             key={stage}

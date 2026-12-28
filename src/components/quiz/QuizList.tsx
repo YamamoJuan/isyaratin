@@ -1,24 +1,92 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarCheck, Camera, ChevronRight, CircleCheck, Layers, Lock, Shuffle } from "lucide-react";
+import { CalendarCheck, Camera, ChevronDown, ChevronRight, CircleCheck, Layers, Lock, Shuffle } from "lucide-react";
 import { WhenReady } from "@/components/learning/WhenReady";
 import { Card } from "@/components/ui/feedback";
-import { cardsToReview, lessonsOf, lockedBy, type QuizScore } from "@/lib/learning";
+import { cardsToReview, courseStatus, lessonsOf, lockedBy, nextUp, type Progress, type QuizScore } from "@/lib/learning";
+import type { LmsCourse } from "@/types/lms";
 import { cn } from "@/lib/utils";
 
 const lastScore = (score?: QuizScore) => score && `Terakhir ${score.correct} dari ${score.total} benar`;
+
+interface QuizPackage {
+  title: string;
+  href: string;
+  /** What has to be done first, or null when the quiz is open. */
+  lock: string | null;
+  tried: boolean;
+  passed: boolean;
+  /** The latest result, or how many questions wait. */
+  note: string;
+}
+
+/** The quizzes of a course: one per lesson, then the final quiz. */
+function packagesOf(course: LmsCourse, progress: Progress): QuizPackage[] {
+  const lessons = lessonsOf(course).filter((lesson) => lesson.quiz_questions.length > 0);
+  if (lessons.length === 0) return [];
+  const { lessonsDone, finalQuizPassed } = courseStatus(course, progress);
+  return [
+    ...lessons.map((lesson) => {
+      const blocker = lockedBy(course, lesson, progress.completedLessonIds);
+      return {
+        title: lesson.title,
+        href: `/kuis/${lesson.slug}`,
+        lock: blocker && `Selesaikan “${blocker.title}” dulu`,
+        tried: Boolean(progress.quizScores[lesson.id]),
+        passed: progress.passedQuizIds.includes(lesson.id),
+        note: lastScore(progress.quizScores[lesson.id]) ?? `${lesson.quiz_questions.length} soal`,
+      };
+    }),
+    {
+      title: "Kuis akhir",
+      href: `/kuis/akhir-${course.slug}`,
+      lock: lessonsDone ? null : "Selesaikan semua pelajaran dulu",
+      tried: Boolean(progress.quizScores[course.id]),
+      passed: finalQuizPassed,
+      note: lastScore(progress.quizScores[course.id]) ?? "Campuran semua materi kursus",
+    },
+  ];
+}
+
+function PackageRow({ title, href, lock, passed, note }: QuizPackage) {
+  const Icon = lock ? Lock : passed ? CircleCheck : ChevronRight;
+  const look = "flex min-h-16 items-center gap-4 rounded-2xl px-4 py-3";
+  const row = (
+    <>
+      <span className="min-w-0 flex-1">
+        <span className="block font-semibold">{title}</span>
+        <span className="block text-sm">{lock ? `Terkunci. ${lock}.` : passed ? `Lulus. ${note}` : note}</span>
+      </span>
+      <Icon className="h-6 w-6 shrink-0" aria-hidden="true" />
+    </>
+  );
+  if (lock) return <div className={cn(look, "bg-mist text-ink-soft")}>{row}</div>;
+  return (
+    <Link
+      href={href}
+      className={cn(
+        look,
+        "border transition-colors hover:border-primary",
+        passed ? "border-good-soft bg-good-soft text-good" : "border-line"
+      )}
+    >
+      {row}
+    </Link>
+  );
+}
 
 export function QuizList() {
   return (
     <WhenReady>
       {({ courses, progress }) => {
+        const current = nextUp(courses, progress)?.course;
         const cards = cardsToReview(courses, progress).length;
         const activities = [
           { href: "/kuis/harian", icon: CalendarCheck, look: "bg-tangerine", title: "Tantangan harian", text: progress.stats?.challenge_done ? "Sudah lulus hari ini" : "5 soal, berganti setiap hari" },
           { href: "/kuis/semua", icon: Shuffle, look: "bg-lime", title: "Kuis campuran", text: lastScore(progress.quizScores.mixed) ?? "10 soal dari semua materi" },
           { href: "/kartu", icon: Layers, look: "bg-lavender", title: "Ulas kartu", text: cards ? `${cards} kartu dari pelajaranmu` : "Terbuka setelah pelajaran pertama" },
-          { href: "/praktik", icon: Camera, look: "bg-accent-soft", title: "Coba kamera", text: "Eksperimental, tidak dinilai" },
+          { href: "/praktik", icon: Camera, look: "bg-accent-soft", title: "Coba kamera", text: "Angka 1 sampai 5, tidak dinilai" },
         ];
         return (
           <div className="mx-auto max-w-5xl px-5 py-6 sm:py-12">
@@ -40,51 +108,34 @@ export function QuizList() {
               ))}
             </ul>
 
-            <h2 className="mt-12 text-heading">Per pelajaran</h2>
+            <h2 className="mt-12 text-heading">Paket kuis</h2>
             <div className="mt-4 grid items-start gap-6 md:grid-cols-2">
               {courses
-                .filter((course) => lessonsOf(course).some((l) => l.quiz_questions.length > 0))
-                .map((course) => (
+                .map((course) => ({ course, packages: packagesOf(course, progress) }))
+                .filter(({ packages }) => packages.length > 0)
+                .map(({ course, packages }) => (
                   <Card key={course.id}>
-                    <h3 className="font-bold">{course.title}</h3>
-                    <ul className="mt-2 divide-y divide-line">
-                      {lessonsOf(course)
-                        .filter((lesson) => lesson.quiz_questions.length > 0)
-                        .map((lesson) => {
-                          const locked = lockedBy(course, lesson, progress.completedLessonIds) !== null;
-                          const Icon = locked ? Lock : progress.passedQuizIds.includes(lesson.id) ? CircleCheck : ChevronRight;
-                          const row = (
-                            <>
-                              <span className="flex-1">
-                                <span className="block font-semibold">{lesson.title}</span>
-                                <span className="text-sm text-ink-soft">
-                                  {locked
-                                    ? "Terkunci"
-                                    : lastScore(progress.quizScores[lesson.id]) ?? `${lesson.quiz_questions.length} soal`}
-                                </span>
-                              </span>
-                              <Icon
-                                className={cn("h-6 w-6 shrink-0 text-ink-soft", Icon === CircleCheck && "text-good")}
-                                aria-hidden="true"
-                              />
-                            </>
-                          );
-                          return (
-                            <li key={lesson.id}>
-                              {locked ? (
-                                <div className="flex items-center gap-4 py-3 opacity-60">{row}</div>
-                              ) : (
-                                <Link
-                                  href={`/kuis/${lesson.slug}`}
-                                  className="-mx-3 flex items-center gap-4 rounded-xl px-3 py-3 transition-colors hover:bg-mist"
-                                >
-                                  {row}
-                                </Link>
-                              )}
-                            </li>
-                          );
-                        })}
-                    </ul>
+                    <details
+                      open={course === current || (packages.some((p) => p.tried) && !packages.every((p) => p.passed))}
+                      className="group"
+                    >
+                      <summary className="-m-2 flex cursor-pointer list-none items-center gap-4 rounded-2xl p-2 hover:bg-mist [&::-webkit-details-marker]:hidden">
+                        <div className="min-w-0 flex-1">
+                          <h3 className="text-heading">{course.title}</h3>
+                          <span className="text-sm text-ink-soft">
+                            {packages.filter((p) => p.passed).length} dari {packages.length} kuis lulus
+                          </span>
+                        </div>
+                        <ChevronDown className="h-6 w-6 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+                      </summary>
+                      <ul className="mt-4 space-y-2">
+                        {packages.map((item) => (
+                          <li key={item.href}>
+                            <PackageRow {...item} />
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
                   </Card>
                 ))}
             </div>

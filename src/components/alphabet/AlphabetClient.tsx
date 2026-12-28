@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { Unverified } from "@/components/ui/feedback";
+import { useLearning } from "@/lib/context/LearningContext";
 import { SignMedia } from "@/components/ui/SignMedia";
 import { LETTERS } from "@/lib/data/alphabet";
 import { cn } from "@/lib/utils";
@@ -13,6 +14,7 @@ const stepFrom = (now: string, step: number) =>
 
 export function AlphabetClient() {
   const [letter, setLetter] = useState("A");
+  const packages = useLearning().courses.find((course) => course.slug === "abjad");
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -70,6 +72,7 @@ export function AlphabetClient() {
               <ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
             </Button>
           </div>
+          {packages && <ButtonLink href={`/kursus/${packages.slug}`}>Belajar per paket</ButtonLink>}
           <Unverified what="Rekaman tim" />
         </div>
       </div>

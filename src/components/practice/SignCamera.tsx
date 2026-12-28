@@ -18,8 +18,8 @@ export interface HeldSign {
 }
 
 export interface SignCameraProps {
-  /** The sign to make now. Changing it keeps the camera on and starts checking the new sign. */
-  target: { label: ShapeLabel; name: string };
+  /** The sign to make now. Changing it keeps the camera on and starts checking the new sign. No label: only a mirror. */
+  target: { label: ShapeLabel | null; name: string };
   /** Called once per target, when the sign was held correctly for HOLD_MS. */
   onHeld: (held: HeldSign) => void;
 }
@@ -63,7 +63,10 @@ export function SignCamera({
   target,
   onHeld,
   attempt = 0,
+  detect = true,
 }: SignCameraProps & {
+  /** False when none of the signs to come can be checked, so the hand detector need not load. */
+  detect?: boolean;
   /** Another number checks the same sign again. */
   attempt?: number;
 }) {
@@ -105,13 +108,14 @@ export function SignCamera({
     if (phase === "on" || problem) boxRef.current?.scrollIntoView({ block: "nearest" });
   }, [phase, problem, target.label, attempt]);
 
+  const checked = target.label !== null;
   const { title, text } = words(view, target.name);
 
   // Screen readers get only what stays for a moment.
   useEffect(() => {
-    const timer = setTimeout(() => setSpoken(phase === "on" ? [title, text].filter(Boolean).join(". ") : ""), 700);
+    const timer = setTimeout(() => setSpoken(phase === "on" && checked ? [title, text].filter(Boolean).join(". ") : ""), 700);
     return () => clearTimeout(timer);
-  }, [phase, title, text]);
+  }, [phase, checked, title, text]);
 
   const closeCamera = (reason: CameraProblem | null) => {
     cameraRef.current?.abort();
@@ -133,15 +137,16 @@ export function SignCamera({
         signal: controller.signal,
         onStream: () => setPhase("opening"),
         onLost: closeCamera,
-        onHands: (result, time) => {
+        onHands: detect ? (result, time) => {
           const { videoWidth, videoHeight } = videoRef.current!;
           const { target, onHeld } = propsRef.current;
           setAspect(videoWidth / videoHeight);
+          if (!target.label) return;
           const frame = toFrame(result, time);
           const { view, held } = trackerRef.current(frame, judgeShape(target.label, frame.hands, videoWidth / videoHeight));
           show(view);
           if (held) onHeld({ image_width: videoWidth, image_height: videoHeight, frames: held });
-        },
+        } : undefined,
       });
       if (!controller.signal.aborted) setPhase("on");
     } catch (error) {
@@ -159,16 +164,23 @@ export function SignCamera({
     <div ref={boxRef} className="flex scroll-mb-20 scroll-mt-3 flex-col gap-3">
       <div
         // The box has the shape of the picture, which is upright on a phone.
-        style={{ aspectRatio: aspect, width: `min(100%, ${55 * aspect}svh)` }}
+        style={{ aspectRatio: aspect, width: `min(100%, ${(checked ? 55 : 40) * aspect}svh)` }}
         className={cn(
           "relative mx-auto overflow-hidden rounded-3xl bg-ink text-white ring-4 transition-shadow duration-300",
-          on ? ring : "ring-transparent"
+          on && checked ? ring : "ring-transparent"
         )}
       >
         {/* Mirrored for the viewer only. MediaPipe reads the unmirrored picture. */}
         <div className={cn("absolute inset-0 -scale-x-100", !on && "invisible")}>
-          <video ref={videoRef} muted playsInline className="h-full w-full object-contain" aria-label="Gambar kameramu" />
-          <canvas ref={canvasRef} className="absolute inset-0 h-full w-full object-contain" aria-hidden="true" />
+          <video
+            ref={videoRef}
+            muted
+            playsInline
+            onLoadedMetadata={({ currentTarget: { videoWidth, videoHeight } }) => setAspect(videoWidth / videoHeight)}
+            className="h-full w-full object-contain"
+            aria-label="Gambar kameramu"
+          />
+          <canvas ref={canvasRef} hidden={!checked} className="absolute inset-0 h-full w-full object-contain" aria-hidden="true" />
         </div>
         {on ? (
           <button
@@ -188,14 +200,14 @@ export function SignCamera({
               <VideoOff className="h-8 w-8" aria-hidden="true" />
             )}
             <p className="font-semibold">
-              {phase === "asking" ? "Pilih Izinkan di browser" : phase === "opening" ? "Menyiapkan pendeteksi tangan" : "Kamera mati"}
+              {phase === "asking" ? "Pilih Izinkan di browser" : phase === "opening" ? (detect ? "Menyiapkan pendeteksi tangan" : "Membuka kamera") : "Kamera mati"}
             </p>
-            <p>Jarimu diperiksa otomatis. Video tetap di perangkatmu.</p>
+            <p>{checked ? "Jarimu diperiksa otomatis." : "Kamera ini hanya cermin."} Video tetap di perangkatmu.</p>
           </div>
         )}
       </div>
 
-      {on && (
+      {on && checked && (
         <div data-status={view.status} className={cn("flex min-h-28 items-center gap-4 rounded-3xl px-5 py-3", panel)}>
           <Icon key={view.status} className="h-10 w-10 shrink-0 animate-pop" aria-hidden="true" />
           <div className="min-w-0 grow">
@@ -224,7 +236,7 @@ export function SignCamera({
         )}
       </div>
       {phase === "off" && (
-        <Button onClick={openCamera} className="self-stretch sm:self-center">
+        <Button variant={checked ? "primary" : "secondary"} onClick={openCamera} className="self-stretch sm:self-center">
           <Camera className="h-5 w-5" aria-hidden="true" />
           Nyalakan kamera
         </Button>

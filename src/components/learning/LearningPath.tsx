@@ -66,10 +66,10 @@ function lessonStops(course: LmsCourse, progress: Progress, moduleIndex: number,
   });
 }
 
-/** The two stops every course ends with. */
+/** What every course ends with: its final quiz, then its practical assessment when it has one. */
 function finalStops(course: LmsCourse, progress: Progress): Stop[] {
   const { lessonsDone, finalQuizPassed, assessmentOpen, completed } = courseStatus(course, progress);
-  return [
+  const stops: Stop[] = [
     {
       key: "quiz",
       title: "Kuis akhir",
@@ -82,20 +82,23 @@ function finalStops(course: LmsCourse, progress: Progress): Stop[] {
           : "Terbuka setelah semua pelajaran",
       href: lessonsDone ? `/kuis/akhir-${course.slug}` : undefined,
     },
-    {
+  ];
+  if (course.assessment) {
+    stops.push({
       key: "assessment",
       title: "Ujian praktik",
       icon: completed ? Check : Camera,
       state: completed ? "done" : assessmentOpen ? "current" : "locked",
       note: completed
         ? "Lulus"
-        : assessmentOpen && course.assessment?.integration_status !== "ready"
+        : assessmentOpen && course.assessment.integration_status !== "ready"
           ? "Terbuka, menunggu penilaian kamera"
           : "Syarat terakhir untuk menyelesaikan kursus",
       // Always readable: it explains what is still missing.
       href: `/ujian/${course.slug}`,
-    },
-  ];
+    });
+  }
+  return stops;
 }
 
 function StopRow({ stop, index }: { stop: Stop; index: number }) {
@@ -204,7 +207,7 @@ interface Props {
   preview?: boolean;
 }
 
-/** The way through a course: its lessons, the final quiz and the practical assessment. */
+/** The way through a course: its lessons, the final quiz and the practical assessment, if any. */
 export function LearningPath({ course, progress, preview }: Props) {
   const next = nextUp([course], progress);
   const chapters = course.modules
@@ -219,7 +222,9 @@ export function LearningPath({ course, progress, preview }: Props) {
   chapters.push({
     key: "final",
     title: "Evaluasi dan penguasaan",
-    text: "Kursus selesai setelah ujian praktik lulus.",
+    text: course.assessment
+      ? "Kursus selesai setelah ujian praktik lulus."
+      : "Kursus selesai setelah semua latihan dan kuis akhir lulus.",
     look: "bg-mist",
     stops: finalStops(course, progress),
   });

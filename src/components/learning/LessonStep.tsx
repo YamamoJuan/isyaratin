@@ -11,11 +11,6 @@ import { getHandPose } from "@/lib/data/handPoses";
 import type { LessonContentBlock } from "@/types/lms";
 import { cn } from "@/lib/utils";
 
-const TYPES = ["gesture_3d", "video_embed", "text", "true_false", "matching", "practice"];
-
-/** The parts of a lesson this app can show. */
-export const stepsOf = (contents: LessonContentBlock[]) => contents.filter((c) => TYPES.includes(c.content_type));
-
 /** Steps with a question; the others can be passed right away. */
 export const needsAnswer = (step: LessonContentBlock) => ["true_false", "matching"].includes(step.content_type);
 

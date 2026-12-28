@@ -10,6 +10,7 @@ import { SignMedia } from "@/components/ui/SignMedia";
 import { StepHeading } from "@/components/ui/StepHeading";
 import { useAuth } from "@/lib/context/AuthContext";
 import { useLearning } from "@/lib/context/LearningContext";
+import { youTubeClip } from "@/lib/signVideo";
 import type { LearningCard } from "@/types/lms";
 import { cn } from "@/lib/utils";
 
@@ -34,6 +35,8 @@ export function CardDeck({ cards, close, from = 0, to = 100, above, onDone }: Pr
   const [flipped, setFlipped] = useState(false);
   const [known, setKnown] = useState<Record<string, boolean>>({});
   const card = cards[index];
+  // YouTube's player has its own buttons and shows the sentence, so it cannot be the front of a card that turns.
+  const clip = youTubeClip(card.video_url) !== null;
   const understoodSoFar = Object.values(known).filter(Boolean).length;
 
   const go = (next: number) => {
@@ -72,7 +75,7 @@ export function CardDeck({ cards, close, from = 0, to = 100, above, onDone }: Pr
           ) : (
             <Button className="flex-1 sm:max-w-sm" onClick={() => setFlipped(true)}>
               <RotateCw className="h-5 w-5" aria-hidden="true" />
-              Balik kartu
+              {clip ? "Lihat artinya" : "Balik kartu"}
             </Button>
           )}
         </div>
@@ -101,39 +104,51 @@ export function CardDeck({ cards, close, from = 0, to = 100, above, onDone }: Pr
           </p>
         )}
         {/* A new element per card, so the next one does not turn back and show its answer. */}
-        <div key={card.id} className="flip mt-4 animate-rise">
-          <button
-            type="button"
-            onClick={() => setFlipped(!flipped)}
-            aria-label={flipped ? "Lihat sisi depan" : "Lihat sisi belakang"}
-            aria-describedby="card-face"
-            className={cn("relative block h-[46dvh] min-h-72 w-full rounded-3xl", flipped && "flip-back")}
-          >
-            <span className={FACE} aria-hidden="true">
-              {card.pose_id || card.video_url ? (
-                <>
-                  <SignMedia poseId={card.pose_id} videoUrl={card.video_url} alt="" className="min-h-0 flex-1 rounded-none" />
-                  <span className="p-4 font-semibold">Apa yang kamu ingat tentang bentuk ini?</span>
-                </>
-              ) : (
-                <span className="flex flex-1 flex-col items-center justify-center bg-lavender-soft p-6 text-center">
-                  <span className="text-display">{card.term}</span>
-                  <span className="mt-3 text-ink-soft">Apa artinya?</span>
-                </span>
-              )}
-            </span>
-            <span
-              className={cn(FACE, "flip-back items-center justify-center bg-lime-soft p-6 text-center")}
-              aria-hidden="true"
+        {clip && (
+          <div key={card.id} className="mt-4 animate-rise">
+            <SignMedia poseId={null} videoUrl={card.video_url} alt={card.term} />
+            <div className={cn("mt-4 rounded-3xl p-5 transition-colors", flipped ? "bg-lime-soft" : "bg-lavender-soft")}>
+              <p className="text-heading">{card.term}</p>
+              <p className="mt-1">{flipped ? card.meaning : "Kapan kalimat ini dipakai?"}</p>
+              {flipped && card.note && <p className="mt-2 text-sm text-ink-soft">{card.note}</p>}
+            </div>
+          </div>
+        )}
+        {!clip && (
+          <div key={card.id} className="flip mt-4 animate-rise">
+            <button
+              type="button"
+              onClick={() => setFlipped(!flipped)}
+              aria-label={flipped ? "Lihat sisi depan" : "Lihat sisi belakang"}
+              aria-describedby="card-face"
+              className={cn("relative block h-[46dvh] min-h-72 w-full rounded-3xl", flipped && "flip-back")}
             >
-              <span className="text-title">{card.term}</span>
-              <span className="mt-3 text-lg">{card.meaning}</span>
-              {card.note && <span className="mt-4 text-sm text-ink-soft">{card.note}</span>}
-            </span>
-          </button>
-        </div>
+              <span className={FACE} aria-hidden="true">
+                {card.pose_id || card.video_url ? (
+                  <>
+                    <SignMedia poseId={card.pose_id} videoUrl={card.video_url} alt="" className="min-h-0 flex-1 rounded-none" />
+                    <span className="p-4 font-semibold">{card.video_url ? "Isyarat apa ini?" : "Apa yang kamu ingat tentang bentuk ini?"}</span>
+                  </>
+                ) : (
+                  <span className="flex flex-1 flex-col items-center justify-center bg-lavender-soft p-6 text-center">
+                    <span className="text-display">{card.term}</span>
+                    <span className="mt-3 text-ink-soft">Apa artinya?</span>
+                  </span>
+                )}
+              </span>
+              <span
+                className={cn(FACE, "flip-back items-center justify-center bg-lime-soft p-6 text-center")}
+                aria-hidden="true"
+              >
+                <span className="text-title">{card.term}</span>
+                <span className="mt-3 text-lg">{card.meaning}</span>
+                {card.note && <span className="mt-4 text-sm text-ink-soft">{card.note}</span>}
+              </span>
+            </button>
+          </div>
+        )}
         <p id="card-face" role="status" className="sr-only">
-          {flipped ? `${card.term}: ${card.meaning}. ${card.note}` : card.pose_id ? "Gambar tangan" : card.term}
+          {flipped ? `${card.term}: ${card.meaning}. ${card.note}` : !clip && (card.pose_id || card.video_url) ? "Gambar tangan" : card.term}
         </p>
         <Unverified what="Materi contoh" className="mt-4 text-center" />
       </div>

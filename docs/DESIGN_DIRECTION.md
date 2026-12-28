@@ -11,6 +11,8 @@ Juru isyarat berdiri di depan latar polos yang kontras supaya tangannya mudah di
 
 Tidak ada gambar tangan di luar panggung, dan tidak ada panggung tanpa tangan.
 
+Kalimat utama situs: **satu isyarat setiap hari**.
+
 ## Prinsip
 
 1. **Satu layar, satu tindakan utama.** Hanya satu tombol hijau per layar.
@@ -67,7 +69,7 @@ Tidak ada huruf kapital semua, huruf mono, atau label kecil di atas judul.
 | Komponen | Perilaku |
 |---|---|
 | `Button` / `ButtonLink` | `primary`, `secondary`, `quiet`. Tinggi 48. `busy` menonaktifkan dan menampilkan pemutar |
-| `Stage` | Panggung kuning. Isinya `HandImage` atau `HandScene` |
+| `Stage` | Panggung kuning. Isinya `HandImage`, `HandScene`, atau video isyarat |
 | `HandImage` | Foto pose dari model 3D (`public/poses/`). `alt` menjelaskan bentuk jari, bukan artinya |
 | `ProgressBar` | Garis 12 px dengan label untuk pembaca layar |
 | `Notice` | Satu kalimat: `info`, `bad`, `good` |

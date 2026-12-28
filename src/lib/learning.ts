@@ -90,19 +90,20 @@ export function lockedBy(course: LmsCourse, lesson: LmsLesson, completed: string
   return [...before, ...earlier].find((l) => !l.is_coming_soon && !completed.includes(l.id)) ?? null;
 }
 
-/** How far a learner is towards completing a course, which only a passed practical assessment does. */
+/** How far a learner is towards completing a course: by its practical assessment, or by its quizzes when it has none. */
 export function courseStatus(course: LmsCourse, progress: Progress) {
   const lessons = lessonsOf(course);
   const lessonsDone = lessons.length > 0 && lessons.every((l) => progress.completedLessonIds.includes(l.id));
   const unpassed = lessons.filter((l) => l.quiz_questions.length > 0 && !progress.passedQuizIds.includes(l.id));
   const finalQuizPassed = progress.passedQuizIds.includes(course.id);
+  const requirementsMet = lessonsDone && unpassed.length === 0 && finalQuizPassed;
   return {
     lessonsDone,
     /** Lessons whose exercise still has to be passed. */
     unpassed,
     finalQuizPassed,
-    assessmentOpen: lessonsDone && unpassed.length === 0 && finalQuizPassed,
-    completed: progress.certificateCourseIds.includes(course.id),
+    assessmentOpen: requirementsMet,
+    completed: course.assessment ? progress.certificateCourseIds.includes(course.id) : requirementsMet,
   };
 }
 

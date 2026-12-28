@@ -6,6 +6,7 @@ import { Clock, Search } from "lucide-react";
 import { WhenReady } from "@/components/learning/WhenReady";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card, ProgressBar } from "@/components/ui/feedback";
+import { LessonPicture } from "@/components/ui/SignMedia";
 import { HandImage, Stage } from "@/components/ui/Stage";
 import { courseProgress, courseStatus, lessonsOf, minutesOf, type Progress } from "@/lib/learning";
 import type { LmsCourse } from "@/types/lms";
@@ -95,8 +96,8 @@ function Catalog({ courses, progress }: { courses: LmsCourse[]; progress: Progre
 
       <Card className="mt-12 flex flex-wrap items-center justify-between gap-4 bg-lavender-soft">
         <div>
-          <h2 className="text-heading">Bentuk huruf</h2>
-          <p className="text-sm">Lihat dan putar bentuk tangan untuk beberapa huruf.</p>
+          <h2 className="text-heading">Semua huruf</h2>
+          <p className="text-sm">Cari satu huruf dari A sampai Z dan tonton videonya.</p>
         </div>
         <ButtonLink href="/alfabet" variant="secondary">
           Buka huruf
@@ -109,6 +110,7 @@ function Catalog({ courses, progress }: { courses: LmsCourse[]; progress: Progre
 function CourseCard({ course, progress, priority }: { course: LmsCourse; progress: Progress; priority: boolean }) {
   const { done, total, percent } = courseProgress(course, progress.completedLessonIds);
   const { completed, assessmentOpen } = courseStatus(course, progress);
+  const poses = coverPoses(course);
   const look = "block h-full overflow-hidden rounded-3xl border border-line/60 bg-card";
   const text = (
     <div className="p-5">
@@ -155,7 +157,8 @@ function CourseCard({ course, progress, priority }: { course: LmsCourse; progres
       className={`${look} group shadow-card transition hover:-translate-y-1 hover:border-primary active:translate-y-0`}
     >
       <Stage className="flex h-44 justify-center rounded-none">
-        {coverPoses(course).map((poseId) => (
+        {poses.length === 0 && <LessonPicture lesson={lessonsOf(course)[0]} />}
+        {poses.map((poseId) => (
           <div
             key={poseId}
             className="-mx-[3%] w-[38%] shrink-0 transition-transform duration-300 group-hover:-translate-y-1"

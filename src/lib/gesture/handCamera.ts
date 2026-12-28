@@ -34,12 +34,13 @@ interface Options {
   signal: AbortSignal;
   /** Permission was given; from here on the hand detector loads. */
   onStream?: () => void;
-  onHands: (result: HandLandmarkerResult, timestamp: number) => void;
+  /** Without it the camera is only a mirror, and no detector loads. */
+  onHands?: (result: HandLandmarkerResult, timestamp: number) => void;
   /** The camera or detector stopped after a successful start. */
   onLost: (problem: CameraProblem) => void;
 }
 
-/** Opens the webcam and reports the hands in every new picture. Pictures never leave the browser. */
+/** Opens the webcam and, when asked, reports the hands in every new picture. Pictures never leave the browser. */
 export async function openHandCamera({ video, canvas, signal, onStream, onHands, onLost }: Options) {
   if (!navigator.mediaDevices?.getUserMedia) throw new CameraError("camera_unsupported");
 
@@ -70,6 +71,8 @@ export async function openHandCamera({ video, canvas, signal, onStream, onHands,
   try {
     video.srcObject = stream;
     await video.play();
+    stream.getVideoTracks()[0].addEventListener("ended", () => onLost("camera_lost"));
+    if (!onHands) return;
     const { DrawingUtils, FilesetResolver, HandLandmarker: Landmarker } = await import("@mediapipe/tasks-vision");
     const files = await FilesetResolver.forVisionTasks("/mediapipe");
     const load = (delegate: "GPU" | "CPU") =>
@@ -111,7 +114,6 @@ export async function openHandCamera({ video, canvas, signal, onStream, onHands,
       }
       if (!signal.aborted) animation = requestAnimationFrame(step);
     };
-    stream.getVideoTracks()[0].addEventListener("ended", () => onLost("camera_lost"));
     step();
   } catch (error) {
     if (signal.aborted) return;

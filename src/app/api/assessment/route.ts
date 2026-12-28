@@ -1,8 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
-import { examRequestSchema, isCheckable, type ExamErrorCode, type ExamResult } from "@/lib/assessment/contract";
+import { examRequestSchema, type ExamErrorCode, type ExamResult } from "@/lib/assessment/contract";
 import { judgeHold, type JudgedSign } from "@/lib/assessment/judge";
 import { MAX_BODY_BYTES } from "@/lib/gesture/contract";
+import { isShapeLabel } from "@/lib/gesture/handshape";
 import { getSupabaseEnv, isSupabaseConfigured } from "@/lib/supabase/config";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
@@ -92,7 +93,7 @@ export async function POST(request: Request) {
   if (status !== "started" || assessment.integration_status !== "ready") return refuse("attempt_closed");
 
   const labels = assessment.tasks.map((task) => task.label);
-  if (!labels.every(isCheckable)) return refuse("unavailable");
+  if (!labels.every(isShapeLabel)) return refuse("unavailable");
   const details = labels.map((label) => judgeHold(label, signs[label]));
 
   const admin = createClient(getSupabaseEnv().url, key, { auth: { persistSession: false, autoRefreshToken: false } });

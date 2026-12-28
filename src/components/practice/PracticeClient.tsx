@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, RotateCcw } from "lucide-react";
+import { PracticeNote } from "@/components/practice/PracticeNote";
 import { SignCamera } from "@/components/practice/SignCamera";
 import { Button } from "@/components/ui/Button";
-import { Notice } from "@/components/ui/feedback";
 import { HandImage, Stage } from "@/components/ui/Stage";
 import type { ShapeLabel } from "@/lib/gesture/handshape";
 import { cn } from "@/lib/utils";
@@ -91,10 +91,7 @@ export function PracticeClient() {
               </Button>
             </div>
           )}
-          <Notice role="note" className="mt-3">
-            Bentuk jarimu dibandingkan dengan video tim kami. Pemeriksaan ini belum diverifikasi guru BISINDO, bisa keliru, dan
-            tidak memberi XP. Video dan titik tanganmu tetap di perangkat ini.
-          </Notice>
+          <PracticeNote />
         </div>
       </div>
     </div>

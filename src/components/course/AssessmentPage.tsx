@@ -6,7 +6,7 @@ import { useState } from "react";
 import { WhenReady } from "@/components/learning/WhenReady";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card, Message, Unverified } from "@/components/ui/feedback";
-import { isCheckable } from "@/lib/assessment/contract";
+import { isShapeLabel } from "@/lib/gesture/handshape";
 import { courseProgress, courseStatus, nextUp, PASS_SCORE } from "@/lib/learning";
 import { ExamUnavailable, PracticalExam, StartExam } from "./PracticalExam";
 
@@ -43,7 +43,7 @@ export function AssessmentPage({ slug }: { slug: string }) {
           );
         }
         const ready =
-          !isDemo && assessment.integration_status === "ready" && assessment.tasks.every(({ label }) => isCheckable(label));
+          !isDemo && assessment.integration_status === "ready" && assessment.tasks.every(({ label }) => isShapeLabel(label));
         const { lessonsDone, unpassed, finalQuizPassed, assessmentOpen, completed } = courseStatus(course, progress);
         const { done, total } = courseProgress(course, progress.completedLessonIds);
         const next = nextUp([course], progress);

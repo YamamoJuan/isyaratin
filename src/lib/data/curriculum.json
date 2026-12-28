@@ -1429,18 +1429,533 @@
     ]
   },
   {
+    "id": "fce3b918-c579-4f60-b592-3b98be977e88",
+    "learning_path_id": "11111111-1111-4111-8111-000000000002",
+    "slug": "abjad",
+    "title": "Abjad A sampai Z",
+    "description": "Semua huruf dalam lima paket kecil, dengan video tim.",
+    "difficulty": "Pemula",
+    "estimated_minutes": 30,
+    "accent": "lavender",
+    "objectives": [
+      "Mengenali huruf A sampai Z di video",
+      "Menirukan setiap huruf di depan kamera"
+    ],
+    "sort_order": 2,
+    "is_published": true,
+    "is_illustrative_placeholder": true,
+    "category": "Alfabet dan Angka",
+    "assessment": null,
+    "modules": [
+      {
+        "id": "3ec71522-58cd-c9fb-315d-e36d55315ca9",
+        "course_id": "fce3b918-c579-4f60-b592-3b98be977e88",
+        "title": "Paket huruf",
+        "description": "Lihat kartunya, tirukan gerakannya, lalu kerjakan kuisnya.",
+        "sort_order": 1,
+        "unlock_after_module_id": null,
+        "is_published": true,
+        "lessons": [
+          {
+            "id": "351cdb00-b2b3-716b-4d5f-8ada3c0a5a74",
+            "module_id": "3ec71522-58cd-c9fb-315d-e36d55315ca9",
+            "slug": "abjad-a-e",
+            "title": "Paket 1: A–E",
+            "subtitle": "Huruf A sampai E.",
+            "duration_minutes": 6,
+            "xp_reward": 20,
+            "difficulty": "Pemula",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 1,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [],
+            "cards": [
+              {
+                "id": "772ca0d6-90d2-0904-aa52-209b058d542e",
+                "lesson_id": "351cdb00-b2b3-716b-4d5f-8ada3c0a5a74",
+                "term": "Huruf A",
+                "meaning": "Huruf ke-1 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_a.mp4",
+                "sort_order": 1
+              },
+              {
+                "id": "866b0b67-b098-d577-9f34-3bd190659400",
+                "lesson_id": "351cdb00-b2b3-716b-4d5f-8ada3c0a5a74",
+                "term": "Huruf B",
+                "meaning": "Huruf ke-2 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_b.mp4",
+                "sort_order": 2
+              },
+              {
+                "id": "7ee072c7-30f2-91a4-8e7b-49064cdfc46a",
+                "lesson_id": "351cdb00-b2b3-716b-4d5f-8ada3c0a5a74",
+                "term": "Huruf C",
+                "meaning": "Huruf ke-3 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_c.mp4",
+                "sort_order": 3
+              },
+              {
+                "id": "1fc8ad9d-923e-3814-bb36-aaf440df6600",
+                "lesson_id": "351cdb00-b2b3-716b-4d5f-8ada3c0a5a74",
+                "term": "Huruf D",
+                "meaning": "Huruf ke-4 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_d.mp4",
+                "sort_order": 4
+              },
+              {
+                "id": "503aa55a-8319-e061-0e7e-274b9ef1e636",
+                "lesson_id": "351cdb00-b2b3-716b-4d5f-8ada3c0a5a74",
+                "term": "Huruf E",
+                "meaning": "Huruf ke-5 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_e.mp4",
+                "sort_order": 5
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "8d261fb0-6cde-b6f0-f108-d2e9b58a5f09"
+              },
+              {
+                "id": "f1ff16fd-f7e0-9a42-a57a-c78b1ded5f5d"
+              },
+              {
+                "id": "c9ef73da-b764-e0c3-bff0-a6d83e166c3c"
+              },
+              {
+                "id": "790ea7d8-3141-ae4e-46d7-0be32e90b82e"
+              },
+              {
+                "id": "af46db19-0edc-7464-54f0-ce84bde62b19"
+              },
+              {
+                "id": "07dc0445-3492-d962-8b36-bbe654ca0489"
+              },
+              {
+                "id": "0e561ce5-f4db-ab53-c7c4-1c42aeefd653"
+              }
+            ]
+          },
+          {
+            "id": "98d68362-bec9-c040-84d8-7a070e3a4a64",
+            "module_id": "3ec71522-58cd-c9fb-315d-e36d55315ca9",
+            "slug": "abjad-f-j",
+            "title": "Paket 2: F–J",
+            "subtitle": "Huruf F sampai J.",
+            "duration_minutes": 6,
+            "xp_reward": 20,
+            "difficulty": "Pemula",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 2,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [],
+            "cards": [
+              {
+                "id": "bbab72a8-585c-14c7-93d0-f31a8bed4da9",
+                "lesson_id": "98d68362-bec9-c040-84d8-7a070e3a4a64",
+                "term": "Huruf F",
+                "meaning": "Huruf ke-6 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_f.mp4",
+                "sort_order": 1
+              },
+              {
+                "id": "bcefac9b-81bd-0257-a608-3ac625e314e9",
+                "lesson_id": "98d68362-bec9-c040-84d8-7a070e3a4a64",
+                "term": "Huruf G",
+                "meaning": "Huruf ke-7 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_g.mp4",
+                "sort_order": 2
+              },
+              {
+                "id": "4d3dc9f2-6c2c-aa91-7ff1-40a867196358",
+                "lesson_id": "98d68362-bec9-c040-84d8-7a070e3a4a64",
+                "term": "Huruf H",
+                "meaning": "Huruf ke-8 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_h.mp4",
+                "sort_order": 3
+              },
+              {
+                "id": "ada79c25-434f-2059-c80b-daab93a6dca6",
+                "lesson_id": "98d68362-bec9-c040-84d8-7a070e3a4a64",
+                "term": "Huruf I",
+                "meaning": "Huruf ke-9 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_i.mp4",
+                "sort_order": 4
+              },
+              {
+                "id": "be121c7d-053e-3908-b1d3-6b6c86caaabe",
+                "lesson_id": "98d68362-bec9-c040-84d8-7a070e3a4a64",
+                "term": "Huruf J",
+                "meaning": "Huruf ke-10 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_j.mp4",
+                "sort_order": 5
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "1e3567e5-c04b-cb44-1bbd-b8d69d0baf93"
+              },
+              {
+                "id": "6cf03f6f-6743-5947-1a0d-cba97c001cef"
+              },
+              {
+                "id": "e6c2d6ec-b233-376b-3847-3f8252839335"
+              },
+              {
+                "id": "9b727919-c4f4-557b-5415-13b0fb8d042c"
+              },
+              {
+                "id": "67a88b67-b094-78b3-4c38-d4459ebb73ba"
+              },
+              {
+                "id": "4bdcd7a9-015f-9477-a299-d3fd1ee4ed41"
+              },
+              {
+                "id": "db89164e-ee2d-ec65-a04e-04dde71516d1"
+              }
+            ]
+          },
+          {
+            "id": "869432d8-082d-6c5c-c8c4-039abead669f",
+            "module_id": "3ec71522-58cd-c9fb-315d-e36d55315ca9",
+            "slug": "abjad-k-o",
+            "title": "Paket 3: K–O",
+            "subtitle": "Huruf K sampai O.",
+            "duration_minutes": 6,
+            "xp_reward": 20,
+            "difficulty": "Pemula",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 3,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [],
+            "cards": [
+              {
+                "id": "bab39317-9c42-52b9-27fb-26ed018c9a62",
+                "lesson_id": "869432d8-082d-6c5c-c8c4-039abead669f",
+                "term": "Huruf K",
+                "meaning": "Huruf ke-11 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_k.mp4",
+                "sort_order": 1
+              },
+              {
+                "id": "6a88d5ae-504f-80af-d0bb-0d633e258b67",
+                "lesson_id": "869432d8-082d-6c5c-c8c4-039abead669f",
+                "term": "Huruf L",
+                "meaning": "Huruf ke-12 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_l.mp4",
+                "sort_order": 2
+              },
+              {
+                "id": "9484c427-b1f6-17fe-91f3-7b000cf01f6d",
+                "lesson_id": "869432d8-082d-6c5c-c8c4-039abead669f",
+                "term": "Huruf M",
+                "meaning": "Huruf ke-13 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_m.mp4",
+                "sort_order": 3
+              },
+              {
+                "id": "baa802ab-3c07-78bb-ded0-6a1f03225ae8",
+                "lesson_id": "869432d8-082d-6c5c-c8c4-039abead669f",
+                "term": "Huruf N",
+                "meaning": "Huruf ke-14 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_n.mp4",
+                "sort_order": 4
+              },
+              {
+                "id": "c511aea0-0155-1946-8ff7-8bafd1cc277a",
+                "lesson_id": "869432d8-082d-6c5c-c8c4-039abead669f",
+                "term": "Huruf O",
+                "meaning": "Huruf ke-15 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_o.mp4",
+                "sort_order": 5
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "a4fa9d3b-7774-3d84-e0f9-e4b2c2da2c8d"
+              },
+              {
+                "id": "d346a755-5e2f-25ec-1839-818c5cd51c03"
+              },
+              {
+                "id": "0fbcf603-e5b8-4b34-0118-3031b2a8c1c3"
+              },
+              {
+                "id": "e055d705-7983-6ec0-4345-d6e44952e1c6"
+              },
+              {
+                "id": "9725b707-cbfb-65b1-f6df-0c8b6342ed11"
+              },
+              {
+                "id": "202ff537-ed31-46c3-9f71-1c3118e57612"
+              },
+              {
+                "id": "badca637-ce31-8338-0fea-67663f40b578"
+              }
+            ]
+          },
+          {
+            "id": "dac12c24-aa31-3237-b427-f0c461fdd330",
+            "module_id": "3ec71522-58cd-c9fb-315d-e36d55315ca9",
+            "slug": "abjad-p-t",
+            "title": "Paket 4: P–T",
+            "subtitle": "Huruf P sampai T.",
+            "duration_minutes": 6,
+            "xp_reward": 20,
+            "difficulty": "Pemula",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 4,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [],
+            "cards": [
+              {
+                "id": "7ff3cc74-5a31-9427-bbd9-014655364159",
+                "lesson_id": "dac12c24-aa31-3237-b427-f0c461fdd330",
+                "term": "Huruf P",
+                "meaning": "Huruf ke-16 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_p.mp4",
+                "sort_order": 1
+              },
+              {
+                "id": "c6807d15-0eaa-9794-44c0-ae6f3d6dbe9e",
+                "lesson_id": "dac12c24-aa31-3237-b427-f0c461fdd330",
+                "term": "Huruf Q",
+                "meaning": "Huruf ke-17 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_q.mp4",
+                "sort_order": 2
+              },
+              {
+                "id": "62f5152c-abf7-e74f-2f62-ba5b0fc1a9e6",
+                "lesson_id": "dac12c24-aa31-3237-b427-f0c461fdd330",
+                "term": "Huruf R",
+                "meaning": "Huruf ke-18 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_r.mp4",
+                "sort_order": 3
+              },
+              {
+                "id": "9b512020-f2f0-b72b-2928-ca80d1565bf8",
+                "lesson_id": "dac12c24-aa31-3237-b427-f0c461fdd330",
+                "term": "Huruf S",
+                "meaning": "Huruf ke-19 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_s.mp4",
+                "sort_order": 4
+              },
+              {
+                "id": "4612238c-80c1-a49f-01af-e382b6942bbe",
+                "lesson_id": "dac12c24-aa31-3237-b427-f0c461fdd330",
+                "term": "Huruf T",
+                "meaning": "Huruf ke-20 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_t.mp4",
+                "sort_order": 5
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "068e76f0-4c6b-32d5-e3e1-daffbd961019"
+              },
+              {
+                "id": "4db452dc-e289-fee4-2dd8-848772b6f73d"
+              },
+              {
+                "id": "1190d5ff-48ea-c05b-2c4a-e11f6355f1ab"
+              },
+              {
+                "id": "a0154f98-1af3-c228-15ea-62b1796c5e20"
+              },
+              {
+                "id": "2d02f2a4-6902-ad2d-2723-f7fcbed79f90"
+              },
+              {
+                "id": "1b33e2e8-22d5-5db5-b373-d7d0409a3d78"
+              },
+              {
+                "id": "41caac7e-2d55-bbc2-d22e-10a598bf4ac3"
+              }
+            ]
+          },
+          {
+            "id": "db1951a7-587a-f69f-8473-d7a2eb667ed9",
+            "module_id": "3ec71522-58cd-c9fb-315d-e36d55315ca9",
+            "slug": "abjad-u-z",
+            "title": "Paket 5: U–Z",
+            "subtitle": "Huruf U sampai Z.",
+            "duration_minutes": 6,
+            "xp_reward": 20,
+            "difficulty": "Pemula",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 5,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [],
+            "cards": [
+              {
+                "id": "ebe3f040-a5d7-77ca-ccd9-553a8c960159",
+                "lesson_id": "db1951a7-587a-f69f-8473-d7a2eb667ed9",
+                "term": "Huruf U",
+                "meaning": "Huruf ke-21 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_u.mp4",
+                "sort_order": 1
+              },
+              {
+                "id": "7229aeea-9938-1208-4b49-eb0205629366",
+                "lesson_id": "db1951a7-587a-f69f-8473-d7a2eb667ed9",
+                "term": "Huruf V",
+                "meaning": "Huruf ke-22 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_v.mp4",
+                "sort_order": 2
+              },
+              {
+                "id": "aa16ede5-b290-ee5e-96da-c75565333645",
+                "lesson_id": "db1951a7-587a-f69f-8473-d7a2eb667ed9",
+                "term": "Huruf W",
+                "meaning": "Huruf ke-23 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_w.mp4",
+                "sort_order": 3
+              },
+              {
+                "id": "73d5571a-8b96-dc91-5f99-062f217b0aae",
+                "lesson_id": "db1951a7-587a-f69f-8473-d7a2eb667ed9",
+                "term": "Huruf X",
+                "meaning": "Huruf ke-24 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_x.mp4",
+                "sort_order": 4
+              },
+              {
+                "id": "ef20b6af-fd90-b718-d566-57db8e902697",
+                "lesson_id": "db1951a7-587a-f69f-8473-d7a2eb667ed9",
+                "term": "Huruf Y",
+                "meaning": "Huruf ke-25 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_y.mp4",
+                "sort_order": 5
+              },
+              {
+                "id": "92e95c8d-a1f9-4e39-e83a-fbdb51265704",
+                "lesson_id": "db1951a7-587a-f69f-8473-d7a2eb667ed9",
+                "term": "Huruf Z",
+                "meaning": "Huruf ke-26 dalam abjad.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/huruf_z.mp4",
+                "sort_order": 6
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "8b98b056-e637-5ed3-d170-55faf4dc4707"
+              },
+              {
+                "id": "242c34e4-185e-9920-1ab8-5d02f23129ea"
+              },
+              {
+                "id": "bc996ee1-3622-3984-e9f7-3033c43b5ff4"
+              },
+              {
+                "id": "559846f4-bd06-f0d6-6c36-698e96ceab41"
+              },
+              {
+                "id": "dcf72ccd-4b8e-a208-70c9-b594cb1421dc"
+              },
+              {
+                "id": "16c2189d-c8ca-88ee-67a4-d60e86d93b19"
+              },
+              {
+                "id": "a023a2bb-c563-bff2-934a-76c979a35983"
+              },
+              {
+                "id": "88c4ba76-974a-75ce-0e50-2dfd6f5bd093"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "22222222-2222-4222-8222-000000000003",
     "learning_path_id": "11111111-1111-4111-8111-000000000003",
     "slug": "kosakata-interaksi-harian",
     "title": "Kosakata interaksi harian",
-    "description": "Kosakata untuk kampus, tempat kerja, dan ruang publik.",
+    "description": "Kalimat untuk berkenalan, mengobrol, pamit, dan saling membantu.",
     "difficulty": "Dasar",
     "estimated_minutes": 35,
     "accent": "lime",
     "objectives": [
-      "Mengungkapkan rasa terima kasih dan permohonan bantuan",
-      "Memperkenalkan diri sebagai pemelajar BISINDO",
-      "Menggabungkan gestur dengan tempo gerakan yang tenang"
+      "Memperkenalkan diri dan menanyakan nama",
+      "Menanyakan asal dan kegiatan",
+      "Meminta dan menawarkan bantuan"
     ],
     "sort_order": 1,
     "is_published": true,
@@ -1451,12 +1966,363 @@
       {
         "id": "33333333-3333-4333-8333-000000000004",
         "course_id": "22222222-2222-4222-8222-000000000003",
-        "title": "Kata sapaan & bantuan",
-        "description": "Kosakata penting untuk interaksi ramah di ruang publik.",
+        "title": "Kalimat sehari-hari",
+        "description": "Tonton kalimatnya, tirukan, lalu kerjakan kuisnya.",
         "sort_order": 1,
         "unlock_after_module_id": null,
         "is_published": true,
-        "lessons": []
+        "lessons": [
+          {
+            "id": "5d0fe94c-01f9-67d4-cb78-5f02af37a824",
+            "module_id": "33333333-3333-4333-8333-000000000004",
+            "slug": "kalimat-kenalan",
+            "title": "Paket 1: Kenalan",
+            "subtitle": "Menyapa, menyebut nama, dan menanyakan nama.",
+            "duration_minutes": 8,
+            "xp_reward": 20,
+            "difficulty": "Dasar",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 1,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [],
+            "cards": [
+              {
+                "id": "06ab1a71-2639-089a-3c4c-9ac442f6f7dd",
+                "lesson_id": "5d0fe94c-01f9-67d4-cb78-5f02af37a824",
+                "term": "Halo, apa kabar?",
+                "meaning": "Menyapa dan menanyakan kabar.",
+                "note": "Urutan di video: halo, apa, kabar.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/NaafQwd0XEY?start=12&end=45&rel=0",
+                "sort_order": 1
+              },
+              {
+                "id": "16815107-3666-72cd-21c2-db3501168245",
+                "lesson_id": "5d0fe94c-01f9-67d4-cb78-5f02af37a824",
+                "term": "Perkenalkan, nama aku …",
+                "meaning": "Memperkenalkan diri.",
+                "note": "Urutan di video: perkenalkan, nama, aku, lalu namamu dieja.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/NaafQwd0XEY?start=45&end=90&rel=0",
+                "sort_order": 2
+              },
+              {
+                "id": "bca84aaf-c7b2-56f4-3638-97e9c4dd7012",
+                "lesson_id": "5d0fe94c-01f9-67d4-cb78-5f02af37a824",
+                "term": "Nama kamu siapa?",
+                "meaning": "Menanyakan nama.",
+                "note": "Urutan di video: nama, kamu, siapa.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/NaafQwd0XEY?start=90&end=125&rel=0",
+                "sort_order": 3
+              },
+              {
+                "id": "4af513d1-0e4f-dbc2-c934-8edd4eca7600",
+                "lesson_id": "5d0fe94c-01f9-67d4-cb78-5f02af37a824",
+                "term": "Salam kenal",
+                "meaning": "Diucapkan setelah berkenalan.",
+                "note": "Di video, “salam kenal” ditunjukkan sebagai satu gerakan.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/NaafQwd0XEY?start=191&end=208&rel=0",
+                "sort_order": 4
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "247511f7-5b46-dacd-e162-88b0a8c0b93e"
+              },
+              {
+                "id": "650f5cb3-0d11-01b7-fb35-21903f856630"
+              },
+              {
+                "id": "b0048dff-3682-37a8-075a-108d1cc7c120"
+              },
+              {
+                "id": "bf8b0ebc-7dc1-bcee-f9d7-6a91575dee8b"
+              },
+              {
+                "id": "937a7bac-63b0-ec0c-5625-1bf3937dddc7"
+              }
+            ]
+          },
+          {
+            "id": "439eabed-ae6e-5c5b-0ada-5afaa89ac837",
+            "module_id": "33333333-3333-4333-8333-000000000004",
+            "slug": "kalimat-asal-dan-berteman",
+            "title": "Paket 2: Asal dan berteman",
+            "subtitle": "Menanyakan asal dan mengajak berteman.",
+            "duration_minutes": 9,
+            "xp_reward": 20,
+            "difficulty": "Dasar",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 2,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [],
+            "cards": [
+              {
+                "id": "9c8dee57-1540-aa09-38d2-414db92ea561",
+                "lesson_id": "439eabed-ae6e-5c5b-0ada-5afaa89ac837",
+                "term": "Saya berasal dari Jakarta",
+                "meaning": "Menyebut kota asal.",
+                "note": "Urutan di video: saya, berasal, dari, Jakarta.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/NaafQwd0XEY?start=125&end=165&rel=0",
+                "sort_order": 1
+              },
+              {
+                "id": "316231a3-c5af-c277-8256-aa660ca7a57a",
+                "lesson_id": "439eabed-ae6e-5c5b-0ada-5afaa89ac837",
+                "term": "Kamu dari mana?",
+                "meaning": "Menanyakan asal.",
+                "note": "Urutan di video: kamu, dari, mana.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/NaafQwd0XEY?start=166&end=191&rel=0",
+                "sort_order": 2
+              },
+              {
+                "id": "40811f36-adf6-7a54-0d16-360f7e424172",
+                "lesson_id": "439eabed-ae6e-5c5b-0ada-5afaa89ac837",
+                "term": "Senang bertemu dengan kamu",
+                "meaning": "Menunjukkan bahwa kamu senang bertemu.",
+                "note": "Urutan di video: senang, bertemu, dengan kamu.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/NaafQwd0XEY?start=208&end=248&rel=0",
+                "sort_order": 3
+              },
+              {
+                "id": "57324a10-2458-171a-df63-bb4096cc54b1",
+                "lesson_id": "439eabed-ae6e-5c5b-0ada-5afaa89ac837",
+                "term": "Apakah boleh kita berteman?",
+                "meaning": "Mengajak berteman.",
+                "note": "Urutan di video: apakah, boleh, kita, berteman.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/NaafQwd0XEY?start=325&end=374&rel=0",
+                "sort_order": 4
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "de8768e6-65c4-0994-03e6-cbcf271748dc"
+              },
+              {
+                "id": "804e6786-17bd-a543-6059-9510d39ddee3"
+              },
+              {
+                "id": "974c8492-648f-6737-ad06-e7caa8537904"
+              },
+              {
+                "id": "66e9f94c-a6f5-c8d7-64a5-baafe333866a"
+              },
+              {
+                "id": "84953882-02d5-5126-3d36-f9ea4bcf3cf6"
+              },
+              {
+                "id": "bf0d4e2e-ed50-6de2-6b67-221ca6138aa1"
+              }
+            ]
+          },
+          {
+            "id": "68d60e08-3efc-9c5e-0c22-71fa7ce30b94",
+            "module_id": "33333333-3333-4333-8333-000000000004",
+            "slug": "kalimat-aktivitas-dan-pamit",
+            "title": "Paket 3: Aktivitas dan pamit",
+            "subtitle": "Membicarakan kegiatan, lalu berpamitan.",
+            "duration_minutes": 10,
+            "xp_reward": 20,
+            "difficulty": "Dasar",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 3,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [],
+            "cards": [
+              {
+                "id": "2eeff0fd-0fad-0f3c-78d4-6388c845e70d",
+                "lesson_id": "68d60e08-3efc-9c5e-0c22-71fa7ce30b94",
+                "term": "Kamu lagi apa?",
+                "meaning": "Menanyakan kegiatan saat ini.",
+                "note": "Urutan di video: kamu, lagi, apa.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/pgyXPdeucQc?start=10&end=41&rel=0",
+                "sort_order": 1
+              },
+              {
+                "id": "151206b5-e2f1-c957-6a59-e6e62f3d9e0f",
+                "lesson_id": "68d60e08-3efc-9c5e-0c22-71fa7ce30b94",
+                "term": "Aku lagi makan",
+                "meaning": "Memberi tahu bahwa kamu sedang makan.",
+                "note": "Urutan di video: aku, lagi, makan.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/pgyXPdeucQc?start=42&end=68&rel=0",
+                "sort_order": 2
+              },
+              {
+                "id": "f48c6da6-05f6-6e19-8539-874acbe5685a",
+                "lesson_id": "68d60e08-3efc-9c5e-0c22-71fa7ce30b94",
+                "term": "Mari kita belajar bersama",
+                "meaning": "Mengajak belajar bersama.",
+                "note": "Urutan di video: mari, kita, belajar, bersama.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/pgyXPdeucQc?start=68&end=125&rel=0",
+                "sort_order": 3
+              },
+              {
+                "id": "9a5f2a6e-31b0-4cc3-50c9-d1d4c6ca2606",
+                "lesson_id": "68d60e08-3efc-9c5e-0c22-71fa7ce30b94",
+                "term": "Sampai jumpa lagi",
+                "meaning": "Berpamitan.",
+                "note": "Urutan di video: sampai, jumpa, lagi.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/NaafQwd0XEY?start=248&end=290&rel=0",
+                "sort_order": 4
+              },
+              {
+                "id": "e2a9ab85-5e6a-04bb-6cf9-ee62a287503d",
+                "lesson_id": "68d60e08-3efc-9c5e-0c22-71fa7ce30b94",
+                "term": "Dah, hati-hati di jalan",
+                "meaning": "Melepas seseorang yang akan pergi.",
+                "note": "Urutan di video: dah, hati-hati, di jalan.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/NaafQwd0XEY?start=291&end=324&rel=0",
+                "sort_order": 5
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "9f59d787-9d49-e338-01f1-32337cb0e7ee"
+              },
+              {
+                "id": "ff7cbc39-9375-dc9f-7e58-4f25c3fc091f"
+              },
+              {
+                "id": "fcb21af5-0cd8-225b-8b69-4ec096271591"
+              },
+              {
+                "id": "dcdb9d9e-5183-bd6f-7f5d-ee3fe61d170f"
+              },
+              {
+                "id": "77046843-197b-6283-ba05-3a424090f17a"
+              },
+              {
+                "id": "850348aa-16dc-c771-336f-c08f12e440fe"
+              },
+              {
+                "id": "42c31c73-300d-db67-9e5f-997a60f654cb"
+              }
+            ]
+          },
+          {
+            "id": "b2c60b17-6fa1-e9cc-3de1-9281f0f25e77",
+            "module_id": "33333333-3333-4333-8333-000000000004",
+            "slug": "kalimat-saling-membantu",
+            "title": "Paket 4: Saling membantu",
+            "subtitle": "Menawarkan dan meminta bantuan.",
+            "duration_minutes": 10,
+            "xp_reward": 20,
+            "difficulty": "Dasar",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 4,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [],
+            "cards": [
+              {
+                "id": "1269df30-ae72-fe15-f368-2f32ddc0148c",
+                "lesson_id": "b2c60b17-6fa1-e9cc-3de1-9281f0f25e77",
+                "term": "Ada yang bisa saya bantu?",
+                "meaning": "Menawarkan bantuan.",
+                "note": "Urutan di video: ada, yang bisa, saya, bantu.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/pgyXPdeucQc?start=207&end=253&rel=0",
+                "sort_order": 1
+              },
+              {
+                "id": "bdcb8139-6f4e-e15b-2f02-d0461e42f53b",
+                "lesson_id": "b2c60b17-6fa1-e9cc-3de1-9281f0f25e77",
+                "term": "Kamu butuh bantuan?",
+                "meaning": "Menanyakan apakah seseorang perlu dibantu.",
+                "note": "Urutan di video: kamu, butuh, bantuan.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/pgyXPdeucQc?start=254&end=286&rel=0",
+                "sort_order": 2
+              },
+              {
+                "id": "938e3e9c-0472-708a-4523-f899135d5233",
+                "lesson_id": "b2c60b17-6fa1-e9cc-3de1-9281f0f25e77",
+                "term": "Tolong bantu saya",
+                "meaning": "Meminta bantuan.",
+                "note": "Urutan di video: tolong, bantu, saya.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/pgyXPdeucQc?start=416&end=457&rel=0",
+                "sort_order": 3
+              },
+              {
+                "id": "dfeb2cc9-0c99-93f5-134a-46459648c6ff",
+                "lesson_id": "b2c60b17-6fa1-e9cc-3de1-9281f0f25e77",
+                "term": "Boleh saya pinjam sebentar?",
+                "meaning": "Meminta izin meminjam.",
+                "note": "Urutan di video: boleh, saya, pinjam, sebentar.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/pgyXPdeucQc?start=358&end=416&rel=0",
+                "sort_order": 4
+              },
+              {
+                "id": "4cc5935e-087e-5409-fa11-6e5fbaf30372",
+                "lesson_id": "b2c60b17-6fa1-e9cc-3de1-9281f0f25e77",
+                "term": "Kita kerjakan bersama-sama",
+                "meaning": "Mengajak mengerjakan sesuatu bersama.",
+                "note": "Urutan di video: kita, kerjakan, bersama-sama.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/pgyXPdeucQc?start=457&end=493&rel=0",
+                "sort_order": 5
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "27844f19-122a-1047-8198-4f863cda9647"
+              },
+              {
+                "id": "b2367f50-5bcf-0505-1240-7745ec5df740"
+              },
+              {
+                "id": "988cb9e7-17e1-8e99-01f4-beacd940766d"
+              },
+              {
+                "id": "35a8782c-986a-ee62-b0cb-f351a9822e72"
+              },
+              {
+                "id": "7be4df5c-7df3-72bf-3fe6-eb3776d16975"
+              },
+              {
+                "id": "8504a18e-82d7-9fbd-5c70-24b4af964471"
+              },
+              {
+                "id": "b4ff0896-8635-aa7c-5b8e-03d50e4a07fe"
+              },
+              {
+                "id": "fed51e85-7717-597b-0a40-c005a88a5acb"
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -1465,14 +2331,14 @@
     "learning_path_id": "11111111-1111-4111-8111-000000000004",
     "slug": "ekspresi-dan-umpan-balik",
     "title": "Ekspresi & umpan balik visual",
-    "description": "Mimik wajah, anggukan, dan gestur singkat dalam percakapan.",
+    "description": "Kalimat untuk menanyakan kabar dan memberi tahu kalau belum paham.",
     "difficulty": "Dasar",
     "estimated_minutes": 20,
     "accent": "lavender",
     "objectives": [
-      "Memberikan respons persetujuan secara visual",
-      "Menyelaraskan mimik wajah dengan makna kalimat",
-      "Meminta pengulangan dengan sopan saat belum paham"
+      "Menanyakan dan menjawab kabar",
+      "Memberi tahu kalau belum paham",
+      "Meminta kalimat diulang"
     ],
     "sort_order": 1,
     "is_published": true,
@@ -1483,12 +2349,136 @@
       {
         "id": "33333333-3333-4333-8333-000000000005",
         "course_id": "22222222-2222-4222-8222-000000000004",
-        "title": "Bahasa tubuh & persetujuan",
-        "description": "Memadukan gestur positif dengan ekspresi wajah.",
+        "title": "Kabar dan umpan balik",
+        "description": "Tonton kalimatnya, tirukan, lalu kerjakan kuisnya.",
         "sort_order": 1,
         "unlock_after_module_id": null,
         "is_published": true,
-        "lessons": []
+        "lessons": [
+          {
+            "id": "d6aeeec0-607b-66dd-a1df-0480e8a977e3",
+            "module_id": "33333333-3333-4333-8333-000000000005",
+            "slug": "kalimat-kabar-dan-perasaan",
+            "title": "Paket 1: Kabar dan perasaan",
+            "subtitle": "Menanyakan kabar dan siap mendengarkan.",
+            "duration_minutes": 8,
+            "xp_reward": 20,
+            "difficulty": "Dasar",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 1,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [],
+            "cards": [
+              {
+                "id": "7c346960-be99-298c-ec8f-228ea1031450",
+                "lesson_id": "d6aeeec0-607b-66dd-a1df-0480e8a977e3",
+                "term": "Bagaimana hari kamu?",
+                "meaning": "Menanyakan hari seseorang.",
+                "note": "Urutan di video: bagaimana, hari, kamu.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/NaafQwd0XEY?start=375&end=410&rel=0",
+                "sort_order": 1
+              },
+              {
+                "id": "bb4c8687-181b-625c-f301-cb47b8c02702",
+                "lesson_id": "d6aeeec0-607b-66dd-a1df-0480e8a977e3",
+                "term": "Alhamdulillah, aku sehat",
+                "meaning": "Menjawab bahwa kabarmu baik.",
+                "note": "Urutan di video: alhamdulillah, saya, sehat.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/NaafQwd0XEY?start=410&end=459&rel=0",
+                "sort_order": 2
+              },
+              {
+                "id": "6ec1a1e0-01ae-dc15-374c-2c1adfc5fe8a",
+                "lesson_id": "d6aeeec0-607b-66dd-a1df-0480e8a977e3",
+                "term": "Kalau ada masalah, cerita aja",
+                "meaning": "Memberi tahu bahwa kamu siap mendengarkan.",
+                "note": "Urutan di video: kalau, ada, masalah, cerita, saja.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/pgyXPdeucQc?start=287&end=358&rel=0",
+                "sort_order": 3
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "d9824a1b-cbfb-4a11-54e3-eae73f97eca3"
+              },
+              {
+                "id": "e05eeb06-4c72-6b55-aaf8-a93eddcd69b5"
+              },
+              {
+                "id": "5cdeb216-bfd7-a81b-f0fe-a99a56d05dfb"
+              },
+              {
+                "id": "a2221d6e-e88e-a773-7301-cf9e073bf1ad"
+              },
+              {
+                "id": "f54e2cc7-771e-108b-a70c-db5d4c228bf7"
+              },
+              {
+                "id": "89e8f32f-9f25-f0e5-286c-a7b5154c1096"
+              }
+            ]
+          },
+          {
+            "id": "d080f04b-87b2-5a51-3265-c5a3514d0a34",
+            "module_id": "33333333-3333-4333-8333-000000000005",
+            "slug": "kalimat-umpan-balik",
+            "title": "Paket 2: Umpan balik",
+            "subtitle": "Memberi tahu kalau belum paham.",
+            "duration_minutes": 5,
+            "xp_reward": 20,
+            "difficulty": "Dasar",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 2,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [],
+            "cards": [
+              {
+                "id": "1220465f-90b8-922b-3ba3-be3e69857ff9",
+                "lesson_id": "d080f04b-87b2-5a51-3265-c5a3514d0a34",
+                "term": "Aku tidak mengerti",
+                "meaning": "Memberi tahu bahwa kamu belum paham.",
+                "note": "Urutan di video: aku, tidak mengerti.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/pgyXPdeucQc?start=125&end=156&rel=0",
+                "sort_order": 1
+              },
+              {
+                "id": "96f9a9e4-53b1-396f-aee0-1b55e6033eb2",
+                "lesson_id": "d080f04b-87b2-5a51-3265-c5a3514d0a34",
+                "term": "Tolong ulangi",
+                "meaning": "Meminta seseorang mengulang.",
+                "note": "Urutan di video: tolong, ulangi.",
+                "pose_id": null,
+                "video_url": "https://www.youtube-nocookie.com/embed/pgyXPdeucQc?start=157&end=206&rel=0",
+                "sort_order": 2
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "6a8298eb-5ec9-19d8-17d5-f458c177397f"
+              },
+              {
+                "id": "117673cf-2423-13fd-7c42-81a5bc58366c"
+              },
+              {
+                "id": "50a07e38-96c2-511f-69a6-5a18d70e956f"
+              }
+            ]
+          }
+        ]
       }
     ]
   }

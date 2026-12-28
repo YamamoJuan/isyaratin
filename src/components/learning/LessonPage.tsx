@@ -12,11 +12,13 @@ import { Confetti, Rewards } from "@/components/ui/Celebration";
 import { StepHeading } from "@/components/ui/StepHeading";
 import { useLearning } from "@/lib/context/LearningContext";
 import { courseStatus, findLesson, lessonsOf, lockedBy, nextUp, PASS_SCORE } from "@/lib/learning";
+import { lessonFlow, type LessonStage } from "@/lib/lessonFlow";
 import type { QuizResult, QuizScope } from "@/lib/quiz/client";
 import type { LmsCourse, LmsLesson, Reward } from "@/types/lms";
 import { CardDeck } from "./CardDeck";
+import { GestureStage } from "./GestureStage";
 import { LessonStages } from "./LessonStages";
-import { LessonStep, needsAnswer, stepsOf } from "./LessonStep";
+import { LessonStep, needsAnswer } from "./LessonStep";
 
 export function LessonPage({ slug }: { slug: string }) {
   return (
@@ -53,14 +55,13 @@ export function LessonPage({ slug }: { slug: string }) {
 
 function LessonFlow({ course, lesson }: { course: LmsCourse; lesson: LmsLesson }) {
   const { startLesson, completeLesson, recordQuiz, isDemo } = useLearning();
-  const steps = stepsOf(lesson.contents);
-  const hasQuiz = lesson.quiz_questions.length > 0;
-  const cards = lesson.cards;
-  const total = steps.length + (cards.length > 0 ? 1 : 0) + (hasQuiz ? 1 : 0);
+  const { steps, signs, stages } = lessonFlow(lesson);
+  const rest = stages.filter((name) => name !== "Materi");
+  const total = steps.length + rest.length;
 
+  const [stage, setStage] = useState(stages[0]);
   const [index, setIndex] = useState(0);
   const [answered, setAnswered] = useState<string[]>([]);
-  const [cardsDone, setCardsDone] = useState(cards.length === 0);
   const [quizScope] = useState<QuizScope>({ kind: "lesson", id: lesson.id });
   const [quiz, setQuiz] = useState<QuizResult | null>(null);
   const [quizResults, setQuizResults] = useState<boolean[]>([]);
@@ -75,8 +76,9 @@ function LessonFlow({ course, lesson }: { course: LmsCourse; lesson: LmsLesson }
     startLesson(lesson.id).catch((error) => console.error("Lesson start was not saved:", error));
   }, [lesson.id, startLesson]);
 
-  const stages = [steps.length > 0 && "Materi", cards.length > 0 && "Kartu", hasQuiz && "Latihan"].filter((s) => s !== false);
-  const above = (current: string) => <LessonStages title={lesson.title} stages={stages} current={current} />;
+  const above = <LessonStages title={lesson.title} stages={stages} current={stage} />;
+  /** Where a stage after the steps starts on the progress bar. */
+  const start = (name: Exclude<LessonStage, "Materi">) => ((steps.length + rest.indexOf(name)) / total) * 100;
   const close = { href: `/kursus/${course.slug}`, label: "Tutup pelajaran" };
 
   const save = async (result: QuizResult | null) => {
@@ -98,29 +100,27 @@ function LessonFlow({ course, lesson }: { course: LmsCourse; lesson: LmsLesson }
     return <Finish lesson={lesson} course={course} state={saving} quiz={quiz} quizResults={quizResults} rewards={rewards} onRetry={() => save(quiz)} />;
   }
 
-  const step = steps[index];
-  if (!step && !cardsDone) {
-    return (
-      <CardDeck
-        cards={cards}
-        close={close}
-        above={above("Kartu")}
-        from={(steps.length / total) * 100}
-        to={((steps.length + 1) / total) * 100}
-        onDone={() => {
-          setCardsDone(true);
-          if (!hasQuiz) void save(null);
-        }}
-      />
-    );
+  const finishStage = () => {
+    const next = stages[stages.indexOf(stage) + 1];
+    if (next) setStage(next);
+    else void save(null);
+  };
+
+  if (stage === "Kartu") {
+    const from = start(stage);
+    return <CardDeck cards={lesson.cards} close={close} above={above} from={from} to={from + 100 / total} onDone={finishStage} />;
   }
-  if (!step && hasQuiz) {
+  if (stage === "Gerakan") {
+    const from = start(stage);
+    return <GestureStage signs={signs} close={close} above={above} from={from} to={from + 100 / total} onDone={finishStage} />;
+  }
+  if (stage === "Latihan") {
     return (
       <QuizRunner
         scope={quizScope}
         close={close}
-        above={above("Latihan")}
-        progressFrom={((total - 1) / total) * 100}
+        above={above}
+        progressFrom={start(stage)}
         onFinish={(result, _mistakes, results) => {
           setQuiz(result);
           setQuizResults(results);
@@ -129,7 +129,7 @@ function LessonFlow({ course, lesson }: { course: LmsCourse; lesson: LmsLesson }
       />
     );
   }
-  if (!step) {
+  if (!stage) {
     return (
       <Message title={lesson.title} text="Isi pelajaran ini belum tersedia.">
         <ButtonLink href={close.href}>Buka kursus</ButtonLink>
@@ -137,12 +137,14 @@ function LessonFlow({ course, lesson }: { course: LmsCourse; lesson: LmsLesson }
     );
   }
 
-  const last = index === total - 1;
+  const step = steps[index];
+  const lastStep = index === steps.length - 1;
+  const last = lastStep && stages.length === 1;
   return (
     <FocusShell
       close={close}
       progress={(index / total) * 100}
-      above={above("Materi")}
+      above={above}
       action={
         <div className="flex gap-3 sm:justify-end">
           {index > 0 && (
@@ -153,7 +155,7 @@ function LessonFlow({ course, lesson }: { course: LmsCourse; lesson: LmsLesson }
           <Button
             className="flex-1 sm:min-w-44 sm:flex-none"
             disabled={needsAnswer(step) && !answered.includes(step.id)}
-            onClick={() => (last ? save(null) : setIndex(index + 1))}
+            onClick={() => (lastStep ? finishStage() : setIndex(index + 1))}
           >
             {last ? "Selesai" : "Lanjut"}
             {!last && <ArrowRight className="h-5 w-5" aria-hidden="true" />}
@@ -219,7 +221,7 @@ function Finish({ lesson, course, state, quiz, quizResults, rewards, onRetry }: 
       {quiz && <ScoreSummary result={quiz} results={quizResults} />}
       {!passed && (
         <Notice className="mt-4">
-          Nilai {PASS_SCORE}% dibutuhkan untuk ujian praktik. Kamu bisa mengulang latihannya kapan saja.
+          Nilai {PASS_SCORE}% dibutuhkan untuk menyelesaikan kursus. Kamu bisa mengulang latihannya kapan saja.
         </Notice>
       )}
       <Rewards rewards={rewards} />

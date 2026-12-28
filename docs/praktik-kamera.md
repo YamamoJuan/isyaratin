@@ -6,7 +6,8 @@ Halaman `/praktik` membaca bentuk jari lewat webcam dan langsung memberi koreksi
 Webcam -> MediaPipe (handCamera.ts) -> judgeShape (handshape.ts) -> signTracker (recording.ts) -> SignCamera.tsx
 ```
 
-Semuanya berjalan di browser. Video dan titik tangan tidak dikirim dan tidak disimpan.
+Semuanya berjalan di browser. Video dan titik tangan tidak dikirim dan tidak disimpan. Tahap **Gerakan** di pelajaran angka dan paket
+abjad (`GestureStage.tsx`) memakai alur yang sama.
 
 ## Menjalankan
 

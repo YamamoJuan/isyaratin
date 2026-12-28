@@ -3,7 +3,8 @@ import { Award, BookOpen, Camera, ChartNoAxesColumn, ChevronRight, Hand, Layers,
 import { HeroHand } from "@/components/landing/HeroHand";
 import { TryQuiz } from "@/components/landing/TryQuiz";
 import { ButtonLink } from "@/components/ui/Button";
-import { HandImage, Stage } from "@/components/ui/Stage";
+import { LessonPicture } from "@/components/ui/SignMedia";
+import { Stage } from "@/components/ui/Stage";
 import curriculum from "@/lib/data/curriculum.json";
 import { lessonsOf } from "@/lib/learning";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
@@ -16,13 +17,13 @@ const STEPS = [
     title: "Belajar",
     text: "Satu gagasan per layar, dengan tangan yang bisa kamu putar.",
   },
-  { icon: Layers, look: "bg-lime", title: "Latihan", text: "Balik kartu, ingat artinya, lalu ulang yang belum hafal." },
+  { icon: Layers, look: "bg-lime", title: "Latihan", text: "Balik kartu, tirukan angka dan huruf di depan kamera, lalu ulang yang belum hafal." },
   { icon: Puzzle, look: "bg-lavender", title: "Tantangan", text: "Pasangkan, urutkan, dan tebak dalam kuis singkat." },
   {
     icon: Award,
     look: "bg-stage",
     title: "Kuasai",
-    text: "Lulus kuis akhir, lalu peragakan sendiri di ujian praktik.",
+    text: "Lulus kuis akhir, lalu ujian praktik di kursus yang memilikinya.",
   },
 ];
 
@@ -65,7 +66,7 @@ export default function HomePage() {
       <section className="grid items-center gap-8 pt-4 md:grid-cols-2 md:gap-12 md:pt-8">
         <div>
           <h1 className="text-balance text-[2.75rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
-            Belajar BISINDO, satu isyarat setiap kali
+            Belajar BISINDO, satu isyarat setiap hari
           </h1>
           <p className="mt-5 max-w-md text-lg text-ink-soft">
             Pelajaran singkat, kartu, dan kuis yang membuatmu ingin kembali besok.
@@ -121,9 +122,9 @@ export default function HomePage() {
           <h2 className="text-balance text-title">Dibuat supaya kamu ingat, bukan hanya menonton</h2>
           <div className="mt-6 rounded-3xl bg-accent-soft p-5">
             <Camera className="h-7 w-7 text-accent" aria-hidden="true" />
-            <h3 className="mt-3 font-bold">Ujian praktik dengan kamera</h3>
+            <h3 className="mt-3 font-bold">Latihan gerakan dengan kamera</h3>
             <p className="mt-1 text-sm">
-              Sedang disiapkan. Nantinya setiap kursus ditutup dengan memperagakan isyaratnya sendiri.
+              Untuk angka dan sebagian besar huruf, kamera membandingkan bentuk jarimu dengan video tim kami. Isyarat lain kamu bandingkan sendiri dengan contohnya.
             </p>
           </div>
         </div>
@@ -148,7 +149,7 @@ export default function HomePage() {
                 className="group flex h-full overflow-hidden rounded-3xl border border-line/60 bg-card shadow-card transition hover:-translate-y-1 hover:border-primary active:translate-y-0"
               >
                 <Stage className="w-32 shrink-0 rounded-none sm:w-40">
-                  <HandImage poseId={lessonsOf(course).at(-1)!.pose_id} alt="" className="absolute inset-0" />
+                  <LessonPicture lesson={lessonsOf(course).at(-1)!} className="absolute inset-0" />
                 </Stage>
                 <span className="p-5">
                   <span className="flex items-center gap-1 text-heading">
@@ -195,7 +196,7 @@ export default function HomePage() {
           Mulai belajar
         </ButtonLink>
         <p className="mx-auto mt-8 max-w-xl text-sm">
-          Bentuk tangan di sini masih ilustrasi satu tangan dan belum diverifikasi sebagai BISINDO. IsyaratIN adalah
+          Ilustrasi dan video di sini belum diverifikasi sebagai BISINDO. IsyaratIN adalah
           tempat belajar, bukan penerjemah bahasa isyarat.
         </p>
       </section>

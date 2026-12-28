@@ -10,6 +10,7 @@ import { WhenReady } from "@/components/learning/WhenReady";
 import { useAchievements } from "@/components/profile/useAchievements";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card, Notice, ProgressBar } from "@/components/ui/feedback";
+import { LessonPicture } from "@/components/ui/SignMedia";
 import { HandImage, Stage } from "@/components/ui/Stage";
 import { useAuth } from "@/lib/context/AuthContext";
 import { getLevelInfo } from "@/lib/gamification";
@@ -179,7 +180,11 @@ function Today({ courses, progress, isDemo, children }: TodayProps) {
           </p>
         </div>
         <Stage className="h-44 rounded-none sm:h-auto">
-          <HandImage poseId={lesson?.pose_id ?? "baik"} alt="" priority className="sm:absolute sm:inset-0" />
+          {lesson ? (
+            <LessonPicture key={lesson.id} lesson={lesson} priority className="sm:absolute sm:inset-0" />
+          ) : (
+            <HandImage poseId="baik" alt="" priority className="sm:absolute sm:inset-0" />
+          )}
         </Stage>
       </section>
       {children}

@@ -15,6 +15,8 @@ Soal gambar dan soal video adalah jenis yang sama: jika `video_url` terisi, vide
 
 **T-03 Kursus selesai hanya lewat ujian praktik.** `course_completed = semua pelajaran && semua latihan dan kuis akhir lulus (70) && ujian praktik lulus`. Ditegakkan tiga kali di database: `start_assessment_secure` memeriksa syarat, `record_assessment_result` hanya untuk `service_role`, dan trigger pada `course_enrollments` menolak status `completed` tanpa hasil ujian yang lulus. Baris lama yang sudah `completed` tidak diubah.
 
+Kursus tanpa baris di `practical_assessments` (abjad) tampil selesai kalau semua pelajaran, latihan, dan kuis akhirnya lulus. Itu dihitung di `courseStatus`. Di database pendaftarannya tetap `active`: tidak ada sertifikat, XP ujian, atau pencapaian kursus.
+
 **T-04 Deteksi tangan bukan bukti isyarat benar.** `record_assessment_result` menghitung skor dari `verified` per isyarat dan menolak hasil tanpa isyarat yang diwajibkan. Selama `integration_status = 'pending'`, percobaan ujian tidak bisa dibuat. Migration 012 membuka hanya ujian yang isinya tepat angka 1 sampai 5. Ujian kursus pertama (Halo, Terima kasih, Belajar, Baik) tetap `pending`, karena belum ada pemeriksa dan contoh acuannya.
 
 **T-05 Ujian praktik lewat kamera.** Alurnya:
@@ -27,6 +29,10 @@ Soal gambar dan soal video adalah jenis yang sama: jika `video_url` terisi, vide
 Kalau jaringan putus, gambarnya tetap ada di halaman dan bisa dikirim lagi. Permintaan yang sama untuk percobaan yang sudah dinilai hanya mengembalikan hasil yang tersimpan.
 
 **Batasnya:** titik tangan berasal dari browser pengguna. Penilaian ulang menolak halaman yang diubah atau data yang salah, tetapi orang yang berniat curang masih bisa menulis titik tangan palsu yang benar bentuknya. Ini bukan pengawasan ujian. Yang diperiksa hanya bentuk jari, bukan keabsahannya sebagai BISINDO.
+
+**T-05a Tahap Gerakan berasal dari kartu.** `cameraSign` (`src/lib/lessonFlow.ts`) membaca isyarat dari nama file video kartu: `/videos/huruf_a.mp4` menjadi `HURUF_A`. Kalau `isShapeLabel` menerimanya, kamera memeriksa jarinya. Kalau tidak, seperti beberapa huruf dan semua kalimat, kamera hanya menjadi cermin: pengguna membandingkan sendiri, dan layarnya mengatakan itu. Tidak ada kolom baru di database.
+
+**T-05b Video YouTube hanya diputar, tidak disalin.** Kalimat sehari-hari memakai dua video Dan Hyuk berlisensi standar YouTube. Video, gambar, suara, dan titik tangannya tidak boleh masuk repo. `youTubeClip` (`src/lib/signVideo.ts`) hanya menerima alamat `https://www.youtube-nocookie.com/embed/ID?start=N&end=N&rel=0` dari video yang terdaftar di sana, dan pemutarnya selalu menampilkan nama pembuat serta tautan ke video aslinya. Alamat lain selain `/videos/nama.mp4` dianggap tidak ada. Kalau YouTube tidak bisa dibuka, kalimat, arti, dan urutan katanya tetap tampil dan pelajaran tetap bisa selesai. Kalimatnya tertulis di dalam gambar video, jadi kuis tidak memutar videonya.
 
 **T-06 Waktu selalu Asia/Jakarta.** Runtun, target, tantangan, dan grafik memakai hari yang sama. Pilihan zona waktu di profil dihapus, kolomnya tetap ada.
 

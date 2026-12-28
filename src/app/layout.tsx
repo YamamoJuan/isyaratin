@@ -12,7 +12,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: { default: "IsyaratIN", template: "%s | IsyaratIN" },
-  description: "Belajar BISINDO selangkah demi selangkah: pelajaran singkat, kartu, kuis, dan progres yang terlihat.",
+  description: "Belajar BISINDO, satu isyarat setiap hari: pelajaran singkat, kartu, kuis, dan progres yang terlihat.",
 };
 
 export const viewport: Viewport = { themeColor: "#FBF8F2" };

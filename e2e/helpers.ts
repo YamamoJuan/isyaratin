@@ -63,3 +63,30 @@ export async function takeLesson(page: Page) {
   await expect(finished).toBeVisible();
   return score;
 }
+
+/** A webcam that shows a still from one of the team's videos, such as "angka_1". Call before opening the page. */
+export async function fakeWebcam(page: Page) {
+  await page.addInitScript(() => {
+    const canvas = Object.assign(document.createElement("canvas"), { width: 1280, height: 720 });
+    const video = Object.assign(document.createElement("video"), { muted: true });
+    setInterval(() => {
+      const context = canvas.getContext("2d")!;
+      const scale = Math.min(1280 / (video.videoWidth || 1), 720 / (video.videoHeight || 1));
+      const [w, h] = [video.videoWidth * scale, video.videoHeight * scale];
+      context.fillRect(0, 0, 1280, 720);
+      if (video.readyState >= 2) context.drawImage(video, (1280 - w) / 2, (720 - h) / 2, w, h);
+    }, 33);
+    Object.assign(window, {
+      show: (name: string, at: number) => {
+        video.src = `/videos/${name}.mp4`;
+        video.currentTime = at;
+      },
+    });
+    navigator.mediaDevices.getUserMedia = async () => canvas.captureStream(30);
+  });
+  return (name: string, at = 0.8) =>
+    page.evaluate(([name, at]) => (window as unknown as { show: (n: string, at: number) => void }).show(name, at), [name, at] as const);
+}
+
+/** Tests never load YouTube; the app has to work without it anyway. */
+export const blockYouTube = (page: Page) => page.route(/youtube/, (route) => route.abort());

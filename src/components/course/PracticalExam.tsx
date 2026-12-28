@@ -6,9 +6,10 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { Confetti, Rewards } from "@/components/ui/Celebration";
 import { Notice, ProgressBar } from "@/components/ui/feedback";
 import { StepHeading } from "@/components/ui/StepHeading";
-import { isCheckable, type ExamRequest, type ExamResult } from "@/lib/assessment/contract";
+import type { ExamRequest, ExamResult } from "@/lib/assessment/contract";
 import { judgeHold } from "@/lib/assessment/judge";
 import { useLearning } from "@/lib/context/LearningContext";
+import { isShapeLabel } from "@/lib/gesture/handshape";
 import { rpc } from "@/lib/lms/repository";
 import type { LmsCourse, PracticalAssessment } from "@/types/lms";
 
@@ -165,7 +166,7 @@ export function PracticalExam({
   if (task) {
     // The page offers only exams whose signs can all be checked.
     const { label, title } = task;
-    if (!isCheckable(label)) return <ExamUnavailable />;
+    if (!isShapeLabel(label)) return <ExamUnavailable />;
     return (
       <>
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">

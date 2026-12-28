@@ -44,14 +44,23 @@ it("locks a lesson until those before it are done, but never a finished one", ()
   expect(courseProgress(soon, []).total).toBe(1);
 });
 
-it("completes a course only with a certificate", () => {
-  const [a] = courses;
+it("completes a course with an assessment only with a certificate", () => {
+  const a = { ...courses[0], assessment: {} } as LmsCourse;
   const done = { ...EMPTY_PROGRESS, completedLessonIds: ["a1", "a2", "a3"], passedQuizIds: ["a1", "a2"] };
   expect(courseStatus(a, done)).toMatchObject({ lessonsDone: true, assessmentOpen: false, unpassed: [{ id: "a3" }] });
   const passed = { ...done, passedQuizIds: ["a1", "a2", "a3", "a"] };
   expect(courseStatus(a, passed)).toMatchObject({ assessmentOpen: true, completed: false });
   expect(courseStatus(a, { ...passed, certificateCourseIds: ["a"] }).completed).toBe(true);
   expect(courseStatus(courses[2], { ...EMPTY_PROGRESS, passedQuizIds: ["c"] }).assessmentOpen).toBe(false);
+});
+
+it("completes a course without an assessment by its lessons, exercises and final quiz", () => {
+  const b = { ...courses[1], assessment: null };
+  const done = { ...EMPTY_PROGRESS, completedLessonIds: ["b1"], passedQuizIds: ["b"] };
+  expect(courseStatus(b, done).completed).toBe(false);
+  expect(courseStatus(b, { ...done, passedQuizIds: ["b1"] }).completed).toBe(false);
+  expect(courseStatus(b, { ...done, passedQuizIds: ["b1", "b"] }).completed).toBe(true);
+  expect(courseStatus({ ...courses[2], assessment: null }, { ...EMPTY_PROGRESS, passedQuizIds: ["c"] }).completed).toBe(false);
 });
 
 it("reviews cards of finished lessons, unknown ones first", () => {

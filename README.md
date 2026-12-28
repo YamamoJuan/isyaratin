@@ -1,6 +1,6 @@
 # IsyaratIN
 
-Tempat belajar BISINDO selangkah demi selangkah: pelajaran singkat, kartu, kuis, dan progres.
+Belajar BISINDO, satu isyarat setiap hari: pelajaran singkat, kartu, kuis, dan progres.
 
 **Materi belum diverifikasi sebagai BISINDO.** Semua pose dan kosakata adalah ilustrasi dan ditandai begitu di aplikasi. Modelnya satu tangan, sedangkan banyak isyarat BISINDO memakai dua tangan dan ekspresi wajah.
 
@@ -11,9 +11,9 @@ Tempat belajar BISINDO selangkah demi selangkah: pelajaran singkat, kartu, kuis,
 | `/` | Halaman depan |
 | `/dashboard` | Pelajaran berikutnya, level, runtun, target dan tantangan harian |
 | `/kursus`, `/kursus/[slug]` | Katalog dan peta belajar, bisa dilihat tanpa akun |
-| `/belajar/[lessonId]` | Pelajaran, selangkah demi selangkah, lalu kartu dan latihan |
+| `/belajar/[lessonId]` | Pelajaran: materi, kartu, tirukan gerakannya di depan kamera (bisa dilewati), lalu latihan |
 | `/kartu` | Ulas kartu dari pelajaran yang selesai |
-| `/kuis`, `/kuis/[pelajaran]`, `/kuis/semua`, `/kuis/harian`, `/kuis/akhir-[kursus]` | Kuis per pelajaran, campuran, tantangan harian, kuis akhir |
+| `/kuis`, `/kuis/[pelajaran]`, `/kuis/semua`, `/kuis/harian`, `/kuis/akhir-[kursus]` | Paket kuis per kursus, campuran, tantangan harian, kuis akhir |
 | `/ujian/[slug]` | Syarat dan status ujian praktik. Kursus angka dinilai lewat kamera setelah migrasi 012 dan `SUPABASE_SERVICE_ROLE_KEY` terpasang; kursus lain belum bisa diambil |
 | `/praktik` | Kamera, **eksperimental**, tidak memengaruhi nilai atau XP: [docs/praktik-kamera.md](docs/praktik-kamera.md) |
 | `/alfabet` | Video huruf A sampai Z |
@@ -47,6 +47,8 @@ Materi berasal dari migration SQL. `src/lib/data/curriculum.json` dan `src/lib/s
 ## Video isyarat
 
 Ada di `public/videos/`, dua file per isyarat: `angka_1.av1.mp4` (AV1, kecil) dan `angka_1.mp4` (H.264, cadangan untuk browser lama). Dibuat di repo `isyaratin-ml` dengan `scripts/export_app_videos.py`, yang juga memburamkan latar. Kalau filenya tidak ada, aplikasi menampilkan ilustrasi.
+
+Kalimat sehari-hari diputar langsung dari YouTube: [part 1](https://www.youtube.com/watch?v=NaafQwd0XEY) dan [part 2](https://www.youtube.com/watch?v=pgyXPdeucQc) dari "Kalimat Sehari-hari dalam BISINDO" oleh Dan Hyuk. Jangan salin videonya ke repo ini.
 
 ## Dokumen
 
