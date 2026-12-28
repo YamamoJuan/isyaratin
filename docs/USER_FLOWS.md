@@ -2,7 +2,7 @@
 
 ## Navigasi
 
-Empat menu dan profil, sama di semua perangkat. Desktop: bilah atas. Ponsel: bilah bawah. Profil selalu berupa avatar di kanan atas.
+Empat menu dan profil, sama di semua perangkat. Desktop: bilah atas. Ponsel: bilah bawah. Profil selalu berupa avatar di kanan atas, juga di halaman muka. Tombol **Masuk** hanya tampil kalau belum masuk.
 
 | Menu | Halaman | Menjawab |
 |---|---|---|

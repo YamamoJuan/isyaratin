@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/layout/Logo";
-import { ButtonLink } from "@/components/ui/Button";
+import { SignInOrProfile } from "@/components/profile/ProfileLink";
 
 const LINKS = [
   { href: "/#cara", label: "Cara belajar" },
@@ -22,9 +22,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           <nav aria-label="Menu" className="hidden gap-6 sm:flex">
             {links}
           </nav>
-          <ButtonLink href="/masuk" variant="secondary">
-            Masuk
-          </ButtonLink>
+          <SignInOrProfile />
         </div>
       </header>
       <main className="flex-1">{children}</main>

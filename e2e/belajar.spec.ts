@@ -316,6 +316,7 @@ test.describe("signed in, on the real migrations", () => {
     await page.unroute("**/auth/v1/logout**");
     await page.getByRole("button", { name: "Keluar" }).click();
     await expect(page.getByText("Kamu sudah keluar")).toBeVisible();
+    await expect(page.getByRole("banner").getByRole("link", { name: "Masuk" })).toBeVisible();
     await page.goto("/profil");
     await expect(page).toHaveURL(/masuk/);
   });
@@ -354,6 +355,28 @@ test.describe("signed in, on the real migrations", () => {
     await avatar.click();
     await expect(page.getByRole("heading", { level: 1, name: "Rani Putri" })).toBeVisible();
     await expect(avatar).toHaveAttribute("aria-current", "page");
+
+    // The front page knows who is signed in too, and never offers to sign in, not even while it loads.
+    const signInLink = page.getByRole("banner").getByRole("link", { name: "Masuk" });
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route("**/auth/v1/user**", async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto("/");
+    await expect(signInLink).toHaveCount(0);
+    release();
+    await expect(avatar).toHaveText("R");
+    await expect(signInLink).toHaveCount(0);
+    if (process.env.SCREENSHOTS) {
+      for (const width of [360, 1280]) {
+        await page.setViewportSize({ width, height: 740 });
+        await page.screenshot({ path: `${process.env.SCREENSHOTS}/depan-${width}.png`, animations: "disabled" });
+      }
+    }
+    await avatar.click();
+    await expect(page).toHaveURL(/\/profil$/);
 
     await page.context().clearCookies();
     await page.goto("/daftar");
