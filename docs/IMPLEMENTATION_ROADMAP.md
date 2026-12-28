@@ -5,12 +5,12 @@
 | 1. Fondasi | Token desain, halaman muka, dasbor, katalog, kursus, navigasi | Selesai |
 | 2. Belajar | Kartu belajar, enam jenis soal, materi teori bersumber, ulasan kartu | Selesai |
 | 3. Gamifikasi | XP terkonfigurasi, 5 level, runtun, target harian, tantangan harian, pencapaian, peringkat | Selesai |
-| 4. Data | Migration 008 dan 009, syarat kelulusan di database, tes aturan | Selesai dan diuji di Postgres dalam memori. **Belum diterapkan ke proyek Supabase asli** |
+| 4. Data | Migration 008 dan 009, syarat kelulusan di database, tes aturan | Selesai dan diuji di Postgres dalam memori |
 | 5. Ujian kamera | Verifikasi gerakan di ujian praktik | Terakhir. Hanya kontrak, tabel, dan halamannya yang disiapkan |
 
 ## Berikutnya, berurutan
 
-1. Cadangkan database, terapkan migration sampai 009 di proyek percobaan, lalu di proyek asli.
+1. Terapkan setiap migration baru sesuai [SUPABASE_SETUP.md](../SUPABASE_SETUP.md), lalu uji pendaftaran dan masuk dengan akun sungguhan.
 2. Putuskan materi rilis pertama dan cara memvalidasi label BISINDO, dan catat izin tampil penanda isyarat.
 3. Ekspor klip per isyarat, unggah ke Supabase Storage, isi `video_url` pada kartu dan soal. Tampilan sudah memutarnya, dengan ulang dan gerak lambat.
 4. Isi pelajaran yang bertanda "segera hadir" setelah materinya terverifikasi.

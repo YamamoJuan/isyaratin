@@ -49,6 +49,26 @@ export const EMPTY_PROGRESS: Progress = {
   achievementCodes: [],
 };
 
+/** Demo progress as saved in the browser, which older versions and people can write too: unusable fields start empty. */
+export function savedProgress(saved: unknown): Progress {
+  const from = (saved ?? {}) as Record<string, unknown>;
+  const ids = (value: unknown): string[] => (Array.isArray(value) ? value.filter((id) => typeof id === "string") : []);
+  const isScore = (value: unknown): value is QuizScore => {
+    const score = value as Partial<QuizScore> | null;
+    return typeof score?.correct === "number" && typeof score.total === "number";
+  };
+  return {
+    ...EMPTY_PROGRESS,
+    completedLessonIds: ids(from.completedLessonIds),
+    lastLessonId: typeof from.lastLessonId === "string" ? from.lastLessonId : null,
+    quizScores: Object.fromEntries(
+      Object.entries(from.quizScores ?? {}).filter((entry): entry is [string, QuizScore] => isScore(entry[1]))
+    ),
+    passedQuizIds: ids(from.passedQuizIds),
+    understoodCardIds: ids(from.understoodCardIds),
+  };
+}
+
 /** The lessons that can be learned and that a course requires. */
 export const lessonsOf = (course: LmsCourse): LmsLesson[] =>
   course.modules.flatMap((m) => m.lessons.filter((l) => !l.is_coming_soon));

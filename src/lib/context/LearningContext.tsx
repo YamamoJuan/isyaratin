@@ -2,7 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/lib/context/AuthContext";
-import { EMPTY_PROGRESS, PASS_SCORE, type Progress, type QuizScore } from "@/lib/learning";
+import { EMPTY_PROGRESS, PASS_SCORE, savedProgress, type Progress, type QuizScore } from "@/lib/learning";
 import * as repository from "@/lib/lms/repository";
 import type { LessonReward, LmsCourse } from "@/types/lms";
 
@@ -33,7 +33,7 @@ const DEMO_KEY = "isyaratin-demo-progress";
 
 function readDemo(): Progress {
   try {
-    return { ...EMPTY_PROGRESS, ...JSON.parse(localStorage.getItem(DEMO_KEY) ?? "{}") };
+    return savedProgress(JSON.parse(localStorage.getItem(DEMO_KEY) ?? "{}"));
   } catch {
     return EMPTY_PROGRESS;
   }

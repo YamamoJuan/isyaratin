@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cardsToReview, courseProgress, courseStatus, currentStreak, EMPTY_PROGRESS, findLesson, lockedBy, nextUp } from "@/lib/learning";
+import { cardsToReview, courseProgress, courseStatus, currentStreak, EMPTY_PROGRESS, findLesson, lockedBy, nextUp, savedProgress } from "@/lib/learning";
 import type { LmsCourse } from "@/types/lms";
 
 /** Course a: module 1 with a1, a2, then module 2 with a3, locked by module 1. Course b: b1. Course c: empty. */
@@ -70,4 +70,17 @@ it("a streak lasts through today and ends after a missed day", () => {
   expect(currentStreak(4, "2026-02-28", "2026-03-01")).toBe(4);
   expect(currentStreak(4, "2026-02-27", "2026-03-01")).toBe(0);
   expect(currentStreak(0, null, "2026-03-01")).toBe(0);
+});
+
+it("reads saved demo progress, and drops only what cannot be used", () => {
+  const good = { completedLessonIds: ["a1"], lastLessonId: "a2", quizScores: { a1: { correct: 2, total: 3 } }, passedQuizIds: ["a1"] };
+  expect(savedProgress(good)).toEqual({ ...EMPTY_PROGRESS, ...good });
+  expect(savedProgress({ ...good, passedQuizIds: "a1", lastLessonId: 5, quizScores: { ...good.quizScores, a2: null } })).toEqual({
+    ...EMPTY_PROGRESS,
+    ...good,
+    passedQuizIds: [],
+    lastLessonId: null,
+  });
+  const nothing = { completedLessonIds: null, quizScores: null, passedQuizIds: null, understoodCardIds: [null] };
+  for (const saved of [null, 5, "x", [], {}, nothing]) expect(savedProgress(saved)).toEqual(EMPTY_PROGRESS);
 });

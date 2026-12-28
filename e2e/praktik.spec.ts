@@ -143,6 +143,7 @@ test("a gesture unlike every example gives unknown", async () => {
   const page = await openPage("angka1");
   // The real recording with its points folded together, judged by the real model.
   await page.route("**/api/gesture/recognize", async (route) => {
+    if (route.request().method() === "GET") return route.continue(); // the status check
     const body = route.request().postDataJSON();
     for (const frame of body.frames) {
       for (const hand of frame.hands) hand.landmarks = [...hand.landmarks].reverse();

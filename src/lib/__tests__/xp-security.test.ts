@@ -91,6 +91,17 @@ describe("what a signed-in learner cannot do", () => {
     expect((await db.query(promote, [user])).rows).toEqual([{ role: "admin" }]);
   });
 
+  it("read the leaderboard without signing in, or give themselves an endless name", async () => {
+    const board = "select full_name from public.get_leaderboard()";
+    await expect(asUser(db, "", board, [], "anon")).rejects.toThrow(/permission denied/);
+    // This account signed up without a name: its email address must not become one.
+    expect(await asUser(db, user, board)).toContainEqual({ full_name: "Pemelajar IsyaratIN" });
+    expect(JSON.stringify(await asUser(db, user, board))).not.toContain(user);
+    const rename = "update public.profiles set full_name = $2 where id = $1 returning id";
+    await expect(asUser(db, user, rename, [user, "a".repeat(81)])).rejects.toThrow(/profiles_full_name_length/);
+    expect(await asUser(db, user, rename, [user, "a".repeat(80)])).toHaveLength(1);
+  });
+
   it("change lessons, quizzes or achievements", async () => {
     for (const change of [
       "lessons set xp_reward = 9999 returning id",
@@ -221,6 +232,19 @@ it("the loopholes were real: without migration 005 both pay out", async () => {
   await asUser(db, user, "select public.award_xp_internal($1, 'lesson_complete', 'x', 9999, 'k')", [user]);
   await callAs(db, user, "submit_quiz_attempt_secure", [null, JSON.stringify(Array(100).fill(RIGHT))]);
   expect(await totalXp(db, user)).toBeGreaterThanOrEqual(9999 + 2500);
+  await db.close();
+}, 30_000);
+
+it("010 closes a leaderboard that was open to everyone, and can run again without changing names", async () => {
+  const db = await openDatabase("010");
+  const user = "aaaaaaaa-0000-4000-8000-000000000010";
+  await addUser(db, user);
+  const board = "select full_name from public.get_leaderboard()";
+  expect(await asUser(db, "", board, [], "anon")).toEqual([{ full_name: user }]);
+  await db.query("update public.profiles set full_name = repeat('a', 200)");
+  for (let i = 0; i < 2; i++) await applyMigration(db, "010");
+  await expect(asUser(db, "", board, [], "anon")).rejects.toThrow(/permission denied/);
+  expect(await asUser(db, user, board)).toEqual([{ full_name: "a".repeat(200) }]);
   await db.close();
 }, 30_000);
 
