@@ -12,7 +12,7 @@
 
 1. Terapkan setiap migration baru sesuai [SUPABASE_SETUP.md](../SUPABASE_SETUP.md), lalu uji pendaftaran dan masuk dengan akun sungguhan.
 2. Putuskan materi rilis pertama dan cara memvalidasi label BISINDO, dan catat izin tampil penanda isyarat.
-3. Ekspor klip per isyarat, unggah ke Supabase Storage, isi `video_url` pada kartu dan soal. Tampilan sudah memutarnya, dengan ulang dan gerak lambat.
+3. Tambah video untuk kosakata. Angka 1 sampai 5 dan huruf A sampai Z sudah memakai rekaman tim (migration 011).
 4. Isi pelajaran yang bertanda "segera hadir" setelah materinya terverifikasi.
 5. Uji dengan 3 sampai 5 calon pengguna, termasuk teman Tuli.
 6. Tahap 5. Syarat mulai: ada pengenal gerakan yang diuji dengan orang di luar data latih.

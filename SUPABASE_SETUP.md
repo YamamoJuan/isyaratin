@@ -32,6 +32,7 @@ Buka **Supabase Dashboard → SQL Editor** dan jalankan semua file berikut secar
 8. `supabase/migrations/008_learning_platform.sql` — Kartu belajar, enam jenis soal, tantangan dan target harian, statistik, XP yang bisa diatur, serta ujian praktik sebagai satu-satunya cara menyelesaikan kursus. Kalau 005 atau 006 dijalankan ulang, jalankan 008 lagi sesudahnya.
 9. `supabase/migrations/009_learning_content.sql` — Materi teori bersumber, kartu, dan soal baru. Isinya hanya diterapkan sekali.
 10. `supabase/migrations/010_leaderboard_privacy.sql` — Peringkat hanya bisa dibaca setelah masuk, dan nama akun baru tidak lagi diambil dari alamat email. Aman dijalankan ulang.
+11. `supabase/migrations/011_sign_videos.sql` — Video tim untuk angka 1 sampai 5 di pelajaran, kartu, dan kuis. Aman dijalankan ulang.
 
 ## 3. Memperbarui Database yang Sudah Dipakai
 
@@ -55,7 +56,7 @@ Langkah ini untuk database yang berhenti di 004. Menjalankan 005 lagi aman.
           not has_function_privilege('authenticated', 'public.award_xp_internal(uuid, text, text, integer, text)', 'execute') as migration_005;
    ```
 
-5. Jalankan isi `010_leaderboard_privacy.sql`. Database yang sudah di 009 cukup menjalankan langkah ini.
+5. Jalankan isi `010_leaderboard_privacy.sql`, lalu `011_sign_videos.sql`. Database yang sudah di 009 cukup menjalankan langkah ini.
 6. Muat ulang aplikasi. Kalau pesannya masih muncul, jalankan `notify pgrst, 'reload schema';` di SQL Editor.
 
 Terapkan **bersamaan** dengan versi aplikasi ini: versi lama tidak bisa menyimpan progres atau kuis setelah 006, dan versi ini tidak bisa memuat pelajaran sebelum 008. Progres, XP, runtun, kuis, dan status kursus yang sudah ada tidak berubah; ini diuji di `src/lib/__tests__/database-upgrade.test.ts`.

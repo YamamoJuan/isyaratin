@@ -59,7 +59,7 @@ function Step({ step, onAnswered }: Props) {
     case "video_embed":
       return (
         <div key={step.id} className="mx-auto max-w-2xl animate-rise">
-          <SignMedia poseId={null} videoUrl={String(payload.url)} alt={step.title} controls className="aspect-video" />
+          <SignMedia poseId={payload.poseId ? String(payload.poseId) : null} videoUrl={String(payload.url)} alt={step.title} controls className="aspect-video" />
           <StepHeading key={step.id} className="mt-5 text-title">
             {step.title}
           </StepHeading>

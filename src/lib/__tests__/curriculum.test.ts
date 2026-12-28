@@ -126,6 +126,21 @@ it("008 and 009 can run again, also after an admin deleted something", async () 
   expect((await db.query("select 1 from public.learning_cards where term = 'SIBI'")).rows).toEqual([]);
 });
 
+it("the numbers lesson shows the team's videos, and 011 can run again without bringing deleted questions back", async () => {
+  const numbers = lessons().find((l) => l.slug === "angka-dasar")!;
+  const urls = [1, 2, 3, 4, 5].map((n) => `/videos/angka_${n}.mp4`);
+  expect(numbers.cards.map((c) => c.video_url)).toEqual(urls);
+  expect(numbers.contents.filter((c) => c.content_type === "video_embed").map((c) => c.payload.url)).toEqual(urls);
+  expect(bank.filter((q) => q.video_url).map((q) => q.video_url).sort()).toEqual(urls);
+  expect(JSON.stringify([courses, bank])).not.toContain("jari, telunjuk, dan jari tengah terbuka");
+
+  const count = async () => (await db.query("select id from public.quiz_questions")).rows.length;
+  await db.exec("delete from public.quiz_questions where id = md5('video5:q3')::uuid");
+  const before = await count();
+  await applyMigration(db, "011");
+  expect(await count()).toBe(before);
+});
+
 it("007 can run again, and keeps what an admin edited or deleted", async () => {
   const edited = await openDatabase("007");
   await edited.exec(`

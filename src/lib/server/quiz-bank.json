@@ -47,7 +47,7 @@
     "lesson_id": "44444444-4444-4444-8444-000000000005",
     "kind": "sign_choice",
     "prompt": "Mana bentuk tangan untuk “Angka 3”?",
-    "explanation": "Pada ilustrasi ini, ibu jari, telunjuk, dan jari tengah terbuka.",
+    "explanation": "Pada ilustrasi ini, telunjuk, jari tengah, dan jari manis tegak.",
     "pose_id": null,
     "video_url": null,
     "options": [
@@ -64,7 +64,7 @@
         "label": "Tiga Jari Aktif",
         "pose_id": "angka_tiga",
         "video_url": null,
-        "description": "Ibu jari, telunjuk, dan jari tengah terbuka, dua jari lainnya menutup.",
+        "description": "Telunjuk, jari tengah, dan jari manis tegak, dua jari lainnya menutup.",
         "is_correct": true
       },
       {
@@ -287,7 +287,7 @@
         "label": "Tiga Jari Aktif",
         "pose_id": "angka_tiga",
         "video_url": null,
-        "description": "Ibu jari, telunjuk, dan jari tengah terbuka, dua jari lainnya menutup.",
+        "description": "Telunjuk, jari tengah, dan jari manis tegak, dua jari lainnya menutup.",
         "is_correct": false
       },
       {
@@ -365,7 +365,7 @@
         "label": "Tiga Jari Aktif",
         "pose_id": "angka_tiga",
         "video_url": null,
-        "description": "Ibu jari, telunjuk, dan jari tengah terbuka, dua jari lainnya menutup.",
+        "description": "Telunjuk, jari tengah, dan jari manis tegak, dua jari lainnya menutup.",
         "is_correct": false
       },
       {
@@ -408,7 +408,7 @@
         "label": "Tiga Jari Aktif",
         "pose_id": "angka_tiga",
         "video_url": null,
-        "description": "Ibu jari, telunjuk, dan jari tengah terbuka, dua jari lainnya menutup.",
+        "description": "Telunjuk, jari tengah, dan jari manis tegak, dua jari lainnya menutup.",
         "is_correct": false
       },
       {
@@ -433,10 +433,10 @@
     "id": "1fabac81-ef3d-622b-1246-8c8594154807",
     "lesson_id": "44444444-4444-4444-8444-000000000005",
     "kind": "fill_blank",
-    "prompt": "Angka berapa pada ilustrasi ini?",
+    "prompt": "Angka berapa di video ini?",
     "explanation": "Telunjuk dan jari tengah tegak: angka 2.",
     "pose_id": "angka_dua",
-    "video_url": null,
+    "video_url": "/videos/angka_2.mp4",
     "options": [
       {
         "id": "434be627-f057-7b1c-3ea0-155a9e7d296c",
@@ -916,7 +916,7 @@
         "label": "Angka 3",
         "pose_id": "angka_tiga",
         "video_url": null,
-        "description": "Ibu jari, telunjuk, dan jari tengah terbuka.",
+        "description": "Telunjuk, jari tengah, dan jari manis tegak.",
         "is_correct": false
       },
       {
@@ -1220,7 +1220,7 @@
         "label": "Angka 3",
         "pose_id": "angka_tiga",
         "video_url": null,
-        "description": "Ibu jari, telunjuk, dan jari tengah terbuka.",
+        "description": "Telunjuk, jari tengah, dan jari manis tegak.",
         "is_correct": false
       },
       {
@@ -1424,6 +1424,178 @@
         "video_url": null,
         "description": "Isyarat yang berbeda antar komunitas",
         "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "882b2606-3aaa-e424-9224-046d36015fab",
+    "lesson_id": "44444444-4444-4444-8444-000000000005",
+    "kind": "meaning_choice",
+    "prompt": "Angka berapa di video ini?",
+    "explanation": "Telunjuk tegak: angka 1.",
+    "pose_id": null,
+    "video_url": "/videos/angka_1.mp4",
+    "options": [
+      {
+        "id": "20b7e9c1-7cd6-dd44-2c69-cf922d89d65e",
+        "label": "Angka 1",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "895fe5c1-9dce-1e87-ae14-45236b106e85",
+        "label": "Angka 2",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "23e4bdfa-91fd-6f4b-3785-e1690c029d4d",
+        "label": "Angka 3",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "484fda58-6c97-236d-6b22-f0231527363d",
+        "label": "Angka 5",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "80e0a61b-1153-e4da-1fab-824042712dc8",
+    "lesson_id": "44444444-4444-4444-8444-000000000005",
+    "kind": "meaning_choice",
+    "prompt": "Angka berapa di video ini?",
+    "explanation": "Telunjuk, jari tengah, dan jari manis tegak: angka 3.",
+    "pose_id": null,
+    "video_url": "/videos/angka_3.mp4",
+    "options": [
+      {
+        "id": "36a092e1-581c-f756-6371-2d2d784d93c0",
+        "label": "Angka 2",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "97f13e90-af57-ac6d-728a-5b69897e4c20",
+        "label": "Angka 3",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "78739211-9215-5e5e-dafd-aa32c690cd16",
+        "label": "Angka 4",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "8278af6c-5fd4-b7b4-a39a-7e115ac45edf",
+        "label": "Angka 5",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "36bfdf40-3ce9-b342-dff6-120bd56b2388",
+    "lesson_id": "44444444-4444-4444-8444-000000000005",
+    "kind": "meaning_choice",
+    "prompt": "Angka berapa di video ini?",
+    "explanation": "Empat jari tegak, ibu jari melipat: angka 4.",
+    "pose_id": null,
+    "video_url": "/videos/angka_4.mp4",
+    "options": [
+      {
+        "id": "03628577-2ce1-968a-4939-75696d6119d3",
+        "label": "Angka 1",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "95dd7a8f-b092-4ea4-a67a-7a85ce5e354f",
+        "label": "Angka 3",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "30d20b70-40da-1e2a-44f2-59db6379d564",
+        "label": "Angka 4",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "b7374b1a-2479-8b4b-320a-18f767aa2089",
+        "label": "Angka 5",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "d74b62ad-4e40-7691-8de4-e3028c4935dc",
+    "lesson_id": "44444444-4444-4444-8444-000000000005",
+    "kind": "meaning_choice",
+    "prompt": "Angka berapa di video ini?",
+    "explanation": "Kelima jari terbuka: angka 5.",
+    "pose_id": null,
+    "video_url": "/videos/angka_5.mp4",
+    "options": [
+      {
+        "id": "fe543af4-d80b-01fe-d2f0-cf79c4c7a967",
+        "label": "Angka 2",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "7c4ddfbd-ef63-a130-d7ef-765678f6aa67",
+        "label": "Angka 3",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "7ecdbcd9-4fa0-f107-c0da-50167cced6ac",
+        "label": "Angka 4",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "49a369f7-db1a-dbd7-ddb1-bbf92ea18e65",
+        "label": "Angka 5",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
       }
     ]
   }

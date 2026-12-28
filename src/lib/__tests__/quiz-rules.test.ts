@@ -62,8 +62,9 @@ describe("saved quizzes", () => {
 
   it("asks about finished lessons first in a mix", async () => {
     await db.query("insert into public.lesson_progress (user_id, lesson_id, status) values ($1, $2, 'completed')", [user, NUMBERS]);
-    const first = (await start()).questions.slice(0, ofLesson(NUMBERS).length).map((q) => q.id);
-    expect(first.sort()).toEqual(ofLesson(NUMBERS).map((q) => q.id).sort());
+    const finished = ofLesson(NUMBERS).map((q) => q.id);
+    const first = (await start()).questions.slice(0, finished.length).map((q) => q.id);
+    expect(finished).toEqual(expect.arrayContaining(first));
   });
 
   it("varies the order of the options", async () => {

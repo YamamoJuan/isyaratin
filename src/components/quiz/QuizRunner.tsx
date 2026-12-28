@@ -196,7 +196,7 @@ export function QuizRunner({ scope, close, progressFrom = 0, above, onFinish }: 
               poseId={question.pose_id}
               videoUrl={question.video_url}
               controls
-              className="mt-5 h-56 sm:h-64"
+              className={cn("mt-5", question.video_url ? "aspect-video" : "h-56 sm:h-64")}
             />
           )}
           <div className="mt-5">

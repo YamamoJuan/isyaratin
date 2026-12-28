@@ -14,55 +14,82 @@ interface Props {
   className?: string;
 }
 
-/** How a sign is shown: its video when there is one, otherwise the illustration. */
+/** The app's own videos have a smaller AV1 copy next to the H.264 file, which every browser can play. */
+const sourcesOf = (url: string) =>
+  url.startsWith("/videos/")
+    ? [{ src: url.replace(/\.mp4$/, ".av1.mp4"), type: 'video/mp4; codecs="av01.0.05M.10"' }, { src: url }]
+    : [{ src: url }];
+
+/** How a sign is shown: its video when there is one that loads, otherwise the illustration. */
 export function SignMedia({ poseId, videoUrl, alt, controls, className }: Props) {
   const video = useRef<HTMLVideoElement>(null);
   const [slow, setSlow] = useState(false);
-  if (!videoUrl) {
+  const [missing, setMissing] = useState<string | null>(null);
+  if (!videoUrl || missing === videoUrl) {
     return (
-      <Stage className={className}>{poseId && <HandImage poseId={poseId} alt={alt} />}</Stage>
+      <Stage className={className}>
+        {poseId ? (
+          <HandImage poseId={poseId} alt={alt} />
+        ) : (
+          videoUrl && <p className="flex h-full items-center justify-center p-4 font-semibold">Video belum bisa dimuat</p>
+        )}
+      </Stage>
     );
   }
-  const button = "flex min-h-11 items-center gap-2 rounded-xl bg-card px-3 text-sm font-semibold";
-  return (
+  const sources = sourcesOf(videoUrl);
+  const button =
+    "flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-card px-4 text-sm font-semibold hover:bg-mist";
+  const player = (
     <Stage className={className}>
       <video
+        key={videoUrl}
         ref={video}
-        src={videoUrl}
         aria-label={alt || "Video isyarat"}
         autoPlay
         loop={!controls}
         muted
         playsInline
+        onLoadedMetadata={(event) => {
+          event.currentTarget.playbackRate = slow ? 0.5 : 1;
+        }}
         className="h-full w-full object-contain"
-      />
-      {controls && (
-        <div className="absolute inset-x-3 bottom-3 flex justify-between">
-          <button
-            type="button"
-            className={button}
-            onClick={() => {
-              video.current!.currentTime = 0;
-              void video.current!.play();
-            }}
-          >
-            <RotateCcw className="h-5 w-5" aria-hidden="true" />
-            Ulangi
-          </button>
-          <button
-            type="button"
-            aria-pressed={slow}
-            className={cn(button, slow && "bg-accent text-white")}
-            onClick={() => {
-              video.current!.playbackRate = slow ? 1 : 0.5;
-              setSlow(!slow);
-            }}
-          >
-            <Gauge className="h-5 w-5" aria-hidden="true" />
-            Lambat
-          </button>
-        </div>
-      )}
+      >
+        {sources.map((source, i) => (
+          <source key={source.src} {...source} onError={i === sources.length - 1 ? () => setMissing(videoUrl) : undefined} />
+        ))}
+      </video>
     </Stage>
+  );
+  if (!controls) return player;
+  return (
+    <div>
+      {player}
+      {/* Below the picture: on top they would cover the hands. */}
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        <button
+          type="button"
+          className={button}
+          onClick={() => {
+            video.current!.currentTime = 0;
+            void video.current!.play();
+          }}
+        >
+          <RotateCcw className="h-5 w-5" aria-hidden="true" />
+          Ulangi
+        </button>
+        <button
+          type="button"
+          aria-pressed={slow}
+          className={cn(button, slow && "border-accent bg-accent text-white hover:bg-accent")}
+          onClick={() => {
+            video.current!.playbackRate = slow ? 1 : 0.5;
+            setSlow(!slow);
+          }}
+        >
+          <Gauge className="h-5 w-5" aria-hidden="true" />
+          Lambat
+        </button>
+      </div>
+    </div>
   );
 }

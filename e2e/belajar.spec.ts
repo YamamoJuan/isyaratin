@@ -1,3 +1,4 @@
+import fs from "fs";
 import { expect, test, type Page } from "@playwright/test";
 import { APP, APP_SAVED } from "../playwright.config";
 import { answerQuestion, button, takeLesson, takeQuiz, verdict } from "./helpers";
@@ -133,6 +134,22 @@ test.describe("demo mode", () => {
     await expect(verdict(page)).toBeVisible();
   });
 
+  test("the numbers lesson plays the team's videos, and falls back to the illustration without them", async ({ page }) => {
+    test.skip(!fs.existsSync("public/videos/angka_1.mp4"), "the videos are not in public/videos");
+    await page.goto("/belajar/angka-dasar");
+    const video = page.locator("video");
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0.2);
+    await button(page, "Lambat").click();
+    expect(await video.evaluate((v: HTMLVideoElement) => v.playbackRate)).toBe(0.5);
+    await button(page, "Lanjut").click();
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentSrc)).toContain("/videos/angka_2");
+
+    await page.route("**/videos/**", (route) => route.abort());
+    await page.reload();
+    await expect(page.getByRole("main").getByRole("img")).toBeVisible();
+    await expect(video).toHaveCount(0);
+  });
+
   test("answers fit on a phone, also with corrections", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto("/kuis/angka-dasar");
@@ -247,10 +264,10 @@ test.describe("signed in, on the real migrations", () => {
     }
     // The refresh after it fails, which must not take the result away.
     await page.waitForEvent("console", (message) => message.text().startsWith("Courses could not be loaded"));
-    await expect(page.getByRole("heading", { name: /dari 8 benar/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /dari 12 benar/ })).toBeVisible();
     await page.unroute("**/rest/v1/learning_paths**");
     await page.goto("/kuis");
-    await expect(page.getByText(/Terakhir \d dari 8 benar/)).toBeVisible();
+    await expect(page.getByText(/Terakhir \d dari 12 benar/)).toBeVisible();
   });
 
   test("a failed database says so instead of showing sample courses, and recovers", async ({ page }) => {

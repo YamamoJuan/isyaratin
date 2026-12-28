@@ -1275,9 +1275,10 @@
               {
                 "id": "55555555-5555-4555-8555-000000000501",
                 "lesson_id": "44444444-4444-4444-8444-000000000005",
-                "content_type": "gesture_3d",
+                "content_type": "video_embed",
                 "title": "Angka 1",
                 "payload": {
+                  "url": "/videos/angka_1.mp4",
                   "body": "Telunjuk tegak. Jari lainnya menutup.",
                   "poseId": "angka_satu"
                 },
@@ -1286,9 +1287,10 @@
               {
                 "id": "55555555-5555-4555-8555-000000000502",
                 "lesson_id": "44444444-4444-4444-8444-000000000005",
-                "content_type": "gesture_3d",
+                "content_type": "video_embed",
                 "title": "Angka 2",
                 "payload": {
+                  "url": "/videos/angka_2.mp4",
                   "body": "Telunjuk dan jari tengah tegak. Jari lainnya menutup.",
                   "poseId": "angka_dua"
                 },
@@ -1297,10 +1299,11 @@
               {
                 "id": "55555555-5555-4555-8555-000000000503",
                 "lesson_id": "44444444-4444-4444-8444-000000000005",
-                "content_type": "gesture_3d",
+                "content_type": "video_embed",
                 "title": "Angka 3",
                 "payload": {
-                  "body": "Ibu jari, telunjuk, dan jari tengah terbuka. Dua jari lainnya menutup.",
+                  "url": "/videos/angka_3.mp4",
+                  "body": "Telunjuk, jari tengah, dan jari manis tegak. Ibu jari dan kelingking menutup.",
                   "poseId": "angka_tiga"
                 },
                 "sort_order": 3
@@ -1308,9 +1311,10 @@
               {
                 "id": "55555555-5555-4555-8555-000000000504",
                 "lesson_id": "44444444-4444-4444-8444-000000000005",
-                "content_type": "gesture_3d",
+                "content_type": "video_embed",
                 "title": "Angka 4",
                 "payload": {
+                  "url": "/videos/angka_4.mp4",
                   "body": "Empat jari tegak. Ibu jari melipat ke telapak.",
                   "poseId": "angka_empat"
                 },
@@ -1319,9 +1323,10 @@
               {
                 "id": "55555555-5555-4555-8555-000000000505",
                 "lesson_id": "44444444-4444-4444-8444-000000000005",
-                "content_type": "gesture_3d",
+                "content_type": "video_embed",
                 "title": "Angka 5",
                 "payload": {
+                  "url": "/videos/angka_5.mp4",
                   "body": "Kelima jari terbuka dan renggang.",
                   "poseId": "angka_lima"
                 },
@@ -1336,7 +1341,7 @@
                 "meaning": "Telunjuk tegak, jari lainnya menutup.",
                 "note": "",
                 "pose_id": "angka_satu",
-                "video_url": null,
+                "video_url": "/videos/angka_1.mp4",
                 "sort_order": 1
               },
               {
@@ -1346,17 +1351,17 @@
                 "meaning": "Telunjuk dan jari tengah tegak, jari lainnya menutup.",
                 "note": "",
                 "pose_id": "angka_dua",
-                "video_url": null,
+                "video_url": "/videos/angka_2.mp4",
                 "sort_order": 2
               },
               {
                 "id": "996bc473-13e6-5680-3ae0-5cc7a47f7af0",
                 "lesson_id": "44444444-4444-4444-8444-000000000005",
                 "term": "Angka 3",
-                "meaning": "Ibu jari, telunjuk, dan jari tengah terbuka.",
+                "meaning": "Telunjuk, jari tengah, dan jari manis tegak.",
                 "note": "",
                 "pose_id": "angka_tiga",
-                "video_url": null,
+                "video_url": "/videos/angka_3.mp4",
                 "sort_order": 3
               },
               {
@@ -1366,7 +1371,7 @@
                 "meaning": "Empat jari tegak, ibu jari melipat.",
                 "note": "",
                 "pose_id": "angka_empat",
-                "video_url": null,
+                "video_url": "/videos/angka_4.mp4",
                 "sort_order": 4
               },
               {
@@ -1376,7 +1381,7 @@
                 "meaning": "Kelima jari terbuka dan renggang.",
                 "note": "",
                 "pose_id": "angka_lima",
-                "video_url": null,
+                "video_url": "/videos/angka_5.mp4",
                 "sort_order": 5
               }
             ],
@@ -1404,6 +1409,18 @@
               },
               {
                 "id": "0f5b548a-a288-d37b-c190-42318bb15974"
+              },
+              {
+                "id": "882b2606-3aaa-e424-9224-046d36015fab"
+              },
+              {
+                "id": "80e0a61b-1153-e4da-1fab-824042712dc8"
+              },
+              {
+                "id": "36bfdf40-3ce9-b342-dff6-120bd56b2388"
+              },
+              {
+                "id": "d74b62ad-4e40-7691-8de4-e3028c4935dc"
               }
             ]
           }

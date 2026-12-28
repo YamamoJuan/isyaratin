@@ -16,7 +16,7 @@ Tempat belajar BISINDO selangkah demi selangkah: pelajaran singkat, kartu, kuis,
 | `/kuis`, `/kuis/[pelajaran]`, `/kuis/semua`, `/kuis/harian`, `/kuis/akhir-[kursus]` | Kuis per pelajaran, campuran, tantangan harian, kuis akhir |
 | `/ujian/[slug]` | Syarat dan status ujian praktik. **Belum bisa diambil**: penilaian kamera belum ada |
 | `/praktik` | Kamera, **eksperimental**, tidak memengaruhi nilai atau XP: [docs/praktik-kamera.md](docs/praktik-kamera.md) |
-| `/alfabet` | Bentuk huruf yang punya pose sendiri |
+| `/alfabet` | Video huruf A sampai Z |
 | `/profil`, `/leaderboard` | Akun, pencapaian, papan peringkat |
 | `/admin` | Kelola kursus, khusus admin |
 
@@ -43,6 +43,10 @@ npm run test:e2e    # browser sungguhan; kebutuhannya ada di docs/praktik-kamera
 ## Mengubah materi
 
 Materi berasal dari migration SQL. `src/lib/data/curriculum.json` dan `src/lib/server/quiz-bank.json` (mode demo) dibuat dari SQL itu. Setelah mengubah SQL, jalankan `npx vitest run -u`. Foto di `public/poses/` dibuat dari model 3D dengan `scripts/render-poses.mjs`.
+
+## Video isyarat
+
+Dibaca dari `public/videos/` (belum ikut di repo ini), dua file per isyarat: `angka_1.av1.mp4` (AV1, kecil) dan `angka_1.mp4` (H.264, cadangan untuk browser lama). Dibuat di repo `isyaratin-ml` dengan `scripts/export_app_videos.py`, yang juga memburamkan latar. Kalau filenya tidak ada, aplikasi menampilkan ilustrasi.
 
 ## Dokumen
 
