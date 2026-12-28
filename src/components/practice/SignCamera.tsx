@@ -7,7 +7,7 @@ import { Notice } from "@/components/ui/feedback";
 import type { GestureFrame } from "@/lib/gesture/contract";
 import { CameraError, openHandCamera, type CameraProblem } from "@/lib/gesture/handCamera";
 import { judgeShape, type ShapeLabel } from "@/lib/gesture/handshape";
-import { signTracker, toFrame, type SignView } from "@/lib/gesture/recording";
+import { isMotionLabel, motionTracker, signTracker, toFrame, type MotionLabel, type SignView } from "@/lib/gesture/recording";
 import { cn } from "@/lib/utils";
 
 /** The pictures during which the sign was held correctly. */
@@ -19,8 +19,8 @@ export interface HeldSign {
 
 export interface SignCameraProps {
   /** The sign to make now. Changing it keeps the camera on and starts checking the new sign. No label: only a mirror. */
-  target: { label: ShapeLabel | null; name: string };
-  /** Called once per target, when the sign was held correctly for HOLD_MS. */
+  target: { label: ShapeLabel | MotionLabel | null; name: string };
+  /** Called once per target, when the sign was held correctly for HOLD_MS, or its movement was seen. */
   onHeld: (held: HeldSign) => void;
 }
 
@@ -35,6 +35,13 @@ const PROBLEMS: Record<CameraProblem, string> = {
 
 const NO_HAND: SignView = { status: "none" };
 
+/** Reads one picture after another, by the movement for words and by the fingers for numbers and letters. */
+function trackerFor(label: ShapeLabel | MotionLabel) {
+  if (isMotionLabel(label)) return motionTracker(label);
+  const track = signTracker();
+  return (frame: GestureFrame, aspect: number) => track(frame, judgeShape(label, frame.hands, aspect));
+}
+
 const LOOKS = {
   none: { icon: Hand, panel: "bg-mist", ring: "ring-transparent" },
   unclear: { icon: ScanEye, panel: "bg-tangerine-soft", ring: "ring-tangerine" },
@@ -43,7 +50,7 @@ const LOOKS = {
   done: { icon: PartyPopper, panel: "bg-good text-white", ring: "ring-lime" },
 };
 
-function words(view: SignView, name: string): { title: string; text?: string } {
+function words(view: SignView, name: string, moves: boolean): { title: string; text?: string } {
   switch (view.status) {
     case "none":
       return { title: "Angkat tanganmu", text: `Tirukan ${name}.` };
@@ -54,7 +61,7 @@ function words(view: SignView, name: string): { title: string; text?: string } {
     case "correct":
       return { title: "Pas, tahan!" };
     case "done":
-      return { title: "Berhasil!", text: `Bentuk jarimu cocok dengan ${name}.` };
+      return { title: "Berhasil!", text: `${moves ? "Gerakanmu" : "Bentuk jarimu"} cocok dengan ${name}.` };
   }
 }
 
@@ -80,7 +87,7 @@ export function SignCamera({
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cameraRef = useRef<AbortController | null>(null);
-  const trackerRef = useRef(signTracker());
+  const trackerRef = useRef<ReturnType<typeof trackerFor> | null>(null);
   const shownRef = useRef(NO_HAND);
   const propsRef = useRef({ target, onHeld });
 
@@ -95,7 +102,8 @@ export function SignCamera({
   };
 
   const startOver = () => {
-    trackerRef.current = signTracker();
+    const { label } = propsRef.current.target;
+    trackerRef.current = label && trackerFor(label);
     show(NO_HAND);
   };
 
@@ -109,7 +117,8 @@ export function SignCamera({
   }, [phase, problem, target.label, attempt]);
 
   const checked = target.label !== null;
-  const { title, text } = words(view, target.name);
+  const moves = checked && isMotionLabel(target.label!);
+  const { title, text } = words(view, target.name, moves);
 
   // Screen readers get only what stays for a moment.
   useEffect(() => {
@@ -139,11 +148,11 @@ export function SignCamera({
         onLost: closeCamera,
         onHands: detect ? (result, time) => {
           const { videoWidth, videoHeight } = videoRef.current!;
-          const { target, onHeld } = propsRef.current;
+          const { onHeld } = propsRef.current;
           setAspect(videoWidth / videoHeight);
-          if (!target.label) return;
+          if (!trackerRef.current) return;
           const frame = toFrame(result, time);
-          const { view, held } = trackerRef.current(frame, judgeShape(target.label, frame.hands, videoWidth / videoHeight));
+          const { view, held } = trackerRef.current(frame, videoWidth / videoHeight);
           show(view);
           if (held) onHeld({ image_width: videoWidth, image_height: videoHeight, frames: held });
         } : undefined,
@@ -202,7 +211,7 @@ export function SignCamera({
             <p className="font-semibold">
               {phase === "asking" ? "Pilih Izinkan di browser" : phase === "opening" ? (detect ? "Menyiapkan pendeteksi tangan" : "Membuka kamera") : "Kamera mati"}
             </p>
-            <p>{checked ? "Jarimu diperiksa otomatis." : "Kamera ini hanya cermin."} Video tetap di perangkatmu.</p>
+            <p>{checked ? `${moves ? "Gerakanmu" : "Jarimu"} diperiksa otomatis.` : "Kamera ini hanya cermin."} Video tetap di perangkatmu.</p>
           </div>
         )}
       </div>

@@ -1,6 +1,8 @@
 import type { HandLandmarkerResult } from "@mediapipe/tasks-vision";
 import { MAX_FRAMES, type GestureFrame } from "./contract";
 import type { ShapeVerdict } from "./handshape";
+import { judgeMotion, type MotionReference } from "./motion";
+import wordMotions from "./wordMotions.json";
 
 /** Hands exactly as MediaPipe reports them, for the unmirrored camera picture. */
 export function toFrame(result: HandLandmarkerResult, timestamp: number): GestureFrame {
@@ -76,6 +78,40 @@ export function signTracker() {
     } else {
       view = { status };
     }
+    return { view };
+  };
+}
+
+/** Words whose movement can be checked. The team's other words were missed or mixed up too often in their own videos. */
+export type MotionLabel = keyof typeof wordMotions;
+export const isMotionLabel = (label: string): label is MotionLabel => Object.hasOwn(wordMotions, label);
+
+const MOTION_WINDOW_MS = 8000;
+const MOTION_EVERY_MS = 250;
+
+/** Like signTracker, for a word that moves: looks for it in the latest pictures, a few times per second. */
+export function motionTracker(label: MotionLabel) {
+  let recent: GestureFrame[] = [];
+  let judgedAt = -Infinity;
+  let view: SignView = { status: "none" };
+
+  return (frame: GestureFrame, aspect: number): { view: SignView; held?: GestureFrame[] } => {
+    if (view.status === "done") return { view };
+    const time = frame.timestamp;
+    // The page was in the background: a movement cannot go on across the gap.
+    if (recent.length > 0 && time - recent[recent.length - 1].timestamp > 2 * HOLD_MS) recent = [];
+    recent = [...recent, frame].filter((f) => time - f.timestamp <= MOTION_WINDOW_MS);
+    if (time - judgedAt < MOTION_EVERY_MS) return { view };
+    judgedAt = time;
+
+    const verdict = judgeMotion(wordMotions[label] as unknown as MotionReference, recent, aspect);
+    if (verdict.status === "correct") {
+      view = { status: "done" };
+      return { view, held: recent };
+    }
+    if (verdict.status === "moving") view = { status: "unclear", hint: "Membaca gerakanmu" };
+    else if (verdict.status === "wrong") view = { status: "wrong", fixes: [verdict.hint] };
+    else view = { status: "none" };
     return { view };
   };
 }

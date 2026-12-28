@@ -64,11 +64,11 @@ export async function takeLesson(page: Page) {
   return score;
 }
 
-/** A webcam that shows a still from one of the team's videos, such as "angka_1". Call before opening the page. */
+/** A webcam that shows a still from one of the team's videos, such as "angka_1", or plays it. Call before opening the page. */
 export async function fakeWebcam(page: Page) {
   await page.addInitScript(() => {
     const canvas = Object.assign(document.createElement("canvas"), { width: 1280, height: 720 });
-    const video = Object.assign(document.createElement("video"), { muted: true });
+    const video = Object.assign(document.createElement("video"), { muted: true, loop: true });
     setInterval(() => {
       const context = canvas.getContext("2d")!;
       const scale = Math.min(1280 / (video.videoWidth || 1), 720 / (video.videoHeight || 1));
@@ -77,15 +77,16 @@ export async function fakeWebcam(page: Page) {
       if (video.readyState >= 2) context.drawImage(video, (1280 - w) / 2, (720 - h) / 2, w, h);
     }, 33);
     Object.assign(window, {
-      show: (name: string, at: number) => {
+      show: (name: string, at: number, moving: boolean) => {
         video.src = `/videos/${name}.mp4`;
         video.currentTime = at;
+        if (moving) void video.play();
       },
     });
     navigator.mediaDevices.getUserMedia = async () => canvas.captureStream(30);
   });
-  return (name: string, at = 0.8) =>
-    page.evaluate(([name, at]) => (window as unknown as { show: (n: string, at: number) => void }).show(name, at), [name, at] as const);
+  return (name: string, at = 0.8, moving = false) =>
+    page.evaluate(([name, at, moving]) => (window as unknown as { show: (n: string, at: number, m: boolean) => void }).show(name, at, moving), [name, at, moving] as const);
 }
 
 /** Tests never load YouTube; the app has to work without it anyway. */

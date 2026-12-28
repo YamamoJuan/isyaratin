@@ -52,6 +52,11 @@ baru selesai kalau nilai setiap latihannya minimal 70%.
 Kursus `/kursus/abjad` berisi lima pelajaran: A–E, F–J, K–O, P–T, U–Z. Setiap paket: Kartu -> Gerakan -> Latihan. Paket berikutnya
 terbuka setelah yang sebelumnya selesai. `/alfabet` tetap ada untuk mencari satu huruf, dan menautkan ke paketnya.
 
+## Paket kata
+
+Kursus `/kursus/kosakata-dasar` berisi empat paket, 17 kata dari video tim. Alurnya sama: Kartu -> Gerakan -> Latihan. Kamera memeriksa
+gerakan Tolong, Terima kasih, Tidak, dan Mau. Kata lain dibandingkan sendiri.
+
 ## Paket kalimat
 
 Kursus kosakata berisi empat paket kalimat, kursus ekspresi dua. Alurnya sama: Kartu -> Gerakan -> Latihan. Kuisnya mengurutkan kata

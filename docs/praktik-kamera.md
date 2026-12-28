@@ -7,7 +7,7 @@ Webcam -> MediaPipe (handCamera.ts) -> judgeShape (handshape.ts) -> signTracker 
 ```
 
 Semuanya berjalan di browser. Video dan titik tangan tidak dikirim dan tidak disimpan. Tahap **Gerakan** di pelajaran angka dan paket
-abjad (`GestureStage.tsx`) memakai alur yang sama.
+abjad (`GestureStage.tsx`) memakai alur yang sama. Empat kata di kursus Kosakata dasar diperiksa gerakannya oleh `motionTracker`.
 
 ## Menjalankan
 

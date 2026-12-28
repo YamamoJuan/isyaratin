@@ -32,6 +32,8 @@ Kalau jaringan putus, gambarnya tetap ada di halaman dan bisa dikirim lagi. Perm
 
 **T-05a Tahap Gerakan berasal dari kartu.** `cameraSign` (`src/lib/lessonFlow.ts`) membaca isyarat dari nama file video kartu: `/videos/huruf_a.mp4` menjadi `HURUF_A`. Kalau `isShapeLabel` menerimanya, kamera memeriksa jarinya. Kalau tidak, seperti beberapa huruf dan semua kalimat, kamera hanya menjadi cermin: pengguna membandingkan sendiri, dan layarnya mengatakan itu. Tidak ada kolom baru di database.
 
+Empat kata diperiksa lewat gerakannya: `motionTracker` (`recording.ts`) mencari isyarat itu di 8 detik terakhir dengan `judgeMotion` (`motion.ts`), dibandingkan dengan contoh di `wordMotions.json`. Contohnya dari satu penanda isyarat. Tiga belas kata lain hanya cermin, karena di rekaman tim sendiri isyaratnya sering terlewat atau tertukar. Titik wajah dan badan tidak dibaca, jadi gerakan yang sama di dagu dan di dada tampak sama.
+
 **T-05b Video YouTube hanya diputar, tidak disalin.** Kalimat sehari-hari memakai dua video Dan Hyuk berlisensi standar YouTube. Video, gambar, suara, dan titik tangannya tidak boleh masuk repo. `youTubeClip` (`src/lib/signVideo.ts`) hanya menerima alamat `https://www.youtube-nocookie.com/embed/ID?start=N&end=N&rel=0` dari video yang terdaftar di sana, dan pemutarnya selalu menampilkan nama pembuat serta tautan ke video aslinya. Alamat lain selain `/videos/nama.mp4` dianggap tidak ada. Kalau YouTube tidak bisa dibuka, kalimat, arti, dan urutan katanya tetap tampil dan pelajaran tetap bisa selesai. Kalimatnya tertulis di dalam gambar video, jadi kuis tidak memutar videonya.
 
 **T-06 Waktu selalu Asia/Jakarta.** Runtun, target, tantangan, dan grafik memakai hari yang sama. Pilihan zona waktu di profil dihapus, kolomnya tetap ada.

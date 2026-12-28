@@ -15,9 +15,9 @@ const shot = async (page: Page, name: string) => {
   if (process.env.SCREENSHOTS) await page.screenshot({ path: `${process.env.SCREENSHOTS}/${name}-${page.viewportSize()!.width}.png`, animations: "disabled" });
 };
 
-async function takeCards(page: Page) {
-  for (let i = 1; i <= 5; i++) {
-    await expect(page.getByRole("heading", { name: `Kartu ${i} dari 5` })).toBeVisible();
+async function takeCards(page: Page, count = 5) {
+  for (let i = 1; i <= count; i++) {
+    await expect(page.getByRole("heading", { name: `Kartu ${i} dari ${count}` })).toBeVisible();
     await button(page, "Balik kartu").click();
     await button(page, "Sudah paham").click();
   }
@@ -116,6 +116,63 @@ for (const viewport of [{ width: 360, height: 740 }, { width: 1280, height: 800 
     await expect(group.getByRole("link", { name: /Paket 1: A–E/ })).toContainText("Lulus. Terakhir 7 dari 7 benar");
     await expect(group.getByText("Terkunci. Selesaikan “Paket 2: F–J” dulu.").first()).toBeVisible();
     if (process.env.SCREENSHOTS) await page.screenshot({ path: `${process.env.SCREENSHOTS}/kuis-${viewport.width}.png`, fullPage: true, animations: "disabled" });
+  });
+}
+
+for (const viewport of [{ width: 360, height: 740 }, { width: 1280, height: 800 }]) {
+  test(`words are checked by their movement, or compared by the learner, at ${viewport.width} px`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize(viewport);
+    const webcam = await fakeWebcam(page);
+    // The first two packages are done, otherwise the third is locked.
+    const curriculum = (await import("../src/lib/data/curriculum.json", { with: { type: "json" } })).default;
+    const done = curriculum.find((c) => c.slug === "kosakata-dasar")!.modules[0].lessons.slice(0, 2).map((l) => l.id);
+    await page.addInitScript((ids) => {
+      localStorage["isyaratin-demo-progress"] ??= JSON.stringify({ completedLessonIds: ids, passedQuizIds: ids });
+    }, done);
+    await page.goto("/belajar/kata-sopan-santun");
+    await shot(page, "kata-kartu");
+    await takeCards(page, 4);
+
+    await expect(page.getByRole("heading", { name: "Tirukan Maaf" })).toBeVisible();
+    await expect(page.getByText("Tidak diperiksa otomatis, bandingkan sendiri.")).toBeVisible();
+    // Another word than the one to come: a still of it is no movement.
+    await webcam("kata_hai", 1.5);
+    await button(page, "Nyalakan kamera").click();
+    await expect(button(page, "Matikan kamera")).toBeVisible({ timeout: 30_000 });
+    await expect(feedback(page)).toHaveCount(0);
+    await button(page, "Sudah mirip").click();
+
+    await expect(page.getByRole("heading", { name: "Tirukan Tolong" })).toBeVisible();
+    await expect(feedback(page)).toHaveAttribute("data-status", "wrong", { timeout: 20_000 });
+    await shot(page, "kata-salah");
+    await webcam("kata_tolong", 0, true);
+    await expect(feedback(page)).toHaveAttribute("data-status", "done", { timeout: 20_000 });
+    await expect(page.getByText("Gerakanmu cocok dengan Tolong.").first()).toBeVisible();
+    await shot(page, "kata-berhasil");
+    await button(page, "Lanjut ke Terima kasih").click();
+    await webcam("kata_terima_kasih", 0, true);
+    await expect(feedback(page)).toHaveAttribute("data-status", "done", { timeout: 20_000 });
+    await button(page, "Lanjut ke Sama-sama").click();
+    const quiz = page.waitForResponse((r) => r.url().includes("/api/quiz/demo"));
+    await button(page, "Sudah mirip").click();
+
+    const wordOf = (url?: string | null) => url!.match(/kata_(\w+)/)![1];
+    const slug = (word: string) => word.toLowerCase().replace(/[ -]/g, "_");
+    const { questions } = (await (await quiz).json()) as { questions: QuizQuestion[] };
+    expect(questions).toHaveLength(6);
+    for (const question of questions) {
+      const wanted = question.kind === "sign_choice" ? slug(question.prompt.match(/“(.+)”/)![1]) : wordOf(question.video_url);
+      const right = question.options.findIndex((o) => (question.kind === "sign_choice" ? wordOf(o.video_url) : slug(o.label!)) === wanted);
+      await page.locator("fieldset[data-kind] label").nth(right).click();
+      await button(page, "Periksa").click();
+      await expect(verdict(page)).toHaveText("Benar");
+      await button(page, /^(Lanjut|Lihat hasil)$/).click();
+    }
+    await expect(page.getByRole("heading", { name: "“Paket 3: Sopan santun” selesai" })).toBeVisible();
+    await page.goto("/kuis");
+    const group = page.locator("details").filter({ has: page.getByRole("heading", { name: "Kosakata dasar" }) });
+    await expect(group).toBeVisible();
   });
 }
 

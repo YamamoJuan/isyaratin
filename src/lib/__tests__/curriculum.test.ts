@@ -86,7 +86,7 @@ const words = (text: string) => text.trim().split(/\s+/).length;
 const lessons = () => courses.flatMap((c) => c.modules.flatMap((m) => m.lessons));
 
 it("every open lesson has short steps, cards and questions, and announced ones have nothing", () => {
-  expect(lessons().filter((l) => !l.is_coming_soon)).toHaveLength(22);
+  expect(lessons().filter((l) => !l.is_coming_soon)).toHaveLength(26);
   for (const lesson of lessons()) {
     expect(lesson.is_illustrative_placeholder).toBe(true);
     if (lesson.is_coming_soon) {
@@ -272,6 +272,56 @@ it("014 can run again, keeps an admin's texts and touches no learner data", asyn
   await used.exec("delete from public.learning_cards where term = 'Salam kenal'; update public.lessons set title = 'Judul admin' where slug = 'kalimat-kenalan'");
   const edited = await everything(used);
   await applyMigration(used, "014");
+  expect(await everything(used)).toEqual(edited);
+  await used.close();
+}, 30_000);
+
+it("015 brings the team's words in four packages, with a card and a video question per word", () => {
+  const course = courses.find((c) => c.slug === "kosakata-dasar")!;
+  expect(course).toMatchObject({ category: "Kosakata Sehari-hari", assessment: null });
+  // Words come before the sentences made of them.
+  expect(courses.indexOf(course)).toBeLessThan(courses.findIndex((c) => c.slug === "kosakata-interaksi-harian"));
+  const packages = course.modules.flatMap((m) => m.lessons);
+  expect(packages.map((l) => l.cards.map((c) => c.term))).toEqual([
+    ["Hai", "Selamat pagi", "Selamat siang", "Selamat sore"],
+    ["Perkenalkan", "Nama", "Salam kenal", "Selamat", "Pulang"],
+    ["Maaf", "Tolong", "Terima kasih", "Sama-sama"],
+    ["Tidak", "Mau", "Tidak mau", "Tidak suka"],
+  ]);
+  for (const lesson of packages) {
+    const video = new Map(lesson.cards.map((c) => [c.term, c.video_url]));
+    for (const url of video.values()) for (const file of [url!, url!.replace(".mp4", ".av1.mp4")]) expect(fs.existsSync(`public${file}`), file).toBe(true);
+    const questions = bank.filter((q) => q.lesson_id === lesson.id);
+    expect(questions.filter((q) => q.kind === "meaning_choice").map((q) => q.video_url)).toEqual([...video.values()]);
+    expect(questions).toHaveLength(video.size + 2);
+    for (const q of questions) {
+      const right = q.options.find((o) => o.is_correct)!;
+      for (const o of q.options) expect(video.has(o.label)).toBe(true);
+      if (q.kind === "meaning_choice") expect(video.get(right.label)).toBe(q.video_url);
+      else {
+        expect(q.prompt).toBe(`Mana video “${right.label}”?`);
+        for (const o of q.options) expect(o.video_url).toBe(video.get(o.label));
+      }
+    }
+  }
+});
+
+it("015 can run again, keeps an admin's changes and touches no learner data", async () => {
+  const used = await openDatabase("015");
+  await addUser(used, LEARNER);
+  const letters = lessons().find((l) => l.slug === "abjad-a-e")!.id;
+  await playQuiz(used, LEARNER, { lesson: letters });
+  await callAs(used, LEARNER, "complete_lesson_secure", [letters, 60]);
+  const before = await everything(used);
+  await applyMigration(used, "015");
+  const after = await everything(used);
+  const changed = Object.keys(after).filter((table) => after[table].join() !== before[table].join());
+  expect(changed).toEqual(["courses", "learning_cards", "lessons", "modules", "quiz_options", "quiz_questions"]);
+  for (const table of changed) expect(after[table]).toEqual(expect.arrayContaining(before[table]));
+
+  await used.exec("delete from public.learning_cards where term = 'Pulang'; delete from public.lessons where slug = 'kata-menyapa'");
+  const edited = await everything(used);
+  await applyMigration(used, "015");
   expect(await everything(used)).toEqual(edited);
   await used.close();
 }, 30_000);

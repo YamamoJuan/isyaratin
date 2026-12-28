@@ -1944,6 +1944,375 @@
     ]
   },
   {
+    "id": "347f993e-3b6a-8571-efd2-930b53cfe81d",
+    "learning_path_id": "11111111-1111-4111-8111-000000000003",
+    "slug": "kosakata-dasar",
+    "title": "Kosakata dasar",
+    "description": "Kata untuk menyapa, berkenalan, dan bersikap sopan, dengan video tim.",
+    "difficulty": "Pemula",
+    "estimated_minutes": 24,
+    "accent": "tangerine",
+    "objectives": [
+      "Mengenali 17 kata di video",
+      "Menirukan setiap kata di depan kamera"
+    ],
+    "sort_order": 0,
+    "is_published": true,
+    "is_illustrative_placeholder": true,
+    "category": "Kosakata Sehari-hari",
+    "assessment": null,
+    "modules": [
+      {
+        "id": "3c98606b-2673-6497-44de-e861e0499242",
+        "course_id": "347f993e-3b6a-8571-efd2-930b53cfe81d",
+        "title": "Paket kata",
+        "description": "Lihat kartunya, tirukan gerakannya, lalu kerjakan kuisnya.",
+        "sort_order": 1,
+        "unlock_after_module_id": null,
+        "is_published": true,
+        "lessons": [
+          {
+            "id": "9d7fede8-0f43-8e2c-0f5c-fef02ce9868f",
+            "module_id": "3c98606b-2673-6497-44de-e861e0499242",
+            "slug": "kata-menyapa",
+            "title": "Paket 1: Menyapa",
+            "subtitle": "Hai dan salam sepanjang hari.",
+            "duration_minutes": 6,
+            "xp_reward": 20,
+            "difficulty": "Pemula",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 1,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [],
+            "cards": [
+              {
+                "id": "1a60b81b-bebf-8d3d-dd3a-8beaec3d007c",
+                "lesson_id": "9d7fede8-0f43-8e2c-0f5c-fef02ce9868f",
+                "term": "Hai",
+                "meaning": "Sapaan santai.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/kata_hai.mp4",
+                "sort_order": 1
+              },
+              {
+                "id": "7ebae251-99d2-f45d-a845-9f8c2409d1da",
+                "lesson_id": "9d7fede8-0f43-8e2c-0f5c-fef02ce9868f",
+                "term": "Selamat pagi",
+                "meaning": "Salam di pagi hari.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/kata_selamat_pagi.mp4",
+                "sort_order": 2
+              },
+              {
+                "id": "0338e1bf-82db-a5b6-9d8c-91a3784d352a",
+                "lesson_id": "9d7fede8-0f43-8e2c-0f5c-fef02ce9868f",
+                "term": "Selamat siang",
+                "meaning": "Salam di siang hari.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/kata_selamat_siang.mp4",
+                "sort_order": 3
+              },
+              {
+                "id": "ea30a12d-5bba-49f2-3b7a-200e38d37031",
+                "lesson_id": "9d7fede8-0f43-8e2c-0f5c-fef02ce9868f",
+                "term": "Selamat sore",
+                "meaning": "Salam di sore hari.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/kata_selamat_sore.mp4",
+                "sort_order": 4
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "f3422209-d2ac-4852-2c51-617c6f5fc9b0"
+              },
+              {
+                "id": "9a85d2c8-8966-ffbb-0c44-c46237214fe9"
+              },
+              {
+                "id": "c4cc1d04-283f-9d51-b815-ce6cb04ff1b9"
+              },
+              {
+                "id": "17e883f3-ad54-5add-5b39-4866f14bea39"
+              },
+              {
+                "id": "5e2b6792-b995-45e6-581f-e29d8912788c"
+              },
+              {
+                "id": "2e2eea09-4b99-cb7a-6b3b-fa19d599b870"
+              }
+            ]
+          },
+          {
+            "id": "4e1be6fd-0d1c-db0c-9159-d38032aa64b1",
+            "module_id": "3c98606b-2673-6497-44de-e861e0499242",
+            "slug": "kata-kenalan",
+            "title": "Paket 2: Kenalan dan pamit",
+            "subtitle": "Memperkenalkan diri sampai pulang.",
+            "duration_minutes": 6,
+            "xp_reward": 20,
+            "difficulty": "Pemula",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 2,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [],
+            "cards": [
+              {
+                "id": "e04425b4-6496-162d-1dcc-03cb99c40bdf",
+                "lesson_id": "4e1be6fd-0d1c-db0c-9159-d38032aa64b1",
+                "term": "Perkenalkan",
+                "meaning": "Membuka perkenalan.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/kata_perkenalkan.mp4",
+                "sort_order": 1
+              },
+              {
+                "id": "6f2ecc47-ad52-b0a7-6721-ef84233b9b5e",
+                "lesson_id": "4e1be6fd-0d1c-db0c-9159-d38032aa64b1",
+                "term": "Nama",
+                "meaning": "Sebutan untuk seseorang.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/kata_nama.mp4",
+                "sort_order": 2
+              },
+              {
+                "id": "d67093a6-95a8-e26c-07df-4288cc88f8f8",
+                "lesson_id": "4e1be6fd-0d1c-db0c-9159-d38032aa64b1",
+                "term": "Salam kenal",
+                "meaning": "Diucapkan setelah berkenalan.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/kata_salam_kenal.mp4",
+                "sort_order": 3
+              },
+              {
+                "id": "b77139ad-c94b-66d9-ab73-8c6cb5f784d7",
+                "lesson_id": "4e1be6fd-0d1c-db0c-9159-d38032aa64b1",
+                "term": "Selamat",
+                "meaning": "Ucapan untuk kabar baik.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/kata_selamat.mp4",
+                "sort_order": 4
+              },
+              {
+                "id": "5d51e911-823e-a0d2-af79-8bc515c3312e",
+                "lesson_id": "4e1be6fd-0d1c-db0c-9159-d38032aa64b1",
+                "term": "Pulang",
+                "meaning": "Kembali ke rumah.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/kata_pulang.mp4",
+                "sort_order": 5
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "23586b11-7c5b-162a-501f-a832d8a3961c"
+              },
+              {
+                "id": "a7eb2644-c93c-4a49-0fb5-09c5a38a7a65"
+              },
+              {
+                "id": "f62dba1c-25a4-1505-f69f-6accff7ca347"
+              },
+              {
+                "id": "11782b19-94f4-5ace-a3f3-17e4dda1e4aa"
+              },
+              {
+                "id": "8da9b393-9253-340d-82a8-15484926881c"
+              },
+              {
+                "id": "41780e83-824d-a12a-a2b6-8256295a6cd5"
+              },
+              {
+                "id": "75a55fbf-3fbf-9369-3eb0-70ec174deb75"
+              }
+            ]
+          },
+          {
+            "id": "4eaf4229-6e4d-11a2-5586-fbea54ea780c",
+            "module_id": "3c98606b-2673-6497-44de-e861e0499242",
+            "slug": "kata-sopan-santun",
+            "title": "Paket 3: Sopan santun",
+            "subtitle": "Meminta maaf, meminta tolong, dan berterima kasih.",
+            "duration_minutes": 6,
+            "xp_reward": 20,
+            "difficulty": "Pemula",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 3,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [],
+            "cards": [
+              {
+                "id": "90f921b1-1c89-4806-1d56-2c7e654fa9a7",
+                "lesson_id": "4eaf4229-6e4d-11a2-5586-fbea54ea780c",
+                "term": "Maaf",
+                "meaning": "Mengakui kesalahan.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/kata_maaf.mp4",
+                "sort_order": 1
+              },
+              {
+                "id": "6d1a9c4d-cf72-4604-887b-e1513ed11640",
+                "lesson_id": "4eaf4229-6e4d-11a2-5586-fbea54ea780c",
+                "term": "Tolong",
+                "meaning": "Meminta bantuan.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/kata_tolong.mp4",
+                "sort_order": 2
+              },
+              {
+                "id": "3d4a3c9f-5bbb-9494-ade0-ed54643aac49",
+                "lesson_id": "4eaf4229-6e4d-11a2-5586-fbea54ea780c",
+                "term": "Terima kasih",
+                "meaning": "Menghargai kebaikan orang.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/kata_terima_kasih.mp4",
+                "sort_order": 3
+              },
+              {
+                "id": "7fb0fa40-9518-99b1-72e6-acf54877b27e",
+                "lesson_id": "4eaf4229-6e4d-11a2-5586-fbea54ea780c",
+                "term": "Sama-sama",
+                "meaning": "Membalas ucapan terima kasih.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/kata_sama_sama.mp4",
+                "sort_order": 4
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "823bd465-8942-013c-ee53-023494c5a285"
+              },
+              {
+                "id": "d50f4952-05d9-ffb5-074c-32c32362d1ee"
+              },
+              {
+                "id": "87ae5196-aa9e-6126-20b2-5b926029b428"
+              },
+              {
+                "id": "c5f9698e-40a2-8782-7b3a-09859ad022a0"
+              },
+              {
+                "id": "7d2aff84-21ef-2d65-5eaf-0b6d2e7e8b4f"
+              },
+              {
+                "id": "a0722c39-a35a-9e21-9f01-c89f65fb250a"
+              }
+            ]
+          },
+          {
+            "id": "4dc1e6ab-fba8-8bf7-7170-02bc2d229e84",
+            "module_id": "3c98606b-2673-6497-44de-e861e0499242",
+            "slug": "kata-mau-dan-tidak",
+            "title": "Paket 4: Mau dan tidak",
+            "subtitle": "Menerima dan menolak.",
+            "duration_minutes": 6,
+            "xp_reward": 20,
+            "difficulty": "Pemula",
+            "pose_id": "halo",
+            "summary": "",
+            "context_note": "",
+            "cultural_tip": "",
+            "sort_order": 4,
+            "is_published": true,
+            "is_illustrative_placeholder": true,
+            "is_coming_soon": false,
+            "contents": [],
+            "cards": [
+              {
+                "id": "55d449e0-cc91-433e-2732-a8c322938d7e",
+                "lesson_id": "4dc1e6ab-fba8-8bf7-7170-02bc2d229e84",
+                "term": "Tidak",
+                "meaning": "Menjawab bukan atau menolak.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/kata_tidak.mp4",
+                "sort_order": 1
+              },
+              {
+                "id": "5b9a7c0c-8378-0158-7473-87e7fb6538b0",
+                "lesson_id": "4dc1e6ab-fba8-8bf7-7170-02bc2d229e84",
+                "term": "Mau",
+                "meaning": "Menerima atau menginginkan sesuatu.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/kata_mau.mp4",
+                "sort_order": 2
+              },
+              {
+                "id": "7de4534d-7e98-be2c-5c04-0eff5b7ec0e3",
+                "lesson_id": "4dc1e6ab-fba8-8bf7-7170-02bc2d229e84",
+                "term": "Tidak mau",
+                "meaning": "Menolak ajakan atau tawaran.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/kata_tidak_mau.mp4",
+                "sort_order": 3
+              },
+              {
+                "id": "108c9211-2eb9-b1bb-5bb5-a288297e176e",
+                "lesson_id": "4dc1e6ab-fba8-8bf7-7170-02bc2d229e84",
+                "term": "Tidak suka",
+                "meaning": "Menyebut hal yang tidak disukai.",
+                "note": "Balik lagi untuk menonton videonya.",
+                "pose_id": null,
+                "video_url": "/videos/kata_tidak_suka.mp4",
+                "sort_order": 4
+              }
+            ],
+            "quiz_questions": [
+              {
+                "id": "19003a49-c7de-2fa7-c9f2-153f1e02d9d8"
+              },
+              {
+                "id": "e2aa167c-2ed1-1fab-7af2-15130a2d7214"
+              },
+              {
+                "id": "d0fbfe2f-656c-a5fb-48e0-cff498b61b45"
+              },
+              {
+                "id": "e118f4d5-086f-fa57-22fd-71fead1e0740"
+              },
+              {
+                "id": "0233f2f4-78b1-a589-1cfa-caf518239233"
+              },
+              {
+                "id": "0f4fb2bc-11fb-f7c8-272b-06a89a93c319"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "22222222-2222-4222-8222-000000000003",
     "learning_path_id": "11111111-1111-4111-8111-000000000003",
     "slug": "kosakata-interaksi-harian",

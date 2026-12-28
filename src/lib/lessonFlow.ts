@@ -1,4 +1,5 @@
 import { isShapeLabel, type ShapeLabel } from "@/lib/gesture/handshape";
+import { isMotionLabel, type MotionLabel } from "@/lib/gesture/recording";
 import { isOwnVideo, youTubeClip } from "@/lib/signVideo";
 import type { LearningCard, LessonContentBlock, LmsLesson } from "@/types/lms";
 
@@ -10,7 +11,7 @@ export type LessonStage = "Materi" | "Kartu" | "Gerakan" | "Latihan";
 /** A sign the learner makes in front of the camera, with the video to imitate. */
 export interface CameraSign {
   /** What the app checks, or null when it cannot: then learners compare for themselves. */
-  label: ShapeLabel | null;
+  label: ShapeLabel | MotionLabel | null;
   name: string;
   videoUrl: string;
 }
@@ -19,7 +20,7 @@ export interface CameraSign {
 export function cameraSign({ term, video_url }: Pick<LearningCard, "term" | "video_url">): CameraSign | null {
   if (!video_url || !(isOwnVideo(video_url) || youTubeClip(video_url))) return null;
   const label = video_url.slice("/videos/".length, -".mp4".length).toUpperCase();
-  return { label: isShapeLabel(label) ? label : null, name: term, videoUrl: video_url };
+  return { label: isShapeLabel(label) || isMotionLabel(label) ? label : null, name: term, videoUrl: video_url };
 }
 
 /** What a lesson consists of, in the order it is learned. */

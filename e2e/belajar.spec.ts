@@ -71,13 +71,13 @@ test.describe("demo mode", () => {
 
   test("the catalogue can be searched and filtered", async ({ page }) => {
     await page.goto("/kursus");
-    await expect(page.getByRole("status").filter({ hasText: "5 kursus" })).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: "6 kursus" })).toBeVisible();
     await page.getByRole("searchbox").fill("etika");
     await expect(page.getByRole("status").filter({ hasText: "1 kursus" })).toBeVisible();
     await page.getByLabel("Tingkat").selectOption("Menengah");
     await expect(page.getByText("Tidak ada kursus yang cocok.")).toBeVisible();
     await button(page, "Hapus saringan").click();
-    await expect(page.getByRole("status").filter({ hasText: "5 kursus" })).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: "6 kursus" })).toBeVisible();
   });
 
   test("a quiz never receives the key before an answer, and shows mistakes at the end", async ({ page }) => {
@@ -179,7 +179,7 @@ test.describe("demo mode", () => {
   test("no page scrolls sideways on a phone", async ({ page }) => {
     await blockYouTube(page);
     await page.setViewportSize({ width: 360, height: 740 });
-    for (const path of ["/", "/dashboard", "/kursus", "/kursus/dasar-dasar-bisindo", "/kursus/abjad", "/kuis", FIRST, "/belajar/abjad-a-e", "/kursus/kosakata-interaksi-harian", "/belajar/kalimat-kenalan", "/alfabet", "/kuis/angka-dasar", "/ujian/dasar-dasar-bisindo", "/kartu", "/profil"]) {
+    for (const path of ["/", "/dashboard", "/kursus", "/kursus/dasar-dasar-bisindo", "/kursus/abjad", "/kuis", FIRST, "/belajar/abjad-a-e", "/kursus/kosakata-interaksi-harian", "/belajar/kalimat-kenalan", "/kursus/kosakata-dasar", "/belajar/kata-sopan-santun", "/alfabet", "/kuis/angka-dasar", "/ujian/dasar-dasar-bisindo", "/kartu", "/profil"]) {
       await page.goto(path);
       await expect(page.locator("h1").first()).toBeVisible();
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

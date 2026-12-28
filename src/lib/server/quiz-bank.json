@@ -43,6 +43,49 @@
     ]
   },
   {
+    "id": "19003a49-c7de-2fa7-c9f2-153f1e02d9d8",
+    "lesson_id": "4dc1e6ab-fba8-8bf7-7170-02bc2d229e84",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa di video ini?",
+    "explanation": "Di video tim kami, ini “Tidak”.",
+    "pose_id": null,
+    "video_url": "/videos/kata_tidak.mp4",
+    "options": [
+      {
+        "id": "99283802-954d-9571-b6d3-12631f236581",
+        "label": "Tidak",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "460fec14-45c4-c50c-7594-66d1488dc3cb",
+        "label": "Mau",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "c977897e-c741-3092-3f94-f19a82345fef",
+        "label": "Tidak mau",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "b5305380-a4d0-1700-c7ca-914848e32689",
+        "label": "Tidak suka",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
     "id": "1e3567e5-c04b-cb44-1bbd-b8d69d0baf93",
     "lesson_id": "98d68362-bec9-c040-84d8-7a070e3a4a64",
     "kind": "meaning_choice",
@@ -78,6 +121,49 @@
       {
         "id": "60f576f9-69b9-b055-ae29-a16e5020edae",
         "label": "Huruf I",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "23586b11-7c5b-162a-501f-a832d8a3961c",
+    "lesson_id": "4e1be6fd-0d1c-db0c-9159-d38032aa64b1",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa di video ini?",
+    "explanation": "Di video tim kami, ini “Perkenalkan”.",
+    "pose_id": null,
+    "video_url": "/videos/kata_perkenalkan.mp4",
+    "options": [
+      {
+        "id": "1872ae8e-c2f6-ff03-fe5f-da2c022f7dfb",
+        "label": "Perkenalkan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "700ca61f-7796-7c55-685b-9d0ff46f6a68",
+        "label": "Nama",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "439f4ffc-dabc-3100-c52c-ac8af6397d56",
+        "label": "Salam kenal",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "e096e368-9b25-1120-8435-133e9843b0b3",
+        "label": "Selamat",
         "pose_id": null,
         "video_url": null,
         "description": "",
@@ -250,6 +336,49 @@
       {
         "id": "84030220-a8bd-b34e-1d46-dd5ed8cb3bea",
         "label": "Sampai jumpa lagi",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "823bd465-8942-013c-ee53-023494c5a285",
+    "lesson_id": "4eaf4229-6e4d-11a2-5586-fbea54ea780c",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa di video ini?",
+    "explanation": "Di video tim kami, ini “Maaf”.",
+    "pose_id": null,
+    "video_url": "/videos/kata_maaf.mp4",
+    "options": [
+      {
+        "id": "2c1bdd4d-68f7-7f62-6301-0c1cf1f4032d",
+        "label": "Maaf",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "34102c0e-fc8c-8b40-40f7-e7d760fce7a4",
+        "label": "Tolong",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "0063b4ae-71d0-e770-000f-f55e053b63a1",
+        "label": "Terima kasih",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "57e8a2dd-6335-816a-e638-b69d54a05dbc",
+        "label": "Sama-sama",
         "pose_id": null,
         "video_url": null,
         "description": "",
@@ -516,6 +645,49 @@
     ]
   },
   {
+    "id": "f3422209-d2ac-4852-2c51-617c6f5fc9b0",
+    "lesson_id": "9d7fede8-0f43-8e2c-0f5c-fef02ce9868f",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa di video ini?",
+    "explanation": "Di video tim kami, ini “Hai”.",
+    "pose_id": null,
+    "video_url": "/videos/kata_hai.mp4",
+    "options": [
+      {
+        "id": "0c707c3c-e0cc-1d29-2bd8-ab9ab2d7e77c",
+        "label": "Hai",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "1a111d8d-abd8-793f-f6e8-b72d99822493",
+        "label": "Selamat pagi",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "017960c5-71e3-abf2-4014-267c39d0f499",
+        "label": "Selamat siang",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "ecb60ab9-f953-935c-11d4-294008933259",
+        "label": "Selamat sore",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
     "id": "117673cf-2423-13fd-7c42-81a5bc58366c",
     "lesson_id": "d080f04b-87b2-5a51-3265-c5a3514d0a34",
     "kind": "meaning_choice",
@@ -731,6 +903,92 @@
     ]
   },
   {
+    "id": "9a85d2c8-8966-ffbb-0c44-c46237214fe9",
+    "lesson_id": "9d7fede8-0f43-8e2c-0f5c-fef02ce9868f",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa di video ini?",
+    "explanation": "Di video tim kami, ini “Selamat pagi”.",
+    "pose_id": null,
+    "video_url": "/videos/kata_selamat_pagi.mp4",
+    "options": [
+      {
+        "id": "e298dae4-f3bc-0e93-4835-d141e9eb61e5",
+        "label": "Hai",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "cc6ff2f9-e5c4-c088-d89c-a484e8522cef",
+        "label": "Selamat pagi",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "c89945a7-44b5-2a89-c783-d66fe05e0f46",
+        "label": "Selamat siang",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "5ea8957f-1a13-f0e8-f370-7888d9ff055f",
+        "label": "Selamat sore",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "a7eb2644-c93c-4a49-0fb5-09c5a38a7a65",
+    "lesson_id": "4e1be6fd-0d1c-db0c-9159-d38032aa64b1",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa di video ini?",
+    "explanation": "Di video tim kami, ini “Nama”.",
+    "pose_id": null,
+    "video_url": "/videos/kata_nama.mp4",
+    "options": [
+      {
+        "id": "c62b26a0-e2e3-3aa2-29b3-108d0e5d47b1",
+        "label": "Nama",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "60768fb9-1847-6846-be88-84230d998af3",
+        "label": "Salam kenal",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "94cb6a6b-9317-6e9d-a3ca-2d10f2e2ea40",
+        "label": "Selamat",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "0fb251dc-53f6-6ab2-445d-12bca4688b81",
+        "label": "Pulang",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
     "id": "b2367f50-5bcf-0505-1240-7745ec5df740",
     "lesson_id": "b2c60b17-6fa1-e9cc-3de1-9281f0f25e77",
     "kind": "meaning_choice",
@@ -817,6 +1075,49 @@
     ]
   },
   {
+    "id": "d50f4952-05d9-ffb5-074c-32c32362d1ee",
+    "lesson_id": "4eaf4229-6e4d-11a2-5586-fbea54ea780c",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa di video ini?",
+    "explanation": "Di video tim kami, ini “Tolong”.",
+    "pose_id": null,
+    "video_url": "/videos/kata_tolong.mp4",
+    "options": [
+      {
+        "id": "980f2875-ca53-dada-5fe7-7b30195ce0ef",
+        "label": "Maaf",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "9d863505-675e-ce10-8d4e-2d6130929ba6",
+        "label": "Tolong",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "ac229573-da0b-1719-84fa-bf046341006f",
+        "label": "Terima kasih",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "6b088e67-4dd9-b7c0-a4e5-f61de6fe4d1b",
+        "label": "Sama-sama",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
     "id": "e05eeb06-4c72-6b55-aaf8-a93eddcd69b5",
     "lesson_id": "d6aeeec0-607b-66dd-a1df-0480e8a977e3",
     "kind": "meaning_choice",
@@ -852,6 +1153,49 @@
       {
         "id": "2afcdb88-ca92-a875-cf59-92ad322740c3",
         "label": "Aku lagi makan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "e2aa167c-2ed1-1fab-7af2-15130a2d7214",
+    "lesson_id": "4dc1e6ab-fba8-8bf7-7170-02bc2d229e84",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa di video ini?",
+    "explanation": "Di video tim kami, ini “Mau”.",
+    "pose_id": null,
+    "video_url": "/videos/kata_mau.mp4",
+    "options": [
+      {
+        "id": "725fe50a-f2b6-d971-64e8-b612816f82d1",
+        "label": "Tidak",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "1425cc8b-7d32-5f5e-2111-3bc45426c84e",
+        "label": "Mau",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "13987e9f-1dfa-4b21-6908-8a5599a05e51",
+        "label": "Tidak mau",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "2c10c0b0-5a3b-40f5-77e6-05c5921a233b",
+        "label": "Tidak suka",
         "pose_id": null,
         "video_url": null,
         "description": "",
@@ -1032,6 +1376,49 @@
     ]
   },
   {
+    "id": "87ae5196-aa9e-6126-20b2-5b926029b428",
+    "lesson_id": "4eaf4229-6e4d-11a2-5586-fbea54ea780c",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa di video ini?",
+    "explanation": "Di video tim kami, ini “Terima kasih”.",
+    "pose_id": null,
+    "video_url": "/videos/kata_terima_kasih.mp4",
+    "options": [
+      {
+        "id": "8d8c1b47-9c6b-7726-4f21-16220c5e772c",
+        "label": "Maaf",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "4c26f1b8-136a-dd6b-88dd-8541b04cf0f0",
+        "label": "Tolong",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "03b34535-be07-7bd1-8408-fd7778315580",
+        "label": "Terima kasih",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "c56c4f9d-d3c7-afdf-d8e6-f6ceffc6bd41",
+        "label": "Sama-sama",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
     "id": "bc996ee1-3622-3984-e9f7-3033c43b5ff4",
     "lesson_id": "db1951a7-587a-f69f-8473-d7a2eb667ed9",
     "kind": "meaning_choice",
@@ -1067,6 +1454,49 @@
       {
         "id": "3c8a69e0-6b9c-079b-c8f2-63eeb72892ba",
         "label": "Huruf Z",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "c4cc1d04-283f-9d51-b815-ce6cb04ff1b9",
+    "lesson_id": "9d7fede8-0f43-8e2c-0f5c-fef02ce9868f",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa di video ini?",
+    "explanation": "Di video tim kami, ini “Selamat siang”.",
+    "pose_id": null,
+    "video_url": "/videos/kata_selamat_siang.mp4",
+    "options": [
+      {
+        "id": "5f9f4453-4ac5-a9a6-acda-e6be37b94f4f",
+        "label": "Hai",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "90e281ed-2315-7592-cdb5-56c1166eb67b",
+        "label": "Selamat pagi",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "3750393a-e71a-3b08-78a8-28455fbbb213",
+        "label": "Selamat siang",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "9768dddd-8392-3e7a-7866-e1242084e6a9",
+        "label": "Selamat sore",
         "pose_id": null,
         "video_url": null,
         "description": "",
@@ -1118,6 +1548,49 @@
     ]
   },
   {
+    "id": "d0fbfe2f-656c-a5fb-48e0-cff498b61b45",
+    "lesson_id": "4dc1e6ab-fba8-8bf7-7170-02bc2d229e84",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa di video ini?",
+    "explanation": "Di video tim kami, ini “Tidak mau”.",
+    "pose_id": null,
+    "video_url": "/videos/kata_tidak_mau.mp4",
+    "options": [
+      {
+        "id": "82c9cbac-0c91-256d-dd16-b9c56206d7c1",
+        "label": "Tidak",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "50eac11c-f39b-ed0f-bddd-aaed27627188",
+        "label": "Mau",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "b1fcd379-6b29-634b-2483-6757f16db984",
+        "label": "Tidak mau",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "c0f867e4-f5f7-1782-4b51-9e70c515655c",
+        "label": "Tidak suka",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
     "id": "e6c2d6ec-b233-376b-3847-3f8252839335",
     "lesson_id": "98d68362-bec9-c040-84d8-7a070e3a4a64",
     "kind": "meaning_choice",
@@ -1157,6 +1630,135 @@
         "video_url": null,
         "description": "",
         "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "f62dba1c-25a4-1505-f69f-6accff7ca347",
+    "lesson_id": "4e1be6fd-0d1c-db0c-9159-d38032aa64b1",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa di video ini?",
+    "explanation": "Di video tim kami, ini “Salam kenal”.",
+    "pose_id": null,
+    "video_url": "/videos/kata_salam_kenal.mp4",
+    "options": [
+      {
+        "id": "c44dbc2e-5f8c-c1c8-36f2-a072eff67e2b",
+        "label": "Perkenalkan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "4c1c8cf1-c642-ef2f-5c13-088914a53983",
+        "label": "Salam kenal",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "13e3fc99-c8bd-6523-cc33-246dc0fb2df7",
+        "label": "Selamat",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "7980b36b-0157-d437-b11e-a0c83ad24b92",
+        "label": "Pulang",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "11782b19-94f4-5ace-a3f3-17e4dda1e4aa",
+    "lesson_id": "4e1be6fd-0d1c-db0c-9159-d38032aa64b1",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa di video ini?",
+    "explanation": "Di video tim kami, ini “Selamat”.",
+    "pose_id": null,
+    "video_url": "/videos/kata_selamat.mp4",
+    "options": [
+      {
+        "id": "005da9ad-6a5a-8079-2073-13d8dfbdc8ea",
+        "label": "Perkenalkan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "fcda6bde-a61d-0a1b-161d-1bedc3625b63",
+        "label": "Nama",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "fc4df0ad-2515-9974-e663-57739aae2473",
+        "label": "Selamat",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "4ce6b35e-897e-bf48-e92a-00fba03dd24b",
+        "label": "Pulang",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "17e883f3-ad54-5add-5b39-4866f14bea39",
+    "lesson_id": "9d7fede8-0f43-8e2c-0f5c-fef02ce9868f",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa di video ini?",
+    "explanation": "Di video tim kami, ini “Selamat sore”.",
+    "pose_id": null,
+    "video_url": "/videos/kata_selamat_sore.mp4",
+    "options": [
+      {
+        "id": "d3e141db-8bd7-6b29-6a66-67f44d00ba92",
+        "label": "Hai",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "31e8b52e-e038-890d-c71e-7bf2ffe6bebf",
+        "label": "Selamat pagi",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "18044ea1-bb4a-4078-9c0f-05816a17bd11",
+        "label": "Selamat siang",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "4d66baba-ae3f-073c-9124-fa46155ef21c",
+        "label": "Selamat sore",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
       }
     ]
   },
@@ -1376,6 +1978,49 @@
     ]
   },
   {
+    "id": "c5f9698e-40a2-8782-7b3a-09859ad022a0",
+    "lesson_id": "4eaf4229-6e4d-11a2-5586-fbea54ea780c",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa di video ini?",
+    "explanation": "Di video tim kami, ini “Sama-sama”.",
+    "pose_id": null,
+    "video_url": "/videos/kata_sama_sama.mp4",
+    "options": [
+      {
+        "id": "6172ee9c-4886-2001-6434-45d8eb994fe7",
+        "label": "Maaf",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "fabecbbd-4335-38b5-c34a-342a38da5630",
+        "label": "Tolong",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "1795cbbc-a14f-a340-0401-47e57a2d64d8",
+        "label": "Terima kasih",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "8250a652-a298-a1b1-5fca-d33ea5056f8d",
+        "label": "Sama-sama",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
     "id": "e055d705-7983-6ec0-4345-d6e44952e1c6",
     "lesson_id": "869432d8-082d-6c5c-c8c4-039abead669f",
     "kind": "meaning_choice",
@@ -1415,6 +2060,49 @@
         "video_url": null,
         "description": "",
         "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "e118f4d5-086f-fa57-22fd-71fead1e0740",
+    "lesson_id": "4dc1e6ab-fba8-8bf7-7170-02bc2d229e84",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa di video ini?",
+    "explanation": "Di video tim kami, ini “Tidak suka”.",
+    "pose_id": null,
+    "video_url": "/videos/kata_tidak_suka.mp4",
+    "options": [
+      {
+        "id": "c938e2a6-4ed4-7fab-ccd8-5b5808201527",
+        "label": "Tidak",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "54924ee9-3a4e-7b94-e77f-57d4efe5c541",
+        "label": "Mau",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "9358a183-7142-ac90-2328-eb6fe34c0ba1",
+        "label": "Tidak mau",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "2dd4afdd-8534-6635-7b39-604b37ca7a01",
+        "label": "Tidak suka",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
       }
     ]
   },
@@ -1540,6 +2228,49 @@
       {
         "id": "d602ac45-0e54-8150-a63b-74f23673fd8c",
         "label": "Huruf J",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "8da9b393-9253-340d-82a8-15484926881c",
+    "lesson_id": "4e1be6fd-0d1c-db0c-9159-d38032aa64b1",
+    "kind": "meaning_choice",
+    "prompt": "Kata apa di video ini?",
+    "explanation": "Di video tim kami, ini “Pulang”.",
+    "pose_id": null,
+    "video_url": "/videos/kata_pulang.mp4",
+    "options": [
+      {
+        "id": "4073a421-908e-2de0-878a-13f7c20622cb",
+        "label": "Perkenalkan",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "57f7d85a-b944-01fd-b966-f92622d6959d",
+        "label": "Nama",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "c9fb527c-9597-ede0-2eaa-f08a4f605742",
+        "label": "Salam kenal",
+        "pose_id": null,
+        "video_url": null,
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "7ee00d0f-a70e-9ec9-0815-21fe76fa7b7b",
+        "label": "Pulang",
         "pose_id": null,
         "video_url": null,
         "description": "",
@@ -2341,6 +3072,49 @@
     ]
   },
   {
+    "id": "0233f2f4-78b1-a589-1cfa-caf518239233",
+    "lesson_id": "4dc1e6ab-fba8-8bf7-7170-02bc2d229e84",
+    "kind": "sign_choice",
+    "prompt": "Mana video “Mau”?",
+    "explanation": "Di video tim kami, ini “Mau”.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "31e78ffa-e698-a2b1-f323-e03f81e5e2ac",
+        "label": "Tidak",
+        "pose_id": null,
+        "video_url": "/videos/kata_tidak.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "c080ba92-370a-7874-4665-cad5354f225c",
+        "label": "Mau",
+        "pose_id": null,
+        "video_url": "/videos/kata_mau.mp4",
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "b85c5e65-6d8a-5420-cc81-38495c9cee1a",
+        "label": "Tidak mau",
+        "pose_id": null,
+        "video_url": "/videos/kata_tidak_mau.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "b7708edd-7499-1a13-82fb-fb76665dbfeb",
+        "label": "Tidak suka",
+        "pose_id": null,
+        "video_url": "/videos/kata_tidak_suka.mp4",
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
     "id": "0e561ce5-f4db-ab53-c7c4-1c42aeefd653",
     "lesson_id": "351cdb00-b2b3-716b-4d5f-8ada3c0a5a74",
     "kind": "fill_blank",
@@ -2403,6 +3177,49 @@
     ]
   },
   {
+    "id": "41780e83-824d-a12a-a2b6-8256295a6cd5",
+    "lesson_id": "4e1be6fd-0d1c-db0c-9159-d38032aa64b1",
+    "kind": "sign_choice",
+    "prompt": "Mana video “Nama”?",
+    "explanation": "Di video tim kami, ini “Nama”.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "cef815d8-5dc2-d31c-6aa9-cd15318ef0f7",
+        "label": "Nama",
+        "pose_id": null,
+        "video_url": "/videos/kata_nama.mp4",
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "a78ed0c7-8730-c715-9113-4167c344ee6f",
+        "label": "Salam kenal",
+        "pose_id": null,
+        "video_url": "/videos/kata_salam_kenal.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "97b318dd-9aad-cbb5-910b-61aa9f0c26f9",
+        "label": "Selamat",
+        "pose_id": null,
+        "video_url": "/videos/kata_selamat.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "754f644a-f75e-bb03-0a32-7e3d506f3714",
+        "label": "Pulang",
+        "pose_id": null,
+        "video_url": "/videos/kata_pulang.mp4",
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
     "id": "41caac7e-2d55-bbc2-d22e-10a598bf4ac3",
     "lesson_id": "dac12c24-aa31-3237-b427-f0c461fdd330",
     "kind": "fill_blank",
@@ -2426,6 +3243,92 @@
         "video_url": null,
         "description": "",
         "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "5e2b6792-b995-45e6-581f-e29d8912788c",
+    "lesson_id": "9d7fede8-0f43-8e2c-0f5c-fef02ce9868f",
+    "kind": "sign_choice",
+    "prompt": "Mana video “Selamat pagi”?",
+    "explanation": "Di video tim kami, ini “Selamat pagi”.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "cd1cab9a-b67a-348c-1b14-d0e09bffd83d",
+        "label": "Hai",
+        "pose_id": null,
+        "video_url": "/videos/kata_hai.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "52eeec3e-e500-2c72-2554-717202372731",
+        "label": "Selamat pagi",
+        "pose_id": null,
+        "video_url": "/videos/kata_selamat_pagi.mp4",
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "209c9d64-060c-5af9-f902-caa891ec6cdc",
+        "label": "Selamat siang",
+        "pose_id": null,
+        "video_url": "/videos/kata_selamat_siang.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "3083bf40-6ff8-74f8-5481-48392583d2d8",
+        "label": "Selamat sore",
+        "pose_id": null,
+        "video_url": "/videos/kata_selamat_sore.mp4",
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "7d2aff84-21ef-2d65-5eaf-0b6d2e7e8b4f",
+    "lesson_id": "4eaf4229-6e4d-11a2-5586-fbea54ea780c",
+    "kind": "sign_choice",
+    "prompt": "Mana video “Tolong”?",
+    "explanation": "Di video tim kami, ini “Tolong”.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "127bcd0a-f2ee-3204-4e89-f6c48f5e0984",
+        "label": "Maaf",
+        "pose_id": null,
+        "video_url": "/videos/kata_maaf.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "814ecbbb-1497-bfa2-d091-b472e891bf72",
+        "label": "Tolong",
+        "pose_id": null,
+        "video_url": "/videos/kata_tolong.mp4",
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "f1a64a5a-04f5-1f13-1625-8c9d34992ba8",
+        "label": "Terima kasih",
+        "pose_id": null,
+        "video_url": "/videos/kata_terima_kasih.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "7787317a-4111-1ca3-fb7a-375d208109f6",
+        "label": "Sama-sama",
+        "pose_id": null,
+        "video_url": "/videos/kata_sama_sama.mp4",
+        "description": "",
+        "is_correct": false
       }
     ]
   },
@@ -2850,6 +3753,135 @@
     ]
   },
   {
+    "id": "0f4fb2bc-11fb-f7c8-272b-06a89a93c319",
+    "lesson_id": "4dc1e6ab-fba8-8bf7-7170-02bc2d229e84",
+    "kind": "sign_choice",
+    "prompt": "Mana video “Tidak suka”?",
+    "explanation": "Di video tim kami, ini “Tidak suka”.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "8afa60a4-b777-024b-b308-3b0e3fcad301",
+        "label": "Tidak",
+        "pose_id": null,
+        "video_url": "/videos/kata_tidak.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "c2a191db-c925-0797-6961-14268fc01d1b",
+        "label": "Mau",
+        "pose_id": null,
+        "video_url": "/videos/kata_mau.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "28aa141b-7b22-e989-1d72-f291734b2e3b",
+        "label": "Tidak mau",
+        "pose_id": null,
+        "video_url": "/videos/kata_tidak_mau.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "7f929a5b-41cf-5e35-8f5e-517d6b87bcff",
+        "label": "Tidak suka",
+        "pose_id": null,
+        "video_url": "/videos/kata_tidak_suka.mp4",
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "2e2eea09-4b99-cb7a-6b3b-fa19d599b870",
+    "lesson_id": "9d7fede8-0f43-8e2c-0f5c-fef02ce9868f",
+    "kind": "sign_choice",
+    "prompt": "Mana video “Selamat sore”?",
+    "explanation": "Di video tim kami, ini “Selamat sore”.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "78c58162-fcd0-2f70-c4ed-d6d6f3eb2371",
+        "label": "Hai",
+        "pose_id": null,
+        "video_url": "/videos/kata_hai.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "9eb77cf7-5730-ccf7-0ddc-7fcbf0818c55",
+        "label": "Selamat pagi",
+        "pose_id": null,
+        "video_url": "/videos/kata_selamat_pagi.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "d6930a06-7b71-515a-2a11-cf39cb1cd3fa",
+        "label": "Selamat siang",
+        "pose_id": null,
+        "video_url": "/videos/kata_selamat_siang.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "3d1f4547-c38d-eece-4de5-22a76f13cc47",
+        "label": "Selamat sore",
+        "pose_id": null,
+        "video_url": "/videos/kata_selamat_sore.mp4",
+        "description": "",
+        "is_correct": true
+      }
+    ]
+  },
+  {
+    "id": "75a55fbf-3fbf-9369-3eb0-70ec174deb75",
+    "lesson_id": "4e1be6fd-0d1c-db0c-9159-d38032aa64b1",
+    "kind": "sign_choice",
+    "prompt": "Mana video “Selamat”?",
+    "explanation": "Di video tim kami, ini “Selamat”.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "382ba611-1c0f-4996-1433-e0648c515561",
+        "label": "Perkenalkan",
+        "pose_id": null,
+        "video_url": "/videos/kata_perkenalkan.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "afd84f68-5e0b-04ca-c093-b5671c70e6cf",
+        "label": "Nama",
+        "pose_id": null,
+        "video_url": "/videos/kata_nama.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "6648811f-d4e1-76db-b06a-64c3672607cc",
+        "label": "Selamat",
+        "pose_id": null,
+        "video_url": "/videos/kata_selamat.mp4",
+        "description": "",
+        "is_correct": true
+      },
+      {
+        "id": "959a5c27-9c7f-6e47-3010-0928b7d832cc",
+        "label": "Pulang",
+        "pose_id": null,
+        "video_url": "/videos/kata_pulang.mp4",
+        "description": "",
+        "is_correct": false
+      }
+    ]
+  },
+  {
     "id": "77046843-197b-6283-ba05-3a424090f17a",
     "lesson_id": "68d60e08-3efc-9c5e-0c22-71fa7ce30b94",
     "kind": "ordering",
@@ -2967,6 +3999,49 @@
         "video_url": null,
         "description": "",
         "is_correct": false
+      }
+    ]
+  },
+  {
+    "id": "a0722c39-a35a-9e21-9f01-c89f65fb250a",
+    "lesson_id": "4eaf4229-6e4d-11a2-5586-fbea54ea780c",
+    "kind": "sign_choice",
+    "prompt": "Mana video “Sama-sama”?",
+    "explanation": "Di video tim kami, ini “Sama-sama”.",
+    "pose_id": null,
+    "video_url": null,
+    "options": [
+      {
+        "id": "37938131-df7f-34a6-2e53-b5924d8d69e3",
+        "label": "Maaf",
+        "pose_id": null,
+        "video_url": "/videos/kata_maaf.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "6c1ef26c-a45d-c478-07e7-9db9b29f2141",
+        "label": "Tolong",
+        "pose_id": null,
+        "video_url": "/videos/kata_tolong.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "75b285f0-426f-0816-eb33-fb9b8ef4ad14",
+        "label": "Terima kasih",
+        "pose_id": null,
+        "video_url": "/videos/kata_terima_kasih.mp4",
+        "description": "",
+        "is_correct": false
+      },
+      {
+        "id": "d398f0ef-98c2-b7e5-646f-5d204d653ba7",
+        "label": "Sama-sama",
+        "pose_id": null,
+        "video_url": "/videos/kata_sama_sama.mp4",
+        "description": "",
+        "is_correct": true
       }
     ]
   },

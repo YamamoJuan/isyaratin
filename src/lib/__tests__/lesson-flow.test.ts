@@ -33,6 +33,16 @@ it("letters the camera cannot check are still practised, without a verdict", () 
   expect(signs.some((s) => s.label === null)).toBe(true);
 });
 
+it("four of the team's words are checked by their movement, the others compared by the learner", () => {
+  const signs = ["kata-menyapa", "kata-kenalan", "kata-sopan-santun", "kata-mau-dan-tidak"].flatMap((slug) => {
+    const { signs, stages } = flow(slug);
+    expect(stages).toEqual(["Kartu", "Gerakan", "Latihan"]);
+    return signs;
+  });
+  expect(signs).toHaveLength(17);
+  expect(signs.flatMap((s) => s.label ?? [])).toEqual(["KATA_TOLONG", "KATA_TERIMA_KASIH", "KATA_TIDAK", "KATA_MAU"]);
+});
+
 it("sentences have the same stages, and the camera never claims to check them", () => {
   for (const lesson of lessons.filter((l) => l.slug.startsWith("kalimat-"))) {
     const { signs, stages } = lessonFlow(lesson);
