@@ -2,7 +2,7 @@
 
 ## Navigasi
 
-Lima tujuan, sama di semua perangkat. Desktop: bilah atas. Ponsel: bilah bawah.
+Empat menu dan profil, sama di semua perangkat. Desktop: bilah atas. Ponsel: bilah bawah. Profil selalu berupa avatar di kanan atas.
 
 | Menu | Halaman | Menjawab |
 |---|---|---|
@@ -10,7 +10,7 @@ Lima tujuan, sama di semua perangkat. Desktop: bilah atas. Ponsel: bilah bawah.
 | Kursus | `/kursus` | Apa saja yang bisa dipelajari? |
 | Latihan | `/kuis` | Seberapa ingat saya? |
 | Peringkat | `/leaderboard` | Bagaimana dibanding yang lain? |
-| Profil | `/profil` | Bagaimana perkembangan dan akun saya? |
+| Avatar | `/profil` | Bagaimana perkembangan dan akun saya? |
 
 Tidak di menu: alfabet (dari Kursus), kamera dan kartu (dari Latihan), admin (dari Profil, khusus admin).
 

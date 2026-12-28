@@ -344,8 +344,16 @@ test.describe("signed in, on the real migrations", () => {
     await fill({ "Ulangi kata sandi": "Password123" });
     await create.click();
     await expect(page).toHaveURL(/\/dashboard$/);
-    await page.goto("/profil");
+    const avatar = page.getByRole("banner").getByRole("link", { name: "Profil" });
+    await expect(avatar).toHaveText("R");
+    for (const [width, height] of [[1280, 800], [360, 740]]) {
+      await page.setViewportSize({ width, height });
+      await expect(avatar).toBeInViewport({ ratio: 1 });
+      if (process.env.SCREENSHOTS) await page.screenshot({ path: `${process.env.SCREENSHOTS}/avatar-${width}.png`, animations: "disabled" });
+    }
+    await avatar.click();
     await expect(page.getByRole("heading", { level: 1, name: "Rani Putri" })).toBeVisible();
+    await expect(avatar).toHaveAttribute("aria-current", "page");
 
     await page.context().clearCookies();
     await page.goto("/daftar");
