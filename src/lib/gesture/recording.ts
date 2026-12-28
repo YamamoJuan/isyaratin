@@ -1,11 +1,6 @@
 import type { HandLandmarkerResult } from "@mediapipe/tasks-vision";
-import {
-  recognitionSchema,
-  type GestureErrorCode,
-  type GestureFrame,
-  type GestureRequest,
-  type Recognition,
-} from "./contract";
+import { MAX_FRAMES, type GestureFrame } from "./contract";
+import type { ShapeVerdict } from "./handshape";
 
 /** Hands exactly as MediaPipe reports them, for the unmirrored camera picture. */
 export function toFrame(result: HandLandmarkerResult, timestamp: number): GestureFrame {
@@ -18,55 +13,69 @@ export function toFrame(result: HandLandmarkerResult, timestamp: number): Gestur
   };
 }
 
-/** Drops the time before the hand appears and after it leaves. Gaps in between stay, for the service to judge. */
-export function trimEmptyEnds(frames: GestureFrame[]): GestureFrame[] {
-  const first = frames.findIndex((frame) => frame.hands.length > 0);
-  if (first < 0) return frames;
-  let end = frames.length;
-  while (frames[end - 1].hands.length === 0) end--;
-  return frames.slice(first, end);
+/** How long a sign must be held. Time, not a number of pictures, so slow devices can do it too. */
+export const HOLD_MS = 1000;
+const WINDOW_MS = 400;
+/** Slow devices see fewer than this in WINDOW_MS; one bad picture must not count for much there either. */
+const MIN_PICTURES = 3;
+
+export type SignView =
+  | Exclude<ShapeVerdict, { status: "correct" }>
+  | { status: "correct"; /** 0 to 1, in tenths. */ progress: number }
+  | { status: "done" };
+
+/** The most common value. What is on screen gets a head start, so that a close call does not flicker. */
+function settle<T extends string>(values: T[], shown?: string): T {
+  const votes = new Map<T, number>();
+  for (const value of values) votes.set(value, (votes.get(value) ?? (value === shown ? values.length / 4 : 0)) + 1);
+  return [...votes].reduce((best, next) => (next[1] > best[1] ? next : best))[0];
 }
 
-export type Framing = "none" | "cut" | "far" | "good";
+/**
+ * Turns the verdicts of single pictures into steady feedback for one sign.
+ * Gives the pictures of the hold once, when the sign was held long enough, and stays done after that.
+ */
+export function signTracker() {
+  let recent: { frame: GestureFrame; verdict: ShapeVerdict }[] = [];
+  let hold: GestureFrame[] = [];
+  let view: SignView = { status: "none" };
 
-/** Whether the hands can be read well from where they are. Says nothing about the sign itself. */
-export function framing(hands: { x: number; y: number }[][]): Framing {
-  if (hands.length === 0) return "none";
-  // MediaPipe guesses points outside the picture; a wrist just past the edge is still fine.
-  if (hands.flat().some(({ x, y }) => Math.min(x, y) < -0.02 || Math.max(x, y) > 1.02)) return "cut";
-  const height = (points: { x: number; y: number }[]) => {
-    const ys = points.map((p) => p.y);
-    return Math.max(...ys) - Math.min(...ys);
+  return (frame: GestureFrame, verdict: ShapeVerdict): { view: SignView; held?: GestureFrame[] } => {
+    if (view.status === "done") return { view };
+    const time = frame.timestamp;
+    // The page was in the background: what was seen before says nothing about now.
+    if (recent.length > 0 && time - recent[recent.length - 1].frame.timestamp > 2 * HOLD_MS) recent = hold = [];
+    recent = [...recent, { frame, verdict }].filter(
+      (r, i, all) => time - r.frame.timestamp <= WINDOW_MS || i >= all.length - MIN_PICTURES
+    );
+
+    const verdicts = recent.map((r) => r.verdict);
+    const status = settle(verdicts.map((v) => v.status), view.status);
+
+    if (status !== "correct") hold = [];
+    // The hold starts at the first correct picture, not when the majority has caught up.
+    else if (hold.length === 0) hold = recent.slice(verdicts.findIndex((v) => v.status === "correct")).map((r) => r.frame);
+    else hold = [...hold, frame].slice(-MAX_FRAMES);
+
+    if (status === "correct") {
+      const share = (time - hold[0].timestamp) / HOLD_MS;
+      if (share >= 1 && verdict.status === "correct") {
+        view = { status: "done" };
+        return { view, held: hold };
+      }
+      view = { status, progress: Math.min(10, Math.floor(share * 10)) / 10 };
+    } else if (status === "unclear") {
+      const hints = verdicts.flatMap((v) => (v.status === "unclear" ? [v.hint] : []));
+      view = { status, hint: settle(hints, view.status === "unclear" ? view.hint : undefined) };
+    } else if (status === "wrong") {
+      const shown = view.status === "wrong" ? view.fixes : [];
+      const fixes = verdicts.flatMap((v) => (v.status === "wrong" ? [v.fixes] : []));
+      const first = settle(fixes.map((f) => f[0]), shown[0]);
+      const second = settle(fixes.filter((f) => f[0] === first).map((f) => f[1] ?? ""), shown[1] ?? "");
+      view = { status, fixes: second ? [first, second] : [first] };
+    } else {
+      view = { status };
+    }
+    return { view };
   };
-  // shortcut: a fifth of the picture is a rule of thumb, tune it when there is data from other people's cameras.
-  return Math.max(...hands.map(height)) < 0.2 ? "far" : "good";
-}
-
-const ERROR_CODES: readonly string[] = [
-  "unauthorized",
-  "too_large",
-  "invalid_request",
-  "ml_unavailable",
-  "ml_timeout",
-  "ml_error",
-] satisfies GestureErrorCode[];
-
-export type SendProblem = GestureErrorCode | "backend_unavailable";
-export type SendResult = { recognition: Recognition } | { problem: SendProblem };
-
-export async function sendGesture(gesture: GestureRequest): Promise<SendResult> {
-  try {
-    const response = await fetch("/api/gesture/recognize", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(gesture),
-      signal: AbortSignal.timeout(10_000),
-    });
-    const body = await response.json();
-    if (response.ok) return { recognition: recognitionSchema.parse(body) };
-    return { problem: ERROR_CODES.includes(body?.error) ? body.error : "backend_unavailable" };
-  } catch (error) {
-    console.error("Gesture could not be sent:", error);
-    return { problem: "backend_unavailable" };
-  }
 }

@@ -1,14 +1,14 @@
 import fs from "fs";
 import path from "path";
 import { chromium, expect, test, type Browser, type Page } from "@playwright/test";
-import { APP, APP_WITHOUT_ML, HAS_ML, ML_REPO } from "../playwright.config";
+import { APP, ML_REPO } from "../playwright.config";
 import { FIXTURES } from "./fixtures";
 
 let browser: Browser | undefined;
 test.afterEach(async () => browser?.close());
 
 /** Opens the page with a recording as the webcam, a denied permission, or no webcam at all. */
-async function openPage(camera: string | "denied" | "missing", base = APP): Promise<Page> {
+async function openPage(camera: string | "denied" | "missing"): Promise<Page> {
   const fake = camera !== "denied" && camera !== "missing";
   const clip = path.join(FIXTURES, `${camera}.mjpeg`);
   test.skip(fake && !fs.existsSync(clip), `No webcam clip ${clip}, and no recordings in ${ML_REPO} to make it from`);
@@ -27,141 +27,115 @@ async function openPage(camera: string | "denied" | "missing", base = APP): Prom
   });
   const context = await browser.newContext({ permissions: camera === "denied" ? [] : ["camera"] });
   const page = await context.newPage();
-  await page.goto(`${base}/praktik`);
+  await page.goto(`${APP}/praktik`);
   return page;
 }
 
-/** For tests of the model's own answer. */
-const needsModel = () => test.skip(!HAS_ML, `The real model is not installed: no ${ML_REPO}`);
-
-const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
+const button = (page: Page, name: string) => page.getByRole("button", { name });
+const pick = (page: Page, name: string) => page.getByRole("radio", { name }).check();
+const feedback = (page: Page) => page.locator("[data-status]");
+const problem = (page: Page) => page.locator("[data-problem]");
 
 async function turnOn(page: Page) {
   await button(page, "Nyalakan kamera").click();
-  await expect(button(page, "Mulai")).toBeVisible({ timeout: 30_000 });
+  await expect(feedback(page)).toBeVisible({ timeout: 30_000 });
 }
 
-async function record(page: Page, ms: number) {
-  await button(page, "Mulai").click();
-  await expect(page.getByText("Merekam")).toBeVisible({ timeout: 10_000 });
-  await page.waitForTimeout(ms);
-  await button(page, "Berhenti").click();
-}
+const succeeds = (page: Page) => expect(feedback(page)).toHaveAttribute("data-status", "done", { timeout: 15_000 });
 
-const result = (page: Page) => page.locator("[data-status]");
-const problem = (page: Page) => page.locator("[data-problem]");
+/** Watches the feedback for a while and returns every status that was shown. */
+const watch = (page: Page, ms: number) =>
+  page.evaluate(async (ms) => {
+    const seen = new Set<string | null | undefined>();
+    const end = performance.now() + ms;
+    while (performance.now() < end) {
+      seen.add(document.querySelector("[data-status]")?.getAttribute("data-status"));
+      await new Promise(requestAnimationFrame);
+    }
+    return [...seen];
+  }, ms);
 
-for (const [clip, name] of [["angka1", "Angka 1"], ["angka2", "Angka 2"]]) {
-  test(`recognizes ${name} through the real model, gives no XP and can be repeated`, async () => {
-    needsModel();
-    const page = await openPage(clip);
+for (const n of [1, 2, 3, 4, 5]) {
+  test(`Angka ${n} succeeds by itself and nothing about the hand is sent or stored`, async () => {
+    const page = await openPage(`angka${n}`);
     await page.waitForLoadState("networkidle");
     const storage = () => page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }]));
     const before = await storage();
-    const writes: string[] = [];
-    page.on("request", (r) => r.method() !== "GET" && writes.push(new URL(r.url()).pathname));
+    const requests: string[] = [];
+    page.on("request", (r) => (r.method() !== "GET" || r.url().includes("/api/")) && requests.push(r.url()));
 
-    await page.getByRole("radio", { name }).check();
+    await pick(page, `Angka ${n}`);
     await turnOn(page);
-    await expect(page.getByText("1 tangan terlihat")).toBeVisible();
-    const answered = page.waitForResponse("**/api/gesture/recognize");
-    await record(page, 2000);
-    const answer = await (await answered).json();
-    expect(answer).toMatchObject({ status: "recognized", predicted_label: clip === "angka1" ? "ANGKA_1" : "ANGKA_2", experimental: true });
-    expect(answer).not.toHaveProperty("nearest");
-
-    await expect(result(page)).toHaveAttribute("data-status", "recognized");
-    await expect(result(page)).toContainText(`Paling mirip ${name}`);
-    await expect(result(page)).toContainText("Ini bukan probabilitas");
-    await expect(page.getByRole("note")).toContainText("Model eksperimental");
+    await expect(page.getByRole("button", { name: /^(Mulai|Berhenti|Rekam)/ })).toHaveCount(0);
+    await succeeds(page);
+    await expect(feedback(page)).toContainText(`cocok dengan Angka ${n}`);
+    await expect(page.getByRole("main").getByRole("status")).toContainText("Berhasil!");
+    await expect(page.getByRole("note")).toContainText("belum diverifikasi guru BISINDO");
 
     const drawn = await page.locator("canvas").first().evaluate((canvas: HTMLCanvasElement) =>
       canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height).data.some((value) => value > 0)
     );
     expect(drawn).toBe(true);
-
-    expect(writes).toEqual(["/api/gesture/recognize"]);
+    expect(requests).toEqual([]);
     expect(await storage()).toBe(before);
-
-    if (process.env.SCREENSHOTS) await page.screenshot({ path: `${process.env.SCREENSHOTS}/${clip}.png`, fullPage: true });
-    await button(page, "Ulangi praktik").click();
-    await expect(result(page)).toBeHidden();
-    await button(page, "Batal").click();
-    await expect(button(page, "Mulai")).toBeVisible();
   });
 }
 
-test("reports a different target as different, not as wrong", async () => {
-  needsModel();
+test("a wrong target names the finger to fix and does not succeed; switching keeps the camera on", async () => {
   const page = await openPage("angka2");
+  await pick(page, "Angka 1");
   await turnOn(page);
-  await record(page, 2000);
-  await expect(result(page)).toContainText("Berbeda dari target Angka 1");
+  await expect(feedback(page)).toHaveAttribute("data-status", "wrong");
+  await expect(feedback(page)).toContainText(/jari tengah/i);
+  expect(await watch(page, 4000)).not.toContain("done");
+  await expect(button(page, "Lanjut")).toHaveCount(0);
+
+  const stream = await page.locator("video").evaluateHandle((video: HTMLVideoElement) => video.srcObject);
+  await pick(page, "Angka 2");
+  await succeeds(page);
+  expect(await page.locator("video").evaluate((video: HTMLVideoElement, old) => video.srcObject === old, stream)).toBe(true);
 });
 
-test("sends both hands", async () => {
-  const page = await openPage("twoHands");
+test("after success goes on to the next number or repeats, with the camera on", async () => {
+  const page = await openPage("angka1");
   await turnOn(page);
-  await expect(page.getByText("2 tangan terlihat")).toBeVisible();
-  const sent = page.waitForRequest("**/api/gesture/recognize");
-  await record(page, 1500);
-  const { frames } = (await sent).postDataJSON() as { frames: { hands: { handedness: string }[] }[] };
-  const both = frames.filter((f) => f.hands.length === 2);
-  expect(both.length).toBeGreaterThan(frames.length / 2);
-  if (HAS_ML) await expect(result(page)).toBeVisible();
+  await succeeds(page);
+  await button(page, "Ulangi").click();
+  await expect(button(page, "Ulangi")).toBeHidden();
+  await succeeds(page);
+  await button(page, "Lanjut ke Angka 2").click();
+  await expect(page.getByRole("radio", { name: "Angka 2" })).toBeChecked();
+  await expect(feedback(page)).toHaveAttribute("data-status", "wrong");
+  await expect(feedback(page)).toContainText(/jari tengah/i);
 });
 
-test("no hand in view gives insufficient_data", async () => {
-  needsModel();
+test("asks for a hand when there is none", async () => {
   const page = await openPage("noHands");
   await turnOn(page);
-  await expect(page.getByText("Tangan belum terlihat")).toBeVisible();
-  await record(page, 1500);
-  await expect(result(page)).toHaveAttribute("data-status", "insufficient_data");
-  await expect(result(page)).toContainText("Tangan tidak cukup terlihat");
+  await expect(feedback(page)).toContainText("Angkat tanganmu");
+  expect(await watch(page, 3000)).toEqual(["none"]);
 });
 
-test("too short a recording gives insufficient_data", async () => {
-  needsModel();
-  const page = await openPage("angka1");
-  await turnOn(page);
-  // Pressed from inside the page: Playwright needs most of a second for a click next to the hand detector.
+test("an upright phone picture fills its box, next to the feedback", async () => {
+  const page = await openPage("portrait");
+  await page.setViewportSize({ width: 360, height: 740 });
+  // A phone turns the asked size with the screen; Chromium's fake webcam would crop to it instead.
   await page.evaluate(() => {
-    const timer = setInterval(() => {
-      const stop = [...document.querySelectorAll("button")].find((b) => b.textContent === "Berhenti");
-      if (!stop) return;
-      clearInterval(timer);
-      stop.click();
-    }, 10);
+    const open = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    navigator.mediaDevices.getUserMedia = () => open({ video: { width: 720, height: 1280 } });
   });
-  await button(page, "Mulai").click();
-  await expect(result(page)).toContainText("Rekaman terlalu pendek", { timeout: 15_000 });
-});
-
-test("a gesture unlike every example gives unknown", async () => {
-  needsModel();
-  const page = await openPage("angka1");
-  // The real recording with its points folded together, judged by the real model.
-  await page.route("**/api/gesture/recognize", async (route) => {
-    if (route.request().method() === "GET") return route.continue(); // the status check
-    const body = route.request().postDataJSON();
-    for (const frame of body.frames) {
-      for (const hand of frame.hands) hand.landmarks = [...hand.landmarks].reverse();
-    }
-    await route.continue({ postData: JSON.stringify(body) });
-  });
+  await pick(page, "Angka 2");
   await turnOn(page);
-  await record(page, 1500);
-  await expect(result(page)).toHaveAttribute("data-status", "unknown");
-});
-
-test("stops by itself at the longest allowed gesture", async () => {
-  needsModel();
-  const page = await openPage("angka1");
-  await turnOn(page);
-  await button(page, "Mulai").click();
-  await expect(result(page)).toBeVisible({ timeout: 25_000 });
-  await expect(problem(page)).toBeHidden();
+  const { picture, box } = await page.locator("video").evaluate((video: HTMLVideoElement) => ({
+    picture: video.videoWidth / video.videoHeight,
+    box: video.clientWidth / video.clientHeight,
+  }));
+  expect(picture).toBeLessThan(1);
+  expect(box).toBeCloseTo(picture, 1);
+  await expect(page.locator("video")).toBeInViewport({ ratio: 0.99 });
+  await expect(feedback(page)).toBeInViewport({ ratio: 1 });
+  await succeeds(page);
+  await expect(button(page, "Lanjut ke Angka 3")).toBeInViewport({ ratio: 1 });
 });
 
 test("explains a denied camera", async () => {
@@ -188,24 +162,6 @@ test("explains a detector that cannot load, turns the camera off and recovers", 
   await expect(problem(page)).toBeHidden();
 });
 
-test("explains an unreachable app server and stays usable", async () => {
-  const page = await openPage("angka1");
-  await page.route("**/api/gesture/recognize", (route) => route.abort());
-  await turnOn(page);
-  await record(page, 1000);
-  await expect(problem(page)).toHaveAttribute("data-problem", "backend_unavailable");
-  await expect(button(page, "Mulai")).toBeEnabled();
-});
-
-test("explains a stopped ML service and stays usable", async () => {
-  const page = await openPage("angka1", APP_WITHOUT_ML);
-  await expect(page.getByText(/^Pengenalan gerakan sedang offline/)).toBeVisible();
-  await turnOn(page);
-  await record(page, 1000);
-  await expect(problem(page)).toHaveAttribute("data-problem", "ml_unavailable");
-  await expect(button(page, "Mulai")).toBeEnabled();
-});
-
 test("turns the camera off on request and on again", async () => {
   const page = await openPage("angka1");
   await turnOn(page);
@@ -213,5 +169,5 @@ test("turns the camera off on request and on again", async () => {
   await expect(page.getByText("Kamera mati")).toBeVisible();
   expect(await page.locator("video").evaluate((video: HTMLVideoElement) => video.srcObject)).toBeNull();
   await turnOn(page);
-  await expect(page.getByText("1 tangan terlihat")).toBeVisible();
+  await succeeds(page);
 });

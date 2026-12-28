@@ -8,7 +8,6 @@ export const ML_REPO = path.resolve(process.env.ML_REPO || "../isyaratin-ml");
 export const HAS_ML = fs.existsSync(path.join(ML_REPO, ".venv/bin/python"));
 /** Demo mode: no Supabase, no account. */
 export const APP = "http://localhost:3110";
-export const APP_WITHOUT_ML = "http://localhost:3111";
 /** With accounts, on the stand-in for Supabase in e2e/supabase.ts. Never a real project. */
 export const APP_SAVED = "http://localhost:3112";
 
@@ -21,6 +20,8 @@ const saved = {
   NEXT_PUBLIC_SUPABASE_URL: "http://localhost:54399",
   NEXT_PUBLIC_SUPABASE_ANON_KEY: "test",
   NEXT_PUBLIC_SITE_URL: APP_SAVED,
+  // The stand-in reads the role from the middle part, as the real service does.
+  SUPABASE_SERVICE_ROLE_KEY: `test.${Buffer.from('{"role":"service_role"}').toString("base64url")}.test`,
   NEXT_DIST_DIR: ".next-e2e/saved",
 };
 
@@ -42,13 +43,6 @@ export default defineConfig({
       url: APP,
       env: { ...demo, ML_SERVICE_URL: "" },
       timeout: 180_000,
-    },
-    {
-      // Same build, but pointing at a port where nothing listens.
-      command: `until curl -sf ${APP} >/dev/null; do sleep 1; done; npx next start -p 3111`,
-      url: APP_WITHOUT_ML,
-      env: { ...demo, ML_SERVICE_URL: "http://127.0.0.1:1" },
-      timeout: 200_000,
     },
     {
       command: "npm run build && npx next start -p 3112",

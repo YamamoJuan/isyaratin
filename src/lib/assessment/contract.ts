@@ -1,37 +1,38 @@
-import type { Recognition } from "@/lib/gesture/contract";
+import { z } from "zod";
+import { gestureRequestSchema } from "@/lib/gesture/contract";
+import type { ShapeLabel } from "@/lib/gesture/handshape";
+import type { Reward } from "@/types/lms";
 
-/**
- * What the practical assessment needs from the camera. Nothing implements this yet: it is connected last.
- * Today's code is openHandCamera() in src/lib/gesture/handCamera.ts, which calls onHands for every picture
- * and does not report fps or latency; see T-05 in docs/TECHNICAL_DECISIONS.md.
- */
-export interface HandTrackingResult {
-  hands: {
-    /** MediaPipe's 21 points, as fractions of the picture. */
-    landmarks: { x: number; y: number; z: number }[];
-    handedness: "Left" | "Right";
-    confidence: number;
-  }[];
-  handCount: number;
-  fps: number;
-  latencyMs: number;
+/** What the exam page and /api/assessment send each other. */
+
+const CHECKABLE: Record<ShapeLabel, true> = { ANGKA_1: true, ANGKA_2: true, ANGKA_3: true, ANGKA_4: true, ANGKA_5: true };
+
+/** Whether the app can check this sign. An exam with any other sign cannot be taken. */
+export const isCheckable = (label: string): label is ShapeLabel => Object.hasOwn(CHECKABLE, label);
+
+export const examRequestSchema = z.strictObject({
+  attempt_id: z.string().uuid(),
+  /** The pictures of each hold, by label. A skipped sign is left out. */
+  signs: z.record(gestureRequestSchema),
+});
+
+export type ExamRequest = z.infer<typeof examRequestSchema>;
+
+export interface ExamResult {
+  passed: boolean;
+  score: number;
+  /** Labels of the signs that were not accepted. */
+  failed: string[];
+  /** Null when the result was already recorded and is only sent again. */
+  reward: Omit<Reward, "current_streak"> | null;
 }
 
-export interface HandTracker {
-  processFrame(video: HTMLVideoElement): Promise<HandTrackingResult>;
-}
-
-/** One entry of p_details in record_assessment_result(). A visible hand alone never makes a sign verified. */
-export interface VerifiedSign {
-  /** A label from practical_assessments.tasks. */
-  label: string;
-  verified: boolean;
-  recognition: Recognition;
-}
-
-/** Runs on the server. Its findings go to record_assessment_result() with the service role, never through the browser. */
-export interface GestureVerifier {
-  /** Stored with every result, for example the model version. */
-  name: string;
-  verify(label: string, frames: HandTrackingResult[]): Promise<VerifiedSign>;
-}
+export type ExamErrorCode =
+  | "unavailable"
+  | "unauthorized"
+  | "too_large"
+  | "invalid_request"
+  | "not_found"
+  /** Replaced by a newer attempt, or the exam was closed. */
+  | "attempt_closed"
+  | "failed";

@@ -2,19 +2,23 @@
 
 import { Award, Camera, CircleCheck, CircleDashed } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 import { WhenReady } from "@/components/learning/WhenReady";
 import { ButtonLink } from "@/components/ui/Button";
-import { Card, Message, Notice, Unverified } from "@/components/ui/feedback";
+import { Card, Message, Unverified } from "@/components/ui/feedback";
+import { isCheckable } from "@/lib/assessment/contract";
 import { courseProgress, courseStatus, nextUp, PASS_SCORE } from "@/lib/learning";
+import { ExamUnavailable, PracticalExam, StartExam } from "./PracticalExam";
 
 /**
- * The practical assessment of a course: what it asks, what is still missing and where it stands.
- * Taking it is not possible yet. The database refuses attempts until a tested gesture verifier is connected.
+ * The practical assessment of a course: what it asks, what is still missing, and the exam itself.
+ * Only an exam that the database marks as ready can be taken; demo mode has nowhere to record a result.
  */
 export function AssessmentPage({ slug }: { slug: string }) {
+  const [attemptId, setAttemptId] = useState<string | null>(null);
   return (
     <WhenReady>
-      {({ courses, progress }) => {
+      {({ courses, progress, isDemo }) => {
         const course = courses.find((c) => c.slug === slug);
         if (!course?.assessment) {
           return (
@@ -24,6 +28,22 @@ export function AssessmentPage({ slug }: { slug: string }) {
           );
         }
         const { assessment } = course;
+        // Before the course counts as completed, or passing would replace the result on screen.
+        if (attemptId) {
+          return (
+            <div className="mx-auto max-w-xl px-5 py-6 sm:py-12">
+              <PracticalExam
+                key={attemptId}
+                attemptId={attemptId}
+                course={course}
+                tasks={assessment.tasks}
+                onRestart={() => setAttemptId(null)}
+              />
+            </div>
+          );
+        }
+        const ready =
+          !isDemo && assessment.integration_status === "ready" && assessment.tasks.every(({ label }) => isCheckable(label));
         const { lessonsDone, unpassed, finalQuizPassed, assessmentOpen, completed } = courseStatus(course, progress);
         const { done, total } = courseProgress(course, progress.completedLessonIds);
         const next = nextUp([course], progress);
@@ -91,12 +111,8 @@ export function AssessmentPage({ slug }: { slug: string }) {
                     ))}
                   </ul>
                 </Card>
-                {assessmentOpen && (
-                  <Notice className="mt-4">
-                    <strong>Status: menunggu ujian praktik.</strong> Penilaian lewat kamera belum tersedia, jadi ujian belum
-                    bisa diambil dan kursus belum selesai. Progresmu tetap tersimpan.
-                  </Notice>
-                )}
+                {assessmentOpen &&
+                  (ready ? <StartExam courseId={course.id} onStart={setAttemptId} /> : <ExamUnavailable />)}
               </>
             )}
 
@@ -124,7 +140,8 @@ export function AssessmentPage({ slug }: { slug: string }) {
             </div>
             <p className="mt-6 flex gap-3 text-sm text-ink-soft">
               <Camera className="h-5 w-5 shrink-0" aria-hidden="true" />
-              Kamera hanya akan menyala setelah kamu memberi izin. Tangan yang terlihat saja belum berarti isyaratnya benar.
+              Video tetap di perangkatmu. Hanya titik koordinat tangan yang dikirim untuk dinilai, dan hasilnya belum diverifikasi
+              guru BISINDO.
             </p>
           </div>
         );

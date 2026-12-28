@@ -1216,8 +1216,8 @@
       "title": "Ujian praktik: Angka 1 sampai 5",
       "instructions": [
         "Duduk di tempat terang dengan latar polos.",
-        "Pastikan wajah dan kedua tangan terlihat.",
-        "Peragakan setiap isyarat yang diminta, satu per satu."
+        "Pakai satu tangan dan pastikan semua jarinya terlihat. Wajah tidak perlu terlihat.",
+        "Tahan setiap angka sebentar. Angka berikutnya muncul sendiri."
       ],
       "tasks": [
         {
@@ -1242,7 +1242,7 @@
         }
       ],
       "pass_score": 80,
-      "integration_status": "pending"
+      "integration_status": "ready"
     },
     "modules": [
       {

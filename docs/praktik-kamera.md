@@ -1,16 +1,16 @@
 # Praktik kamera: menjalankan demo lokal
 
-Halaman `/praktik` merekam gerakan tangan lewat webcam dan mengirim titik koordinatnya ke model di repo `isyaratin-ml`.
+Halaman `/praktik` membaca bentuk jari lewat webcam dan langsung memberi koreksi. Tidak ada tombol mulai atau berhenti.
 
 ```
-Browser (webcam + MediaPipe)  ->  Next.js: POST /api/gesture/recognize  ->  src/lib/server/recognizer.ts
+Webcam -> MediaPipe (handCamera.ts) -> judgeShape (handshape.ts) -> signTracker (recording.ts) -> SignCamera.tsx
 ```
 
-Video tidak pernah keluar dari browser. Hanya titik koordinat tangan yang dikirim, dan tidak ada yang disimpan.
+Semuanya berjalan di browser. Video dan titik tangan tidak dikirim dan tidak disimpan.
 
 ## Menjalankan
 
-Kebutuhan: Node.js 22. Pengenalan gerakan berjalan di dalam aplikasi, jadi tidak perlu layanan Python.
+Kebutuhan: Node.js 22. Tidak perlu layanan Python.
 
 ```bash
 npm install
@@ -27,16 +27,22 @@ npm run demo
 
 ## Mencoba
 
-1. Pilih target Angka 1 atau Angka 2.
+1. Pilih Angka 1 sampai 5.
 2. Tekan **Nyalakan kamera** dan beri izin.
-3. Tekan **Mulai**, lalu angkat satu tangan selama hitungan mundur.
-4. Tahan bentuknya satu sampai dua detik, lalu tekan **Berhenti**. Rekaman berhenti sendiri setelah 10 detik.
+3. Angkat satu tangan dan tirukan bentuknya. Tahan satu detik saat muncul "Pas, tahan!".
+4. Tekan **Lanjut ke Angka 2**, atau **Ulangi**. Kamera tetap menyala.
 
-| Hasil | Arti |
+| Keadaan | Yang tampil |
 |---|---|
-| `recognized` | Cukup mirip dengan salah satu contoh. Labelnya bisa berbeda dari target |
-| `unknown` | Tidak cukup mirip dengan contoh mana pun |
-| `insufficient_data` | Rekaman terlalu pendek, kamera terlalu lambat, atau tangan kurang terlihat |
+| `none` | "Angkat tanganmu" |
+| `unclear` | Tangan terlihat tapi belum bisa dibaca, dengan petunjuknya |
+| `wrong` | Satu jari yang perlu diperbaiki, paling banyak ditambah satu lagi |
+| `correct` | "Pas, tahan!", dengan garis kemajuan |
+| `done` | "Berhasil!" |
+
+`signTracker` memakai suara terbanyak dari 0,4 detik terakhir (paling sedikit tiga gambar), jadi teksnya tidak berkedip dan satu
+gambar yang salah baca tidak mengulang hitungan. Lama menahan dihitung dari waktu (`HOLD_MS`), bukan jumlah gambar, jadi
+perangkat lambat juga bisa berhasil.
 
 ## Environment variables
 
@@ -49,6 +55,8 @@ Salin `.env.example` ke `.env.local`.
 | `NEXT_PUBLIC_SITE_URL` | Browser dan server | Alamat aplikasi |
 
 ## API: `POST /api/gesture/recognize`
+
+`/praktik` tidak memakai API ini lagi. Model pengenal 8 label tetap tersedia di sini untuk dipakai nanti.
 
 Format input ada di `src/lib/gesture/contract.ts`, sama dengan kontrak `isyaratin-ml`. Batas: 600 frame, 10 detik, 4 MB, dua tangan.
 
@@ -81,7 +89,7 @@ Setelah melatih model baru di `isyaratin-ml`, jalankan di folder itu:
 npm run typecheck
 npm run lint
 npm test            # termasuk aturan XP di Postgres dalam memori
-npm run test:e2e    # browser sungguhan, build produksi, dan model sungguhan
+npm run test:e2e    # browser sungguhan dan build produksi
 ```
 
 `test:e2e` membutuhkan ffmpeg, kartu grafis, dan browser (`npx playwright install chromium`, atau isi `CHROMIUM_PATH` dengan
@@ -118,12 +126,11 @@ select id, full_name from public.profiles where role = 'admin';
 select user_id, source_type, sum(amount) from public.xp_transactions group by 1, 2 order by 3 desc limit 20;
 ```
 
-## Batasan model eksperimental
+## Batasan
 
-- Contohnya 17 klip dari **satu orang**, dan labelnya **belum diverifikasi** sebagai BISINDO.
-- Model mengenal 8 label. Halaman ini hanya menawarkan Angka 1 dan Angka 2.
-- Belum ada ukuran akurasi untuk orang lain. Tes otomatis memakai klip dari orang yang sama dengan contoh model, jadi tes itu
-  membuktikan sambungannya bekerja, bukan akurasinya.
-- Skor kemiripan bukan probabilitas. 0,5 adalah batas "tidak dikenali".
-- Jangan dipakai untuk nilai kuis, XP, atau menyatakan gerakan benar atau salah.
+- Yang diperiksa hanya bentuk jari untuk Angka 1 sampai 5, bukan gerakan, arah telapak, atau ekspresi wajah.
+- Bentuknya mengikuti video tim dan **belum diverifikasi** oleh guru BISINDO.
+- Tes otomatis memakai rekaman dari **satu orang**, orang yang sama dengan video contoh. Belum ada ukuran akurasi untuk orang lain.
+- Praktik tidak memberi XP.
+- Model di `POST /api/gesture/recognize` dibuat dari 17 klip orang yang sama. Skor kemiripannya bukan probabilitas.
 - Tanpa akselerasi grafis (WebGL), deteksi tangan lambat dan di bawah 640x480 bisa gagal menemukan tangan.

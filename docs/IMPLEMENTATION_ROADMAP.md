@@ -6,7 +6,7 @@
 | 2. Belajar | Kartu belajar, enam jenis soal, materi teori bersumber, ulasan kartu | Selesai |
 | 3. Gamifikasi | XP terkonfigurasi, 5 level, runtun, target harian, tantangan harian, pencapaian, peringkat | Selesai |
 | 4. Data | Migration 008 dan 009, syarat kelulusan di database, tes aturan | Selesai dan diuji di Postgres dalam memori |
-| 5. Ujian kamera | Verifikasi gerakan di ujian praktik | Terakhir. Hanya kontrak, tabel, dan halamannya yang disiapkan |
+| 5. Ujian kamera | Verifikasi gerakan di ujian praktik | Selesai untuk angka 1 sampai 5. Kursus sapaan menunggu contoh isyaratnya |
 
 ## Berikutnya, berurutan
 

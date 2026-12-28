@@ -42,8 +42,8 @@ mensyaratkan nilai minimal 70% di setiap latihan.
 
 ## Menyelesaikan kursus
 
-Semua pelajaran -> semua latihan lulus -> kuis akhir lulus -> **ujian praktik** (`/ujian/[slug]`). Selama penilaian kamera
-belum ada, kursus berhenti di status "Menunggu ujian praktik" dan tidak pernah dinyatakan selesai.
+Semua pelajaran -> semua latihan lulus -> kuis akhir lulus -> **ujian praktik** (`/ujian/[slug]`). Hanya angka 1 sampai 5
+yang bisa dinilai kamera. Kursus lain berhenti di status "Menunggu ujian praktik" dan tidak pernah dinyatakan selesai.
 
 ## Kuis (mode fokus)
 

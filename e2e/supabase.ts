@@ -1,7 +1,7 @@
 import http from "http";
 import { createHash } from "crypto";
 import type { PGlite } from "@electric-sql/pglite";
-import { addUser, asUser, openDatabase } from "../src/lib/__tests__/database";
+import { addUser, asUser, callAs, openDatabase, playQuiz } from "../src/lib/__tests__/database";
 
 /**
  * Speaks as much of Supabase's HTTP API as this app uses, on top of the real migrations, functions and row level
@@ -51,9 +51,26 @@ const name = (value: string) => {
   return value;
 };
 
-async function rest(db: PGlite, uid: string, request: http.IncomingMessage, url: URL, body: Record<string, unknown>) {
+const NUMBERS_COURSE = "22222222-2222-4222-8222-000000000002";
+/** Whoever signs in with this address has already done everything the numbers exam asks for. */
+export const READY_FOR_EXAM = "siap-ujian@example.com";
+
+async function finishNumbers(db: PGlite, uid: string) {
+  const { rows } = await db.query<{ id: string }>(
+    `select l.id from lessons l join modules m on m.id = l.module_id
+     where m.course_id = $1 and not l.is_coming_soon order by m.sort_order, l.sort_order`,
+    [NUMBERS_COURSE]
+  );
+  for (const { id } of rows) {
+    await playQuiz(db, uid, { lesson: id });
+    await callAs(db, uid, "complete_lesson_secure", [id, 60]);
+  }
+  await playQuiz(db, uid, { course: NUMBERS_COURSE });
+}
+
+async function rest(db: PGlite, uid: string, isService: boolean, request: http.IncomingMessage, url: URL, body: Record<string, unknown>) {
   const [, , , table, fn] = url.pathname.split("/");
-  const role = uid ? "authenticated" : "anon";
+  const role = isService ? "service_role" : uid ? "authenticated" : "anon";
   const run = <T>(sql: string, params: unknown[] = []) => asUser<T>(db, uid, sql, params, role);
 
   if (table === "rpc") {
@@ -61,11 +78,19 @@ async function rest(db: PGlite, uid: string, request: http.IncomingMessage, url:
     const args = keys.map((key, i) => `${name(key)} => $${i + 1}`).join(", ");
     const call = `public.${name(fn)}(${args})`;
     // PostgREST passes jsonb arguments as JSON, also when they are a bare string.
-    const values = keys.map((key) => (key === "p_answer" ? JSON.stringify(body[key]) : body[key]));
+    const values = keys.map((key) => (key === "p_answer" || key === "p_details" ? JSON.stringify(body[key]) : body[key]));
     if (fn === "get_leaderboard") return run(`select * from ${call}`, values);
     return (await run<{ r: unknown }>(`select ${call} as r`, values))[0].r;
   }
   if (table === "learning_paths") return (await run<{ r: unknown }>(CURRICULUM))[0].r;
+  if (table === "assessment_attempts") {
+    return run(
+      `select a.status, to_jsonb(p) as assessment, to_jsonb(r) as result from assessment_attempts a
+       join practical_assessments p on p.id = a.assessment_id left join assessment_results r on r.attempt_id = a.id
+       where a.id::text = $1`,
+      [url.searchParams.get("id")!.slice(3)]
+    );
+  }
   if (table === "user_achievements") {
     return run("select jsonb_build_object('code', a.code) as achievements from user_achievements u join achievements a on a.id = u.achievement_id");
   }
@@ -112,7 +137,10 @@ export async function startSupabase() {
       if (url.pathname === "/auth/v1/token") {
         const email: string = body.email ?? body.refresh_token;
         const known = await db.query("select 1 from auth.users where id = $1", [idFor(email)]);
-        if (known.rows.length === 0) await addUser(db, idFor(email));
+        if (known.rows.length === 0) {
+          await addUser(db, idFor(email));
+          if (email === READY_FOR_EXAM) await finishNumbers(db, idFor(email));
+        }
         return send(200, session(email));
       }
       if (url.pathname === "/auth/v1/signup") {
@@ -130,7 +158,7 @@ export async function startSupabase() {
       }
       if (url.pathname.startsWith("/auth/v1/logout")) return send(204);
 
-      const data = await rest(db, claims.sub ?? "", request, url, body);
+      const data = await rest(db, claims.sub ?? "", claims.role === "service_role", request, url, body);
       const single = request.headers.accept?.includes("vnd.pgrst.object");
       return send(200, single ? (data as unknown[])[0] : data);
     } catch (error) {

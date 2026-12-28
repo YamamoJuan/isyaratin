@@ -78,7 +78,7 @@ export async function openHandCamera({ video, canvas, signal, onStream, onHands,
         runningMode: "VIDEO",
         numHands: 2,
       });
-    // The GPU reads twice as many pictures per second, and the service refuses recordings below 7.
+    // The GPU reads twice as many pictures per second.
     // shortcut: on the CPU, 0.10.17 found no hands at 640x480 and below; revisit if devices without WebGL matter.
     const loaded = await load("GPU").catch(() => load("CPU"));
     if (signal.aborted) return loaded.close();

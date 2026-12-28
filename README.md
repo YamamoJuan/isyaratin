@@ -14,7 +14,7 @@ Tempat belajar BISINDO selangkah demi selangkah: pelajaran singkat, kartu, kuis,
 | `/belajar/[lessonId]` | Pelajaran, selangkah demi selangkah, lalu kartu dan latihan |
 | `/kartu` | Ulas kartu dari pelajaran yang selesai |
 | `/kuis`, `/kuis/[pelajaran]`, `/kuis/semua`, `/kuis/harian`, `/kuis/akhir-[kursus]` | Kuis per pelajaran, campuran, tantangan harian, kuis akhir |
-| `/ujian/[slug]` | Syarat dan status ujian praktik. **Belum bisa diambil**: penilaian kamera belum ada |
+| `/ujian/[slug]` | Syarat dan status ujian praktik. Kursus angka dinilai lewat kamera setelah migrasi 012 dan `SUPABASE_SERVICE_ROLE_KEY` terpasang; kursus lain belum bisa diambil |
 | `/praktik` | Kamera, **eksperimental**, tidak memengaruhi nilai atau XP: [docs/praktik-kamera.md](docs/praktik-kamera.md) |
 | `/alfabet` | Video huruf A sampai Z |
 | `/profil`, `/leaderboard` | Akun, pencapaian, papan peringkat |
