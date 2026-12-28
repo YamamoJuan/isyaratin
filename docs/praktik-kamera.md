@@ -3,24 +3,14 @@
 Halaman `/praktik` merekam gerakan tangan lewat webcam dan mengirim titik koordinatnya ke model di repo `isyaratin-ml`.
 
 ```
-Browser (webcam + MediaPipe)  ->  Next.js: POST /api/gesture/recognize  ->  Python: POST /v1/recognize
+Browser (webcam + MediaPipe)  ->  Next.js: POST /api/gesture/recognize  ->  src/lib/server/recognizer.ts
 ```
 
 Video tidak pernah keluar dari browser. Hanya titik koordinat tangan yang dikirim, dan tidak ada yang disimpan.
 
 ## Menjalankan
 
-Kebutuhan: Node.js 22, Python 3.12, dan repo `isyaratin-ml` dengan `.venv` yang sudah terpasang (lihat README di sana).
-
-**Terminal 1, layanan ML** (di folder `isyaratin-ml`):
-
-```bash
-.venv/bin/python main.py serve --experimental
-```
-
-Cek: `curl http://127.0.0.1:8765/health`
-
-**Terminal 2, frontend dan backend** (satu proses Next.js, di folder repo ini):
+Kebutuhan: Node.js 22. Pengenalan gerakan berjalan di dalam aplikasi, jadi tidak perlu layanan Python.
 
 ```bash
 npm install
@@ -54,7 +44,7 @@ Salin `.env.example` ke `.env.local`.
 
 | Nama | Dibaca | Isi |
 |---|---|---|
-| `ML_SERVICE_URL` | Server saja | Alamat layanan ML. Default `http://127.0.0.1:8765` |
+| `ML_SERVICE_URL` | Server saja | Opsional. Kosong berarti aplikasi mengenali gerakan sendiri. Isi untuk memakai layanan Python dari `isyaratin-ml` |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Browser dan server | Kosong berarti mode demo tanpa login |
 | `NEXT_PUBLIC_SITE_URL` | Browser dan server | Alamat aplikasi |
 
@@ -71,9 +61,19 @@ Format input ada di `src/lib/gesture/contract.ts`, sama dengan kontrak `isyarati
 | 503 | `ml_unavailable` | Layanan ML tidak berjalan |
 | 504 | `ml_timeout` | Tidak ada jawaban dalam 5 detik |
 
-`GET` di alamat yang sama menjawab `{ "online": true }` jika layanan ML berjalan.
+`GET` di alamat yang sama menjawab `{ "online": true }` jika pengenalan gerakan bisa dipakai.
 
 Route ini tidak menulis XP, progres, atau nilai kuis.
+
+## Memperbarui model
+
+Setelah melatih model baru di `isyaratin-ml`, jalankan di folder itu:
+
+```bash
+.venv/bin/python scripts/export_app_model.py /path/ke/isyaratin/src/lib/server/gesture-model.json
+```
+
+`recognizer.ts` menghitung persis seperti `src/inference` di sana. Kalau cara menghitungnya berubah, ubah keduanya.
 
 ## Pengujian
 
@@ -81,7 +81,7 @@ Route ini tidak menulis XP, progres, atau nilai kuis.
 npm run typecheck
 npm run lint
 npm test            # termasuk aturan XP di Postgres dalam memori
-npm run test:e2e    # browser sungguhan, build produksi, dan layanan ML sungguhan
+npm run test:e2e    # browser sungguhan, build produksi, dan model sungguhan
 ```
 
 `test:e2e` membutuhkan ffmpeg, kartu grafis, dan browser (`npx playwright install chromium`, atau isi `CHROMIUM_PATH` dengan

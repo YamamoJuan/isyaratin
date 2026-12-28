@@ -69,6 +69,13 @@ describe("GET /api/gesture/recognize", () => {
     vi.stubEnv("ML_SERVICE_URL", "http://127.0.0.1:1");
     expect(await online()).toBe(false);
   });
+
+  it("needs no service when no address is set", async () => {
+    vi.stubEnv("ML_SERVICE_URL", "");
+    expect(await online()).toBe(true);
+    expect(await call(gesture([]))).toMatchObject({ status: 200, body: { status: "insufficient_data" } });
+    expect(received).toEqual([]);
+  });
 });
 
 describe("POST /api/gesture/recognize", () => {

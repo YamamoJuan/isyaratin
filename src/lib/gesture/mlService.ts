@@ -1,14 +1,17 @@
+import { recognize } from "@/lib/server/recognizer";
 import { recognitionSchema, type GestureErrorCode, type GestureRequest, type Recognition } from "./contract";
 
 const TIMEOUT_MS = 5000;
 const HEALTH_TIMEOUT_MS = 2000;
 
-const serviceUrl = (path: string) => new URL(path, process.env.ML_SERVICE_URL || "http://127.0.0.1:8765");
+/** Without an address the app recognises gestures itself, with the same model. */
+const serviceUrl = (path: string) => new URL(path, process.env.ML_SERVICE_URL);
 
 type Result = { ok: true; recognition: Recognition } | { ok: false; code: GestureErrorCode };
 
 /** Server only: the browser never learns the address of the Python service. */
 export async function askMlService(gesture: GestureRequest): Promise<Result> {
+  if (!process.env.ML_SERVICE_URL) return { ok: true, recognition: recognize(gesture) };
   try {
     const response = await fetch(serviceUrl("/v1/recognize"), {
       method: "POST",
@@ -37,6 +40,7 @@ export async function askMlService(gesture: GestureRequest): Promise<Result> {
 }
 
 export async function isMlServiceOnline(): Promise<boolean> {
+  if (!process.env.ML_SERVICE_URL) return true;
   try {
     const response = await fetch(serviceUrl("/health"), {
       signal: AbortSignal.timeout(HEALTH_TIMEOUT_MS),
