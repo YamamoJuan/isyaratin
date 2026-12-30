@@ -48,7 +48,7 @@ Materi berasal dari migration SQL. `src/lib/data/curriculum.json` dan `src/lib/s
 
 Ada di `public/videos/`, dua file per isyarat: `angka_1.av1.mp4` (AV1, kecil) dan `angka_1.mp4` (H.264, cadangan untuk browser lama). Dibuat di repo `isyaratin-ml` dengan `scripts/export_app_videos.py`, yang juga memburamkan latar. Kalau filenya tidak ada, aplikasi menampilkan ilustrasi.
 
-Kalimat sehari-hari diputar langsung dari YouTube: [part 1](https://www.youtube.com/watch?v=NaafQwd0XEY) dan [part 2](https://www.youtube.com/watch?v=pgyXPdeucQc) dari "Kalimat Sehari-hari dalam BISINDO" oleh Dan Hyuk. Jangan salin videonya ke repo ini.
+Dua kursus kalimat bertanda "Segera hadir" sampai ada rekaman tim (migration 016). Materinya masih memakai YouTube: [part 1](https://www.youtube.com/watch?v=NaafQwd0XEY) dan [part 2](https://www.youtube.com/watch?v=pgyXPdeucQc) dari "Kalimat Sehari-hari dalam BISINDO" oleh Dan Hyuk. Jangan salin videonya ke repo ini.
 
 ## Dokumen
 

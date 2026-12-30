@@ -12,7 +12,7 @@
 
 1. Terapkan setiap migration baru sesuai [SUPABASE_SETUP.md](../SUPABASE_SETUP.md), lalu uji pendaftaran dan masuk dengan akun sungguhan.
 2. Putuskan materi rilis pertama, dan catat izin tampil penanda isyarat.
-3. Ganti video kalimat di kursus kosakata dan ekspresi (migration 014) dengan rekaman tim. Videonya sekarang milik Dan Hyuk dan diputar dari YouTube, jadi rekaman tim sendiri lebih aman untuk jangka panjang. Angka, huruf, dan 17 kata sudah memakai rekaman tim (migration 011, 013, dan 015).
+3. Rekam sendiri kalimat untuk kursus kosakata interaksi harian dan ekspresi. Keduanya bertanda "Segera hadir" (migration 016) karena videonya milik Dan Hyuk di YouTube. Setelah alamat video di kartunya diganti, buka pelajarannya dengan `is_coming_soon = false`. Angka, huruf, dan 17 kata sudah memakai rekaman tim (migration 011, 013, dan 015).
 4. Isi pelajaran yang bertanda "segera hadir" setelah materinya siap.
 5. Uji dengan 3 sampai 5 calon pengguna, termasuk teman Tuli.
 6. Tahap 5. Syarat mulai: ada pengenal gerakan yang diuji dengan orang di luar data latih.

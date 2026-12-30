@@ -28,7 +28,7 @@ Tidak di menu: alfabet (dari Kursus), kamera dan kartu (dari Latihan), admin (da
 ## Memilih kursus
 
 `/kursus` -> `/kursus/[slug]` -> pelajaran. Membuka pelajaran sekaligus mendaftarkan pengguna ke kursusnya. Pelajaran terbuka berurutan;
-membuka alamat yang terkunci menyebut pelajaran yang harus diselesaikan dulu. Kursus tanpa pelajaran tampil sebagai "Segera hadir" dan tidak bisa ditekan.
+membuka alamat yang terkunci menyebut pelajaran yang harus diselesaikan dulu. Kursus tanpa pelajaran yang terbuka tampil sebagai "Segera hadir" dan tidak bisa ditekan.
 
 ## Pelajaran (mode fokus)
 
@@ -59,7 +59,8 @@ gerakan Tolong, Terima kasih, Tidak, dan Mau. Kata lain dibandingkan sendiri.
 
 ## Paket kalimat
 
-Kursus kosakata berisi empat paket kalimat, kursus ekspresi dua. Alurnya sama: Kartu -> Gerakan -> Latihan. Kuisnya mengurutkan kata
+Belum dibuka: kedua kursusnya bertanda "Segera hadir" sampai ada rekaman tim (migration 016). Yang sudah disiapkan: empat paket
+kalimat di kursus kosakata interaksi harian dan dua di kursus ekspresi. Alurnya sama: Kartu -> Gerakan -> Latihan. Kuisnya mengurutkan kata
 seperti di video, memilih kalimat yang cocok, dan memasangkan kegunaan. Tanpa YouTube teksnya tetap tampil.
 
 ## Menyelesaikan kursus

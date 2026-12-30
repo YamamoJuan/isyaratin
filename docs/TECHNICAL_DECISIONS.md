@@ -34,7 +34,7 @@ Kalau jaringan putus, gambarnya tetap ada di halaman dan bisa dikirim lagi. Perm
 
 Empat kata diperiksa lewat gerakannya: `motionTracker` (`recording.ts`) mencari isyarat itu di 8 detik terakhir dengan `judgeMotion` (`motion.ts`), dibandingkan dengan contoh di `wordMotions.json`. Contohnya dari satu penanda isyarat. Tiga belas kata lain hanya cermin, karena di rekaman tim sendiri isyaratnya sering terlewat atau tertukar. Titik wajah dan badan tidak dibaca, jadi gerakan yang sama di dagu dan di dada tampak sama.
 
-**T-05b Video YouTube hanya diputar, tidak disalin.** Kalimat sehari-hari memakai dua video Dan Hyuk berlisensi standar YouTube. Video, gambar, suara, dan titik tangannya tidak boleh masuk repo. `youTubeClip` (`src/lib/signVideo.ts`) hanya menerima alamat `https://www.youtube-nocookie.com/embed/ID?start=N&end=N&rel=0` dari video yang terdaftar di sana, dan pemutarnya selalu menampilkan nama pembuat serta tautan ke video aslinya. Alamat lain selain `/videos/nama.mp4` dianggap tidak ada. Kalau YouTube tidak bisa dibuka, kalimat, arti, dan urutan katanya tetap tampil dan pelajaran tetap bisa selesai. Kalimatnya tertulis di dalam gambar video, jadi kuis tidak memutar videonya.
+**T-05b Video YouTube hanya diputar, tidak disalin.** Sejak migration 016 pelajarannya ditutup sampai ada rekaman tim. Kalimat sehari-hari memakai dua video Dan Hyuk berlisensi standar YouTube. Video, gambar, suara, dan titik tangannya tidak boleh masuk repo. `youTubeClip` (`src/lib/signVideo.ts`) hanya menerima alamat `https://www.youtube-nocookie.com/embed/ID?start=N&end=N&rel=0` dari video yang terdaftar di sana, dan pemutarnya selalu menampilkan nama pembuat serta tautan ke video aslinya. Alamat lain selain `/videos/nama.mp4` dianggap tidak ada. Kalau YouTube tidak bisa dibuka, kalimat, arti, dan urutan katanya tetap tampil dan pelajaran tetap bisa selesai. Kalimatnya tertulis di dalam gambar video, jadi kuis tidak memutar videonya.
 
 **T-06 Waktu selalu Asia/Jakarta.** Runtun, target, tantangan, dan grafik memakai hari yang sama. Pilihan zona waktu di profil dihapus, kolomnya tetap ada.
 
@@ -42,6 +42,6 @@ Empat kata diperiksa lewat gerakannya: `motionTracker` (`recording.ts`) mencari 
 
 **T-08 Mode demo tanpa XP.** Menghitung XP di browser berarti menyalin aturan dan menampilkan angka yang tidak tersimpan. Demo menampilkan progres pelajaran dan mengatakan apa yang butuh akun.
 
-**T-09 Materi.** Teori diringkas dari sumber yang disebut di layar. Kosakata tanpa materi tampil sebagai "segera hadir", tidak bisa dibuka, dan tidak dihitung sebagai syarat.
+**T-09 Materi.** Teori diringkas dari sumber yang disebut di layar. Kosakata tanpa materi atau tanpa video tim tampil sebagai "segera hadir", tidak bisa dibuka, dan tidak dihitung sebagai syarat.
 
 **T-10 Tanpa dependensi baru.** Animasi memakai CSS dan mati saat `prefers-reduced-motion`.

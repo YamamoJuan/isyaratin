@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { APP } from "../playwright.config";
 import type { QuizQuestion } from "../src/lib/quiz/client";
-import { blockYouTube, button, fakeWebcam, verdict } from "./helpers";
+import { button, fakeWebcam, verdict } from "./helpers";
 
 test.use({ baseURL: APP });
 
@@ -212,98 +212,4 @@ test("the alphabet course ends without an exam, and leads on", async ({ page }) 
   await expect(page.getByText("Kamu menyelesaikan kursus ini")).toBeVisible();
   await page.getByRole("link", { name: "Pilih kursus lain" }).click();
   await expect(page).toHaveURL(/\/kursus$/);
-});
-
-for (const viewport of [{ width: 360, height: 740 }, { width: 1280, height: 800 }]) {
-  test(`sentences are compared by the learner, also without YouTube, at ${viewport.width} px`, async ({ page }) => {
-    test.setTimeout(90_000);
-    await page.setViewportSize(viewport);
-    await blockYouTube(page);
-    const webcam = await fakeWebcam(page);
-    const detector: string[] = [];
-    page.on("request", (r) => /mediapipe|hand_landmarker/.test(r.url()) && detector.push(r.url()));
-
-    await page.goto("/kursus/kosakata-interaksi-harian");
-    await expect(page.getByRole("link", { name: "Mulai", exact: true })).toBeVisible();
-    await shot(page, "kursus-kalimat");
-    await page.getByRole("link", { name: "Mulai", exact: true }).click();
-    const player = page.locator("iframe");
-    const terms = ["Halo, apa kabar?", "Perkenalkan, nama aku …", "Nama kamu siapa?", "Salam kenal"];
-    for (const [i, term] of terms.entries()) {
-      await expect(page.getByRole("heading", { name: `Kartu ${i + 1} dari 4` })).toBeVisible();
-      await expect(page.getByText(term, { exact: true }).first()).toBeVisible();
-      await expect(player).toHaveAttribute("title", term);
-      await expect(page.getByText("oleh Dan Hyuk, YouTube")).toBeVisible();
-      if (i === 0) {
-        await expect(player).toHaveAttribute("src", "https://www.youtube-nocookie.com/embed/NaafQwd0XEY?start=12&end=45&rel=0&playsinline=1");
-        await expect(page.getByRole("link", { name: "Kalimat Sehari-hari dalam BISINDO part 1" })).toHaveAttribute("href", "https://www.youtube.com/watch?v=NaafQwd0XEY&t=12s");
-        await shot(page, "kalimat-kartu");
-      }
-      await button(page, "Lihat artinya").click();
-      if (i === 0) await shot(page, "kalimat-arti");
-      await button(page, "Sudah paham").click();
-    }
-
-    await expect(stage(page)).toHaveText(/Gerakan$/);
-    await expect(page.getByText("Tidak diperiksa otomatis, bandingkan sendiri.")).toBeVisible();
-    await shot(page, "kalimat-gerakan-mati");
-    await webcam("huruf_a");
-    await button(page, "Nyalakan kamera").click();
-    await expect(button(page, "Matikan kamera")).toBeVisible();
-    await button(page, "Putar lagi").click();
-    await expect(player).toHaveAttribute("src", /&autoplay=1$/);
-    await page.waitForTimeout(500);
-    await shot(page, "kalimat-gerakan");
-    await expect(feedback(page)).toHaveCount(0);
-    expect(detector).toEqual([]);
-
-    await button(page, "Ulangi nanti").click();
-    for (const term of terms.slice(1)) {
-      await expect(page.getByRole("heading", { name: `Tirukan “${term}”` })).toBeVisible();
-      await button(page, "Sudah mirip").click();
-    }
-    await expect(page.getByText("Sekali lagi, 1 dari 1")).toBeVisible();
-    const quiz = page.waitForResponse((r) => r.url().includes("/api/quiz/demo"));
-    await button(page, "Sudah mirip").click();
-
-    const bank = (await import("../src/lib/server/quiz-bank.json", { with: { type: "json" } })).default;
-    const { questions } = (await (await quiz).json()) as { questions: QuizQuestion[] };
-    for (const [i, question] of questions.entries()) {
-      const field = page.locator("fieldset[data-kind]");
-      await expect(page.getByText(`Soal ${i + 1} dari ${questions.length}`)).toBeVisible();
-      const key = bank.find((q) => q.id === question.id)!.options;
-      if (question.kind === "meaning_choice") {
-        await field.getByText(key.find((o) => o.is_correct)!.label, { exact: true }).click();
-      } else if (question.kind === "ordering") {
-        for (const { label } of key) await field.getByRole("button", { name: `${label} Belum dipilih`, exact: true }).click();
-      } else {
-        const labels = field.getByRole("group", { name: "Pilihan pasangan" });
-        for (const { id } of question.options) await labels.getByRole("button", { name: key.find((o) => o.id === id)!.label, exact: true }).click();
-        await shot(page, "kalimat-pasangkan");
-      }
-      await button(page, "Periksa").click();
-      await expect(verdict(page)).toHaveText("Benar");
-      if (question.kind === "ordering") await shot(page, "kalimat-urutkan");
-      await button(page, /^(Lanjut|Lihat hasil)$/).click();
-    }
-    await expect(page.getByRole("heading", { name: "“Paket 1: Kenalan” selesai" })).toBeVisible();
-  });
-}
-
-test("sentences can be learned without a camera", async ({ page }) => {
-  await blockYouTube(page);
-  await page.addInitScript(() => {
-    navigator.mediaDevices.getUserMedia = async () => {
-      throw new DOMException("", "NotFoundError");
-    };
-  });
-  await page.goto("/belajar/kalimat-kabar-dan-perasaan");
-  for (let i = 0; i < 3; i++) {
-    await button(page, "Lihat artinya").click();
-    await button(page, "Sudah paham").click();
-  }
-  await button(page, "Nyalakan kamera").click();
-  await expect(page.getByText("Kamera tidak ditemukan.")).toBeVisible();
-  for (let i = 0; i < 3; i++) await button(page, "Sudah mirip").click();
-  await expect(stage(page)).toHaveText("Latihan");
 });

@@ -36,7 +36,7 @@ function findQuiz(address: string, { courses, progress }: Learning): Found {
     };
   }
 
-  const found = findLesson(courses, (l) => l.slug === address);
+  const found = findLesson(courses, (l) => l.slug === address && !l.is_coming_soon);
   if (!found?.lesson.quiz_questions.length) return { title: "Kuis tidak ditemukan", href: "/kuis" };
   const lock = lockedBy(found.course, found.lesson, progress.completedLessonIds);
   if (lock) return { title: "Kuis ini masih terkunci", text: `Selesaikan “${lock.title}” dulu.`, href: `/kursus/${found.course.slug}` };

@@ -78,21 +78,25 @@ afterAll(() => db.close());
 it("the files for demo mode match the migrations", async () => {
   const text = (value: unknown) => JSON.stringify(value, null, 2) + "\n";
   await expect(text(courses)).toMatchFileSnapshot("../data/curriculum.json");
-  await expect(text(bank)).toMatchFileSnapshot("../server/quiz-bank.json");
+  // As start_quiz_secure(): announced lessons have no quiz, and a mix never asks about them.
+  const announced = new Set<string | null>(lessons().filter((l) => l.is_coming_soon).map((l) => l.id));
+  await expect(text(bank.filter((q) => !announced.has(q.lesson_id)))).toMatchFileSnapshot("../server/quiz-bank.json");
 });
 
 const words = (text: string) => text.trim().split(/\s+/).length;
 
 const lessons = () => courses.flatMap((c) => c.modules.flatMap((m) => m.lessons));
 
-it("every open lesson has short steps, cards and questions, and announced ones have nothing", () => {
-  expect(lessons().filter((l) => !l.is_coming_soon)).toHaveLength(26);
+it("every open lesson has short steps, cards and questions, and never plays YouTube", () => {
+  expect(lessons().filter((l) => !l.is_coming_soon)).toHaveLength(20);
   for (const lesson of lessons()) {
     expect(lesson.is_illustrative_placeholder).toBe(true);
     if (lesson.is_coming_soon) {
-      expect([lesson.contents, lesson.cards, lesson.quiz_questions]).toEqual([[], [], []]);
+      // Nothing is written yet, except for the sentences that wait for the team's own videos.
+      if (!lesson.slug.startsWith("kalimat-")) expect([lesson.contents, lesson.cards, lesson.quiz_questions]).toEqual([[], [], []]);
       continue;
     }
+    expect(lesson.cards.filter((c) => youTubeClip(c.video_url))).toEqual([]);
     expect(lesson.contents.map((c) => c.sort_order)).toEqual(lesson.contents.map((_, i) => i + 1));
     // Without steps the cards teach, so each needs its video.
     if (lesson.contents.length === 0) expect(lesson.cards.every((c) => c.video_url)).toBe(true);
@@ -323,6 +327,35 @@ it("015 can run again, keeps an admin's changes and touches no learner data", as
   const edited = await everything(used);
   await applyMigration(used, "015");
   expect(await everything(used)).toEqual(edited);
+  await used.close();
+}, 30_000);
+
+it("016 announces the sentences again, keeps learner data, and leaves a lesson with the team's videos open", async () => {
+  const used = await openDatabase("016");
+  await addUser(used, LEARNER);
+  const sentences = lessons().find((l) => l.slug === "kalimat-kenalan")!.id;
+  await playQuiz(used, LEARNER, { lesson: sentences });
+  await callAs(used, LEARNER, "complete_lesson_secure", [sentences, 60]);
+  const before = await everything(used);
+  await applyMigration(used, "016");
+  const after = await everything(used);
+  expect(Object.keys(after).filter((table) => after[table].join() !== before[table].join())).toEqual(["lessons"]);
+  const { rows } = await used.query(`
+    select c.slug, count(*)::int as lessons, bool_and(l.is_coming_soon) as announced
+    from public.lessons l join public.modules m on m.id = l.module_id join public.courses c on c.id = m.course_id
+    where c.slug in ('kosakata-interaksi-harian', 'ekspresi-dan-umpan-balik', 'kosakata-dasar') group by 1 order by 1`);
+  expect(rows).toEqual([
+    { slug: "ekspresi-dan-umpan-balik", lessons: 2, announced: true },
+    { slug: "kosakata-dasar", lessons: 4, announced: false },
+    { slug: "kosakata-interaksi-harian", lessons: 4, announced: true },
+  ]);
+  await expect(callAs(used, LEARNER, "start_quiz_secure", [sentences, null, false])).rejects.toThrow(/Belum ada soal/);
+
+  await used.query("update public.learning_cards set video_url = '/videos/kalimat.mp4' where lesson_id = $1", [sentences]);
+  await used.query("update public.lessons set is_coming_soon = false where id = $1", [sentences]);
+  const opened = await everything(used);
+  await applyMigration(used, "016");
+  expect(await everything(used)).toEqual(opened);
   await used.close();
 }, 30_000);
 

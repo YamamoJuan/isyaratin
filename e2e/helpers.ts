@@ -86,6 +86,3 @@ export async function fakeWebcam(page: Page) {
   return (name: string, at = 0.8, moving = false) =>
     page.evaluate(([name, at, moving]) => (window as unknown as { show: (n: string, at: number, m: boolean) => void }).show(name, at, moving), [name, at, moving] as const);
 }
-
-/** Tests never load YouTube; the app has to work without it anyway. */
-export const blockYouTube = (page: Page) => page.route(/youtube/, (route) => route.abort());

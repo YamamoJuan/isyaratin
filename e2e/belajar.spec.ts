@@ -1,7 +1,7 @@
 import fs from "fs";
 import { expect, test, type Page } from "@playwright/test";
 import { APP, APP_SAVED } from "../playwright.config";
-import { blockYouTube, answerQuestion, button, takeLesson, takeQuiz, verdict } from "./helpers";
+import { answerQuestion, button, takeLesson, takeQuiz, verdict } from "./helpers";
 
 const FIRST = "/belajar/apa-itu-bisindo";
 
@@ -177,7 +177,6 @@ test.describe("demo mode", () => {
   });
 
   test("no page scrolls sideways on a phone", async ({ page }) => {
-    await blockYouTube(page);
     await page.setViewportSize({ width: 360, height: 740 });
     for (const path of ["/", "/dashboard", "/kursus", "/kursus/dasar-dasar-bisindo", "/kursus/abjad", "/kuis", FIRST, "/belajar/abjad-a-e", "/kursus/kosakata-interaksi-harian", "/belajar/kalimat-kenalan", "/kursus/kosakata-dasar", "/belajar/kata-sopan-santun", "/alfabet", "/kuis/angka-dasar", "/ujian/dasar-dasar-bisindo", "/kartu", "/profil"]) {
       await page.goto(path);
@@ -187,15 +186,28 @@ test.describe("demo mode", () => {
     }
   });
 
-  test("the sentence courses are open, and nothing is announced any more", async ({ page }) => {
+  test("the sentence courses are announced until the team has its own videos, also by address", async ({ page }) => {
+    const youTube: string[] = [];
+    page.on("request", (r) => /youtube/.test(r.url()) && youTube.push(r.url()));
     await page.goto("/kursus");
-    await expect(page.getByRole("link", { name: /Kosakata interaksi harian|Ekspresi & umpan balik/ })).toHaveCount(2);
-    await expect(page.getByText("Segera hadir", { exact: true })).toHaveCount(0);
-    for (const slug of ["kosakata-interaksi-harian", "ekspresi-dan-umpan-balik"]) {
-      await page.goto(`/kursus/${slug}`);
-      await expect(page.getByRole("link", { name: "Mulai", exact: true })).toBeVisible();
-      await expect(page.getByText("Ujian praktik")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: /Kosakata interaksi harian|Ekspresi & umpan balik/ })).toHaveCount(2);
+    await expect(page.getByRole("link", { name: /Kosakata interaksi harian|Ekspresi & umpan balik/ })).toHaveCount(0);
+    await expect(page.getByText("Segera hadir", { exact: true })).toHaveCount(2);
+    for (const [path, title] of [
+      ["/kursus/kosakata-interaksi-harian", "Kosakata interaksi harian"],
+      ["/kursus/ekspresi-dan-umpan-balik", "Ekspresi & umpan balik visual"],
+      ["/belajar/kalimat-kenalan", "Paket 1: Kenalan"],
+      ["/belajar/kalimat-umpan-balik", "Paket 2: Umpan balik"],
+    ]) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+      await expect(page.getByText(/^Segera hadir\./)).toBeVisible();
     }
+    for (const quiz of ["kalimat-kenalan", "akhir-kosakata-interaksi-harian"]) {
+      await page.goto(`/kuis/${quiz}`);
+      await expect(page.getByRole("heading", { level: 1, name: "Kuis tidak ditemukan" })).toBeVisible();
+    }
+    expect(youTube).toEqual([]);
   });
 
   test("wrong addresses explain themselves", async ({ page }) => {

@@ -2357,7 +2357,7 @@
             "sort_order": 1,
             "is_published": true,
             "is_illustrative_placeholder": true,
-            "is_coming_soon": false,
+            "is_coming_soon": true,
             "contents": [],
             "cards": [
               {
@@ -2435,7 +2435,7 @@
             "sort_order": 2,
             "is_published": true,
             "is_illustrative_placeholder": true,
-            "is_coming_soon": false,
+            "is_coming_soon": true,
             "contents": [],
             "cards": [
               {
@@ -2516,7 +2516,7 @@
             "sort_order": 3,
             "is_published": true,
             "is_illustrative_placeholder": true,
-            "is_coming_soon": false,
+            "is_coming_soon": true,
             "contents": [],
             "cards": [
               {
@@ -2610,7 +2610,7 @@
             "sort_order": 4,
             "is_published": true,
             "is_illustrative_placeholder": true,
-            "is_coming_soon": false,
+            "is_coming_soon": true,
             "contents": [],
             "cards": [
               {
@@ -2740,7 +2740,7 @@
             "sort_order": 1,
             "is_published": true,
             "is_illustrative_placeholder": true,
-            "is_coming_soon": false,
+            "is_coming_soon": true,
             "contents": [],
             "cards": [
               {
@@ -2811,7 +2811,7 @@
             "sort_order": 2,
             "is_published": true,
             "is_illustrative_placeholder": true,
-            "is_coming_soon": false,
+            "is_coming_soon": true,
             "contents": [],
             "cards": [
               {

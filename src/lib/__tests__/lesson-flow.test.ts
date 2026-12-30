@@ -44,7 +44,10 @@ it("four of the team's words are checked by their movement, the others compared 
 });
 
 it("sentences have the same stages, and the camera never claims to check them", () => {
-  for (const lesson of lessons.filter((l) => l.slug.startsWith("kalimat-"))) {
+  const all = (curriculum as unknown as LmsCourse[]).flatMap((c) => c.modules.flatMap((m) => m.lessons));
+  const sentences = all.filter((l) => l.slug.startsWith("kalimat-"));
+  expect(sentences).toHaveLength(6);
+  for (const lesson of sentences) {
     const { signs, stages } = lessonFlow(lesson);
     expect(stages).toEqual(["Kartu", "Gerakan", "Latihan"]);
     expect(signs.map((s) => s.label)).toEqual(lesson.cards.map(() => null));
