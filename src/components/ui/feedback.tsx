@@ -69,7 +69,3 @@ export function Message({ title, text, children }: { title: string; text?: strin
     </div>
   );
 }
-
-export function Unverified({ what = "Ilustrasi", className }: { what?: string; className?: string }) {
-  return <p className={cn("text-sm text-ink-soft", className)}>{what}, belum diverifikasi sebagai BISINDO</p>;
-}

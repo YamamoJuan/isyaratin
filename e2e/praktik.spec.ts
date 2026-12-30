@@ -70,7 +70,7 @@ for (const n of [1, 2, 3, 4, 5]) {
     await succeeds(page);
     await expect(feedback(page)).toContainText(`cocok dengan Angka ${n}`);
     await expect(page.getByRole("main").getByRole("status")).toContainText("Berhasil!");
-    await expect(page.getByRole("note")).toContainText("belum diverifikasi guru BISINDO");
+    await expect(page.getByRole("note")).toContainText("bisa keliru dan tidak memberi XP");
 
     const drawn = await page.locator("canvas").first().evaluate((canvas: HTMLCanvasElement) =>
       canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height).data.some((value) => value > 0)

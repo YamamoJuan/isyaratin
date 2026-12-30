@@ -7,7 +7,7 @@ export function Stage({ className, ...props }: React.ComponentProps<"div">) {
   return <div className={cn("relative overflow-hidden rounded-3xl bg-stage", className)} {...props} />;
 }
 
-/** A photo of the 3D model. The text describes the fingers, because their meaning is not verified. */
+/** A photo of the 3D model. The text describes the fingers, not their meaning. */
 export function HandImage({
   poseId,
   className,

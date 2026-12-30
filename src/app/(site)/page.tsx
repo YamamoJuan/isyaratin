@@ -196,8 +196,7 @@ export default function HomePage() {
           Mulai belajar
         </ButtonLink>
         <p className="mx-auto mt-8 max-w-xl text-sm">
-          Ilustrasi dan video di sini belum diverifikasi sebagai BISINDO. IsyaratIN adalah
-          tempat belajar, bukan penerjemah bahasa isyarat.
+          IsyaratIN adalah tempat belajar, bukan penerjemah bahasa isyarat.
         </p>
       </section>
     </div>

@@ -2,7 +2,7 @@
 
 Belajar BISINDO, satu isyarat setiap hari: pelajaran singkat, kartu, kuis, dan progres.
 
-**Materi belum diverifikasi sebagai BISINDO.** Semua pose dan kosakata adalah ilustrasi dan ditandai begitu di aplikasi. Modelnya satu tangan, sedangkan banyak isyarat BISINDO memakai dua tangan dan ekspresi wajah.
+Model 3D-nya satu tangan, sedangkan banyak isyarat BISINDO memakai dua tangan dan ekspresi wajah.
 
 ## Halaman
 

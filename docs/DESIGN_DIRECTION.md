@@ -18,7 +18,7 @@ Kalimat utama situs: **satu isyarat setiap hari**.
 1. **Satu layar, satu tindakan utama.** Hanya satu tombol hijau per layar.
 2. **Tunjukkan, jangan jelaskan.** Kalau gambar sudah menjawab, teksnya dihapus.
 3. **Angka hanya kalau membantu memutuskan.** XP, level, runtun, dan target ada di beranda dan layar selesai, tidak di tengah pelajaran.
-4. **Jujur.** Materi yang belum diverifikasi ditandai di tempatnya. Tidak ada angka contoh yang tampak seperti data asli.
+4. **Jujur.** Tidak ada angka contoh yang tampak seperti data asli.
 5. **Tidak ada layar buntu.** Setiap keadaan (kosong, gagal, selesai) punya satu langkah berikutnya.
 
 ## Warna
@@ -77,7 +77,6 @@ Tidak ada huruf kapital semua, huruf mono, atau label kecil di atas judul.
 | `Card`, `Skeleton` | Kartu putih; bentuk halaman selama data dimuat |
 | `SignMedia` | Video isyarat dengan ulang dan gerak lambat kalau ada, selain itu `HandImage` |
 | `Celebration` | Konfeti, XP yang berhitung naik, dan pencapaian baru di layar selesai |
-| `Unverified` | Penanda "Ilustrasi, belum diverifikasi" |
 
 ## Interaksi
 

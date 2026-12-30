@@ -42,6 +42,6 @@ Empat kata diperiksa lewat gerakannya: `motionTracker` (`recording.ts`) mencari 
 
 **T-08 Mode demo tanpa XP.** Menghitung XP di browser berarti menyalin aturan dan menampilkan angka yang tidak tersimpan. Demo menampilkan progres pelajaran dan mengatakan apa yang butuh akun.
 
-**T-09 Materi.** Teori diringkas dari sumber yang disebut di layar. Pose tetap ditandai ilustrasi. Kosakata tanpa materi terverifikasi tampil sebagai "segera hadir", tidak bisa dibuka, dan tidak dihitung sebagai syarat.
+**T-09 Materi.** Teori diringkas dari sumber yang disebut di layar. Kosakata tanpa materi tampil sebagai "segera hadir", tidak bisa dibuka, dan tidak dihitung sebagai syarat.
 
 **T-10 Tanpa dependensi baru.** Animasi memakai CSS dan mati saat `prefers-reduced-motion`.

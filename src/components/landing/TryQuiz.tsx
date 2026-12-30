@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { CircleCheck, CircleX, RotateCcw } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui/Button";
-import { ProgressBar, Unverified } from "@/components/ui/feedback";
+import { ProgressBar } from "@/components/ui/feedback";
 import { HandImage, Stage } from "@/components/ui/Stage";
 import { getHandPose } from "@/lib/data/handPoses";
 import { cn } from "@/lib/utils";
@@ -108,7 +108,6 @@ export function TryQuiz({ start }: { start: string }) {
             </Button>
           </>
         )}
-        <Unverified className="mt-4" />
       </div>
     </div>
   );

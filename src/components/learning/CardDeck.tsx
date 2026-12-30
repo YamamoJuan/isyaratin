@@ -5,7 +5,6 @@ import { Check, ChevronLeft, RefreshCw, RotateCw } from "lucide-react";
 import { AnswerTrack } from "@/components/quiz/ScoreSummary";
 import { FocusShell } from "@/components/layout/FocusShell";
 import { Button } from "@/components/ui/Button";
-import { Unverified } from "@/components/ui/feedback";
 import { SignMedia } from "@/components/ui/SignMedia";
 import { StepHeading } from "@/components/ui/StepHeading";
 import { useAuth } from "@/lib/context/AuthContext";
@@ -150,7 +149,6 @@ export function CardDeck({ cards, close, from = 0, to = 100, above, onDone }: Pr
         <p id="card-face" role="status" className="sr-only">
           {flipped ? `${card.term}: ${card.meaning}. ${card.note}` : !clip && (card.pose_id || card.video_url) ? "Gambar tangan" : card.term}
         </p>
-        <Unverified what="Materi contoh" className="mt-4 text-center" />
       </div>
     </FocusShell>
   );

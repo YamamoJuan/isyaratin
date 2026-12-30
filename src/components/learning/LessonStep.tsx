@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { HandScene } from "@/components/3d/HandScene";
 import { AnswerTrack } from "@/components/quiz/ScoreSummary";
-import { Notice, Unverified } from "@/components/ui/feedback";
+import { Notice } from "@/components/ui/feedback";
 import { SignMedia } from "@/components/ui/SignMedia";
 import { Stage } from "@/components/ui/Stage";
 import { StepHeading } from "@/components/ui/StepHeading";
@@ -19,18 +19,7 @@ interface Props {
   onAnswered: () => void;
 }
 
-export function LessonStep(props: Props) {
-  return (
-    <>
-      <Step {...props} />
-      {props.step.content_type !== "gesture_3d" && (
-        <Unverified what="Materi contoh" className="mx-auto mt-6 max-w-xl" />
-      )}
-    </>
-  );
-}
-
-function Step({ step, onAnswered }: Props) {
+export function LessonStep({ step, onAnswered }: Props) {
   const { payload } = step;
   const source = payload.source as { label: string; url: string } | undefined;
   switch (step.content_type) {
@@ -47,7 +36,6 @@ function Step({ step, onAnswered }: Props) {
               {step.title}
             </StepHeading>
             <p className="mt-2 text-lg">{String(payload.body)}</p>
-            <Unverified className="mt-4" />
           </div>
         </div>
       );

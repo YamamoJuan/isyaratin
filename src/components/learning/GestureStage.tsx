@@ -170,7 +170,7 @@ export function GestureStage({ signs, close, above, from, to, onDone }: Props) {
             <PracticeNote />
           ) : (
             <Notice role="note">
-              Contohnya belum diverifikasi guru BISINDO. Gambar kameramu tetap di perangkat ini, dan latihan ini tidak memberi XP.
+              Gambar kameramu tetap di perangkat ini, dan latihan ini tidak memberi XP.
             </Notice>
           )}
         </div>

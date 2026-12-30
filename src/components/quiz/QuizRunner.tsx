@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { CircleCheck, CircleX, Flame } from "lucide-react";
 import { FocusShell } from "@/components/layout/FocusShell";
 import { Button, ButtonLink } from "@/components/ui/Button";
-import { Message, Notice, Skeleton, Unverified } from "@/components/ui/feedback";
+import { Message, Notice, Skeleton } from "@/components/ui/feedback";
 import { SignMedia } from "@/components/ui/SignMedia";
 import { StepHeading } from "@/components/ui/StepHeading";
 import {
@@ -202,7 +202,6 @@ export function QuizRunner({ scope, close, progressFrom = 0, above, onFinish }: 
           <div className="mt-5">
             <QuestionInput question={question} answer={answer} verdict={verdict} onChange={setAnswer} />
           </div>
-          <Unverified what="Materi contoh" className="mt-5 text-center" />
         </fieldset>
       </FocusShell>
     </form>

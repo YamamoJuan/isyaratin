@@ -130,7 +130,7 @@ select user_id, source_type, sum(amount) from public.xp_transactions group by 1,
 ## Batasan
 
 - Yang diperiksa hanya bentuk jari untuk Angka 1 sampai 5, bukan gerakan, arah telapak, atau ekspresi wajah.
-- Bentuknya mengikuti video tim dan **belum diverifikasi** oleh guru BISINDO.
+- Bentuknya mengikuti video tim.
 - Tes otomatis memakai rekaman dari **satu orang**, orang yang sama dengan video contoh. Belum ada ukuran akurasi untuk orang lain.
 - Praktik tidak memberi XP.
 - Model di `POST /api/gesture/recognize` dibuat dari 17 klip orang yang sama. Skor kemiripannya bukan probabilitas.

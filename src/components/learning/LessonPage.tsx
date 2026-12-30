@@ -35,7 +35,7 @@ export function LessonPage({ slug }: { slug: string }) {
         const lock = lockedBy(found.course, found.lesson, progress.completedLessonIds);
         if (found.lesson.is_coming_soon) {
           return (
-            <Message title={found.lesson.title} text="Materinya masih menunggu verifikasi, jadi belum bisa dipelajari.">
+            <Message title={found.lesson.title} text="Segera hadir. Materinya belum bisa dipelajari.">
               <ButtonLink href={`/kursus/${found.course.slug}`}>Buka kursus</ButtonLink>
             </Message>
           );

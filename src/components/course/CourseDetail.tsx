@@ -4,7 +4,7 @@ import { Award, Check } from "lucide-react";
 import { LearningPath } from "@/components/learning/LearningPath";
 import { WhenReady } from "@/components/learning/WhenReady";
 import { ButtonLink } from "@/components/ui/Button";
-import { Card, Message, ProgressBar, Unverified } from "@/components/ui/feedback";
+import { Card, Message, ProgressBar } from "@/components/ui/feedback";
 import { courseProgress, courseStatus, minutesOf, nextUp } from "@/lib/learning";
 import { cn } from "@/lib/utils";
 
@@ -120,7 +120,6 @@ export function CourseDetail({ slug }: { slug: string }) {
                     </ul>
                   </>
                 )}
-                {course.is_illustrative_placeholder && <Unverified className="mt-5" />}
               </Card>
             </div>
             <section>

@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui/Button";
-import { Unverified } from "@/components/ui/feedback";
 import { useLearning } from "@/lib/context/LearningContext";
 import { SignMedia } from "@/components/ui/SignMedia";
 import { LETTERS } from "@/lib/data/alphabet";
@@ -73,7 +72,6 @@ export function AlphabetClient() {
             </Button>
           </div>
           {packages && <ButtonLink href={`/kursus/${packages.slug}`}>Belajar per paket</ButtonLink>}
-          <Unverified what="Rekaman tim" />
         </div>
       </div>
     </div>

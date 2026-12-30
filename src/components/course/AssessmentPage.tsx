@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { WhenReady } from "@/components/learning/WhenReady";
 import { ButtonLink } from "@/components/ui/Button";
-import { Card, Message, Unverified } from "@/components/ui/feedback";
+import { Card, Message } from "@/components/ui/feedback";
 import { isShapeLabel } from "@/lib/gesture/handshape";
 import { courseProgress, courseStatus, nextUp, PASS_SCORE } from "@/lib/learning";
 import { ExamUnavailable, PracticalExam, StartExam } from "./PracticalExam";
@@ -135,13 +135,11 @@ export function AssessmentPage({ slug }: { slug: string }) {
                   ))}
                 </ul>
                 <p className="mt-4 text-sm">Nilai lulus {assessment.pass_score}%.</p>
-                <Unverified what="Daftar contoh" className="mt-2" />
               </Card>
             </div>
             <p className="mt-6 flex gap-3 text-sm text-ink-soft">
               <Camera className="h-5 w-5 shrink-0" aria-hidden="true" />
-              Video tetap di perangkatmu. Hanya titik koordinat tangan yang dikirim untuk dinilai, dan hasilnya belum diverifikasi
-              guru BISINDO.
+              Video tetap di perangkatmu. Hanya titik koordinat tangan yang dikirim untuk dinilai.
             </p>
           </div>
         );

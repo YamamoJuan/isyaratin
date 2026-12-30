@@ -42,7 +42,7 @@ export function HeroHand() {
           </button>
         ))}
       </div>
-      <p className="mt-2 text-sm text-ink-soft">Seret tangannya untuk memutar. Ilustrasi, belum diverifikasi.</p>
+      <p className="mt-2 text-sm text-ink-soft">Seret tangannya untuk memutar.</p>
     </div>
   );
 }

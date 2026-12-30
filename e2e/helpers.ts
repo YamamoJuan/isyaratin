@@ -45,8 +45,6 @@ export async function takeLesson(page: Page) {
   const next = button(page, /^Lanjut$/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   for (let i = 0; i < 30 && !(await page.locator("fieldset[data-kind]").isVisible()); i++) {
-    // Nothing in the lessons is verified yet, and every step has to say so.
-    await expect(page.getByText(/belum diverifikasi sebagai BISINDO/)).toBeVisible();
     if (await button(page, "Balik kartu").isVisible()) {
       await button(page, "Balik kartu").click();
       await button(page, "Sudah paham").click();

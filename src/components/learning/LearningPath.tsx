@@ -37,8 +37,7 @@ function lessonStops(course: LmsCourse, progress: Progress, moduleIndex: number,
   return course.modules[moduleIndex].lessons.map((lesson) => {
     const lock = lockedBy(course, lesson, progress.completedLessonIds);
     const base = { key: lesson.id, title: lesson.title, icon: BookOpen };
-    if (lesson.is_coming_soon)
-      return { ...base, state: "soon", note: "Segera hadir, menunggu materi terverifikasi", icon: Clock };
+    if (lesson.is_coming_soon) return { ...base, state: "soon", note: "Segera hadir", icon: Clock };
     const about = lesson.contents.some((step) => step.content_type === "gesture_3d") ? { poseId: lesson.pose_id } : {};
     const href = `/belajar/${lesson.slug}`;
     if (progress.completedLessonIds.includes(lesson.id)) {
