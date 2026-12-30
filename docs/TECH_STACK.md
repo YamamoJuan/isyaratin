@@ -366,7 +366,6 @@ Layanan pengenalnya memakai `http.server` bawaan Python di port 8765. `src/lib/s
 | Konfigurasi hosting | Tidak ada Dockerfile atau `vercel.json`, dan tujuannya belum ditulis |
 | Pemantauan | Tidak ada analitik atau pelacak error, hanya `console.error` |
 | Supabase CLI | Tidak ada `config.toml`. Migration ditempel di SQL Editor, lihat [SUPABASE_SETUP.md](../SUPABASE_SETUP.md) |
-| Lisensi | Tidak ada file LICENSE |
 
 Hosting harus bisa menjalankan server Node.js 22 (ada middleware dan API, jadi tidak bisa ekspor statis) dan memakai HTTPS, karena browser hanya membuka kamera di HTTPS atau `localhost`.
 

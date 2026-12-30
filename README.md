@@ -58,3 +58,11 @@ Dua kursus kalimat bertanda "Segera hadir" sampai ada rekaman tim (migration 016
 - [Rencana implementasi](docs/IMPLEMENTATION_ROADMAP.md)
 - [Keputusan teknis](docs/TECHNICAL_DECISIONS.md)
 - [Tech stack](docs/TECH_STACK.md)
+
+## Lisensi
+
+Kode dan dokumentasi: [MIT](LICENSE). Pengecualiannya:
+
+- **Video di `public/videos/`** menampilkan penanda isyarat sungguhan dan tidak termasuk lisensi MIT. Semua hak dilindungi: minta izin tim dulu sebelum memakai ulang, mengubah, atau menjadikannya data latih.
+- **`public/models/hand_landmarker.task`** adalah model MediaPipe dari Google, berlisensi [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+- **Video YouTube** yang diputar di aplikasi tetap milik pembuatnya.
