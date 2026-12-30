@@ -57,3 +57,4 @@ Dua kursus kalimat bertanda "Segera hadir" sampai ada rekaman tim (migration 016
 - [Audit produk](docs/PRODUCT_AUDIT.md)
 - [Rencana implementasi](docs/IMPLEMENTATION_ROADMAP.md)
 - [Keputusan teknis](docs/TECHNICAL_DECISIONS.md)
+- [Tech stack](docs/TECH_STACK.md)
